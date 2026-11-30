@@ -49,6 +49,7 @@ export function ResourceFilters({
   }, {})
   const [draftFilters, setDraftFilters] = useState<ResourceFilterValues>(() => ({
     ...emptyFilters,
+    ...appliedFilters,
     ...initialDraftFilters,
   }))
   const filtersHeadingId = useId()

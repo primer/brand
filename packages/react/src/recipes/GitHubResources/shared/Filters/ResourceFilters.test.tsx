@@ -2,9 +2,10 @@ import React from 'react'
 import {act, fireEvent, render, within} from '@testing-library/react'
 import '@testing-library/jest-dom'
 
-import {ResourceFilters} from './ResourceFilters'
+import {ResourceFilters, type ResourceFilterValues} from './ResourceFilters'
 
 jest.mock('../../../../hooks/useWindowSize', () => ({
+  ...jest.requireActual<typeof import('../../../../hooks/useWindowSize')>('../../../../hooks/useWindowSize'),
   useWindowSize: () => ({width: 390}),
 }))
 
@@ -19,7 +20,7 @@ describe('ResourceFilters', () => {
     HTMLElement.prototype.scrollIntoView = originalScrollIntoView
   })
 
-  const renderFilters = () => {
+  const renderFilters = (initialDraftFilters?: ResourceFilterValues) => {
     const onApply = jest.fn()
     const appliedFilters = {topics: ['ai']}
     const result = render(
@@ -35,7 +36,7 @@ describe('ResourceFilters', () => {
           },
         ]}
         appliedFilters={appliedFilters}
-        initialDraftFilters={appliedFilters}
+        initialDraftFilters={initialDraftFilters}
         labels={{filters: 'Filters', closeFilters: 'Close filters', clearAll: 'Clear all', apply: 'Apply'}}
         onApply={onApply}
       />,
@@ -59,6 +60,26 @@ describe('ResourceFilters', () => {
 
     return {dialog, toggle, onApply}
   }
+
+  it('starts with the applied selections and applies them unchanged', () => {
+    const {dialog, onApply} = renderFilters()
+
+    expect(within(dialog).getByRole('checkbox', {name: 'AI'})).toBeChecked()
+    expect(within(dialog).getByRole('checkbox', {name: 'Cloud'})).not.toBeChecked()
+    fireEvent.click(within(dialog).getByRole('button', {name: 'Apply'}))
+
+    expect(onApply).toHaveBeenCalledWith({topics: ['ai']})
+  })
+
+  it('uses an explicit initial draft instead of the applied selections', () => {
+    const {dialog, onApply} = renderFilters({topics: ['cloud']})
+
+    expect(within(dialog).getByRole('checkbox', {name: 'AI'})).not.toBeChecked()
+    expect(within(dialog).getByRole('checkbox', {name: 'Cloud'})).toBeChecked()
+    fireEvent.click(within(dialog).getByRole('button', {name: 'Apply'}))
+
+    expect(onApply).toHaveBeenCalledWith({topics: ['cloud']})
+  })
 
   it.each([
     ['above', 50],

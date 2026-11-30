@@ -1,6 +1,28 @@
 import {expect, test} from '@playwright/test'
 
-const storyUrl = 'http://localhost:6006/iframe.html?id=recipes-github-resources-thank-you-page--light&viewMode=story'
+const storybookOrigin = 'http://localhost:6006'
+const storyPath = '/iframe.html?id=recipes-github-resources-thank-you-page--light&viewMode=story'
+const storyUrl = `${storybookOrigin}${storyPath}`
+
+for (const basePath of ['', '/brand/storybook']) {
+  test(`Thank You back link works under ${basePath || '/'}`, async ({page}) => {
+    if (basePath) {
+      await page.route(`${storybookOrigin}${basePath}/**`, async route => {
+        const url = route.request().url().replace(`${storybookOrigin}${basePath}/`, `${storybookOrigin}/`)
+        const response = await route.fetch({url})
+        await route.fulfill({response})
+      })
+    }
+
+    await page.goto(`${storybookOrigin}${basePath}${storyPath}`, {waitUntil: 'networkidle'})
+    await page.getByRole('link', {name: 'Ebooks & whitepapers'}).click()
+
+    await expect(page).toHaveURL(
+      `${storybookOrigin}${basePath}/iframe.html?id=recipes-github-resources-category-index--ebooks-and-whitepapers&viewMode=story`,
+    )
+    await expect(page.getByRole('heading', {name: 'Ebooks & whitepapers', level: 1})).toBeVisible()
+  })
+}
 
 test('Thank You hero matches the desktop design height', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'})

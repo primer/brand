@@ -21,7 +21,7 @@ export default meta
 type Story = StoryObj
 
 // Adapt the example copy, links, and recommendations for the resource or event.
-const backHref = '/iframe.html?id=recipes-github-resources-category-index--ebooks-and-whitepapers&viewMode=story'
+const backHref = 'iframe.html?id=recipes-github-resources-category-index--ebooks-and-whitepapers&viewMode=story'
 
 const resources = [
   {
