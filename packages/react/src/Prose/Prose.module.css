@@ -321,7 +321,7 @@
   font-size: var(--brand-text-size-400);
   line-height: var(--brand-text-lineHeight-400);
   font-weight: var(--brand-heading-weight-600);
-  padding-block-start: calc(var(--base-size-64) * 1.08);
+  padding-block-start: calc(var(--base-size-64) * 0.48 + var(--base-size-24));
   padding-block-end: var(--base-size-8);
   margin-block-end: var(--spacing);
 }
