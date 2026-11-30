@@ -27,6 +27,8 @@
 
 .cardGridContent {
   width: 100%;
+  max-inline-size: var(--brand-Section-container-maxWidth);
+  margin-inline: auto;
 }
 
 .cardGridGroup {

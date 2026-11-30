@@ -58,22 +58,30 @@ export function ResourceFilters({
   const filtersToggleRef = useRef<HTMLButtonElement>(null)
   const pointerDownOnBackdropRef = useRef(false)
   const closingRef = useRef<symbol | null>(null)
+  const previousAppliedFiltersRef = useRef(appliedFilters)
+  const wasWideRef = useRef(false)
   const {width} = useWindowSize()
   const isWide = width !== undefined && width >= 1024
 
   useEffect(() => {
-    if (isWide) {
-      setIsFiltersOpen(false)
-      setDraftFilters(previous => {
-        const isUnchanged = Object.entries(appliedFilters).every(([key, values]) => {
-          const previousValues = previous[key] ?? []
-          return (
-            values.length === previousValues.length && values.every((value, index) => value === previousValues[index])
-          )
-        })
-        return isUnchanged ? previous : appliedFilters
+    const previousAppliedFilters = previousAppliedFiltersRef.current
+    const appliedFiltersChanged =
+      Object.keys(appliedFilters).length !== Object.keys(previousAppliedFilters).length ||
+      Object.entries(appliedFilters).some(([key, values]) => {
+        const previousValues = previousAppliedFilters[key]
+        return (
+          !Object.prototype.hasOwnProperty.call(previousAppliedFilters, key) ||
+          values.length !== previousValues.length ||
+          values.some(value => !previousValues.includes(value))
+        )
       })
+
+    if (isWide && (!wasWideRef.current || appliedFiltersChanged)) {
+      setIsFiltersOpen(false)
+      setDraftFilters(appliedFilters)
     }
+    previousAppliedFiltersRef.current = appliedFilters
+    wasWideRef.current = isWide
   }, [isWide, appliedFilters])
 
   useEffect(() => {
@@ -179,6 +187,11 @@ export function ResourceFilters({
     handleCloseFilters()
   }
 
+  const handleDialogCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
+    event.preventDefault()
+    handleCloseFilters()
+  }
+
   const handleDialogClose = (event: React.SyntheticEvent<HTMLDialogElement>) => {
     if (event.currentTarget.open) return
     setIsFiltersOpen(false)
@@ -269,6 +282,7 @@ export function ResourceFilters({
           onPointerDown={handleDialogPointerDown}
           onClick={handleDialogClick}
           onKeyDown={handleDialogKeyDown}
+          onCancel={handleDialogCancel}
           onClose={handleDialogClose}
         >
           <Stack

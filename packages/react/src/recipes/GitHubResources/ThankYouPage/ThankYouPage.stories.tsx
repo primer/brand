@@ -105,7 +105,7 @@ export const Light: Story = {
                 <Hero.Description className={styles.confirmation}>{t('confirmation')}</Hero.Description>
 
                 <Hero.ButtonGroup className={styles.heroActions}>
-                  <Button as="a" href="#" variant="primary" target="self">
+                  <Button as="a" href="#" variant="primary">
                     {t('action')}
                   </Button>
                 </Hero.ButtonGroup>

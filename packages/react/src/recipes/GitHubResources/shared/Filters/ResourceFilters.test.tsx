@@ -2,18 +2,37 @@ import React from 'react'
 import {act, fireEvent, render, within} from '@testing-library/react'
 import '@testing-library/jest-dom'
 
-import {ResourceFilters, type ResourceFilterValues} from './ResourceFilters'
+import {useWindowSize} from '../../../../hooks/useWindowSize'
+import {ResourceFilters, type ResourceFilterGroup, type ResourceFilterValues} from './ResourceFilters'
 
 jest.mock('../../../../hooks/useWindowSize', () => ({
   ...jest.requireActual<typeof import('../../../../hooks/useWindowSize')>('../../../../hooks/useWindowSize'),
-  useWindowSize: () => ({width: 390}),
+  useWindowSize: jest.fn(),
 }))
 
 describe('ResourceFilters', () => {
   const originalScrollIntoView = HTMLElement.prototype.scrollIntoView
+  const topicGroup = {
+    key: 'topics',
+    label: 'Topics',
+    options: [
+      {value: 'ai', label: 'AI'},
+      {value: 'cloud', label: 'Cloud'},
+    ],
+  }
+  const typeGroup = {
+    key: 'types',
+    label: 'Content type',
+    options: [{value: 'ebook', label: 'Ebook'}],
+  }
+  const labels = {filters: 'Filters', closeFilters: 'Close filters', clearAll: 'Clear all', apply: 'Apply'}
 
   beforeAll(() => {
     HTMLElement.prototype.scrollIntoView = jest.fn()
+  })
+
+  beforeEach(() => {
+    jest.mocked(useWindowSize).mockReturnValue({width: 390})
   })
 
   afterAll(() => {
@@ -22,25 +41,8 @@ describe('ResourceFilters', () => {
 
   const renderFilters = (initialDraftFilters?: ResourceFilterValues) => {
     const onApply = jest.fn()
-    const appliedFilters = {topics: ['ai']}
-    const result = render(
-      <ResourceFilters
-        groups={[
-          {
-            key: 'topics',
-            label: 'Topics',
-            options: [
-              {value: 'ai', label: 'AI'},
-              {value: 'cloud', label: 'Cloud'},
-            ],
-          },
-        ]}
-        appliedFilters={appliedFilters}
-        initialDraftFilters={initialDraftFilters}
-        labels={{filters: 'Filters', closeFilters: 'Close filters', clearAll: 'Clear all', apply: 'Apply'}}
-        onApply={onApply}
-      />,
-    )
+    const props = {groups: [topicGroup], appliedFilters: {topics: ['ai']}, initialDraftFilters, labels, onApply}
+    const result = render(<ResourceFilters {...props} />)
     const dialog = result.container.querySelector('dialog')
     if (!dialog) throw new Error('Expected the narrow filters dialog')
 
@@ -50,7 +52,7 @@ describe('ResourceFilters', () => {
     dialog.close = () => {
       if (!dialog.open) return
       dialog.open = false
-      fireEvent(dialog, new Event('close'))
+      dialog.dispatchEvent(new Event('close'))
     }
     dialog.getAnimations = jest.fn().mockReturnValue([])
     jest.spyOn(dialog, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 100, 390, 300))
@@ -58,7 +60,7 @@ describe('ResourceFilters', () => {
     const toggle = result.getByRole('button', {name: 'Filters'})
     fireEvent.click(toggle)
 
-    return {dialog, toggle, onApply}
+    return {...result, dialog, toggle, onApply, props}
   }
 
   it('starts with the applied selections and applies them unchanged', () => {
@@ -79,6 +81,61 @@ describe('ResourceFilters', () => {
     fireEvent.click(within(dialog).getByRole('button', {name: 'Apply'}))
 
     expect(onApply).toHaveBeenCalledWith({topics: ['cloud']})
+  })
+
+  it.each<{name: string; groups: ResourceFilterGroup[]; appliedFilters: ResourceFilterValues}>([
+    {name: 'SEO topics', groups: [topicGroup], appliedFilters: {topics: ['ai']}},
+    {
+      name: 'Ebooks types and topics',
+      groups: [typeGroup, topicGroup],
+      appliedFilters: {types: ['ebook'], topics: ['ai']},
+    },
+  ])('preserves $name drafts across unrelated wide-screen renders', ({groups, appliedFilters}) => {
+    jest.mocked(useWindowSize).mockReturnValue({width: 1280})
+    const onApply = jest.fn()
+    const props = {groups, appliedFilters, labels, onApply}
+    const {getByRole, rerender} = render(<ResourceFilters {...props} />)
+
+    fireEvent.click(getByRole('checkbox', {name: 'Cloud'}))
+    rerender(<ResourceFilters {...props} appliedFilters={{...appliedFilters, topics: [...appliedFilters.topics]}} />)
+
+    expect(getByRole('checkbox', {name: 'AI'})).toBeChecked()
+    expect(getByRole('checkbox', {name: 'Cloud'})).toBeChecked()
+    expect(onApply).not.toHaveBeenCalled()
+
+    rerender(<ResourceFilters {...props} appliedFilters={{...appliedFilters, topics: ['cloud']}} />)
+    expect(getByRole('checkbox', {name: 'AI'})).not.toBeChecked()
+    expect(getByRole('checkbox', {name: 'Cloud'})).toBeChecked()
+    if (groups.length > 1) expect(getByRole('checkbox', {name: 'Ebook'})).toBeChecked()
+  })
+
+  it('does not discard a wide-screen draft when applied selections are reordered', () => {
+    jest.mocked(useWindowSize).mockReturnValue({width: 1280})
+    const props = {
+      groups: [topicGroup],
+      appliedFilters: {topics: ['ai', 'cloud']},
+      labels,
+      onApply: jest.fn(),
+    }
+    const {getByRole, rerender} = render(<ResourceFilters {...props} />)
+
+    fireEvent.click(getByRole('checkbox', {name: 'Cloud'}))
+    rerender(<ResourceFilters {...props} appliedFilters={{topics: ['cloud', 'ai']}} />)
+
+    expect(getByRole('checkbox', {name: 'AI'})).toBeChecked()
+    expect(getByRole('checkbox', {name: 'Cloud'})).not.toBeChecked()
+  })
+
+  it('discards a narrow-screen draft when entering wide mode', async () => {
+    const {dialog, getByRole, props, rerender} = renderFilters()
+    fireEvent.click(within(dialog).getByRole('checkbox', {name: 'Cloud'}))
+
+    jest.mocked(useWindowSize).mockReturnValue({width: 1280})
+    await act(async () => rerender(<ResourceFilters {...props} />))
+
+    const panel = getByRole('complementary', {name: 'Filters'})
+    expect(within(panel).getByRole('checkbox', {name: 'AI'})).toBeChecked()
+    expect(within(panel).getByRole('checkbox', {name: 'Cloud'})).not.toBeChecked()
   })
 
   it.each([
@@ -138,6 +195,34 @@ describe('ResourceFilters', () => {
     await act(async () => finishAnimation())
     expect(dialog).not.toHaveAttribute('open')
     expect(toggle).toHaveFocus()
+  })
+
+  it('discards a native-cancelled draft after the closing animation', async () => {
+    const {dialog, toggle, onApply} = renderFilters()
+    const ai = within(dialog).getByRole('checkbox', {name: 'AI'})
+    const cloud = within(dialog).getByRole('checkbox', {name: 'Cloud'})
+    fireEvent.click(ai)
+    fireEvent.click(cloud)
+
+    let finishAnimation: () => void = () => {}
+    const finished = new Promise<void>(resolve => {
+      finishAnimation = resolve
+    })
+    dialog.getAnimations = jest.fn().mockReturnValue([{finished}])
+    const cancel = new Event('cancel', {cancelable: true})
+    fireEvent(dialog, cancel)
+
+    expect(cancel.defaultPrevented).toBe(true)
+    expect(dialog).toHaveAttribute('open')
+    expect(onApply).not.toHaveBeenCalled()
+
+    await act(async () => finishAnimation())
+    expect(dialog).not.toHaveAttribute('open')
+    expect(toggle).toHaveFocus()
+
+    fireEvent.click(toggle)
+    expect(ai).toBeChecked()
+    expect(cloud).not.toBeChecked()
   })
 
   it('closes if a closing animation is cancelled', async () => {
