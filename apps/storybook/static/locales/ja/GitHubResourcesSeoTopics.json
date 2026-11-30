@@ -1,0 +1,9 @@
+{
+  "heading": "GitHub の記事",
+  "description": "Lorem ipsum dolor sit amet...",
+  "topic": "トピック",
+  "learningHeading": "教師なし学習とは？",
+  "learningDescription": "教師なし学習はラベルのないデータからパターンを見つけ、複雑なデータセットの理解に役立ちます。",
+  "sastHeading": "静的アプリケーションセキュリティテスト（SAST）とは？",
+  "sastDescription": "SAST は開発プロセスの早い段階でセキュリティの脅威を検出し、アプリケーションの安全なデプロイを支援します。"
+}

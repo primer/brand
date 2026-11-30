@@ -1,0 +1,215 @@
+/* Transitioning a registered color lets the hover gradient fade, as gradients themselves can't be interpolated. */
+@property --GridlineGroup-hoverStart {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+.GridlineGroup__container {
+  inline-size: 100%;
+}
+
+.GridlineGroup {
+  box-sizing: border-box;
+}
+
+.GridlineGroup__container > .GridlineGroup {
+  margin-inline: auto;
+}
+
+@media screen and (min-width: 48rem) and (max-width: 63.24rem) {
+  .GridlineGroup--contained {
+    /* TODO: Replace the Security recipe's 91px tablet gutters when a matching layout token exists. */
+    max-inline-size: calc(100% - 182px);
+  }
+}
+
+.GridlineGroup--outerBorder-inline {
+  border-inline: var(--brand-borderWidth-thin) solid var(--brand-GridlineGroup-borderColor);
+}
+
+.GridlineGroup--outerBorder-block {
+  border-block: var(--brand-borderWidth-thin) solid var(--brand-GridlineGroup-borderColor);
+}
+
+.GridlineGroup--outerBorder-all {
+  border: var(--brand-borderWidth-thin) solid var(--brand-GridlineGroup-borderColor);
+}
+
+.GridlineGroup__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.GridlineGroup__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  animation: GridlineGroup-content-enter var(--brand-animation-duration-default) var(--brand-animation-easing-default)
+    both;
+  animation-delay: inherit;
+}
+
+.GridlineGroup__item--animated {
+  animation: GridlineGroup-item-enter var(--brand-animation-duration-default) var(--brand-animation-easing-default) both;
+}
+
+@keyframes GridlineGroup-item-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes GridlineGroup-content-enter {
+  from {
+    transform: translateY(var(--brand-animation-variant-slideInUp-distance));
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Keyboard focus must never wait for the entrance animation. */
+.GridlineGroup__item--animated:focus-within {
+  opacity: 1 !important;
+}
+
+.GridlineGroup__item--animated:focus-within > .GridlineGroup__content {
+  transform: none !important;
+}
+
+/* Lines are drawn over each item's edge, so they don't shift its content. */
+.GridlineGroup__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-GridlineGroup-borderColor);
+  border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-GridlineGroup-borderColor);
+  pointer-events: none;
+}
+
+.GridlineGroup .GridlineGroup__item {
+  background-image: linear-gradient(180deg, var(--GridlineGroup-hoverStart) 0%, transparent 100%);
+  transition: --GridlineGroup-hoverStart var(--brand-animation-duration-extended) var(--brand-animation-easing-default);
+}
+
+.GridlineGroup .GridlineGroup__item:is(:hover, :focus-within) {
+  --GridlineGroup-hoverStart: var(--brand-GridlineGroup-bgColor-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .GridlineGroup .GridlineGroup__item {
+    animation: none;
+    transition: none;
+  }
+
+  .GridlineGroup .GridlineGroup__content {
+    animation: none;
+  }
+}
+
+/* Edge classes are derived in React from each item's placement, as CSS can't detect the last column or row. */
+
+.GridlineGroup__item--xsmall-flushEnd::after {
+  border-inline-end-width: 0;
+}
+
+.GridlineGroup__item--xsmall-lastRow::after {
+  border-block-end-width: 0;
+}
+
+@media screen and (min-width: 34rem) {
+  .GridlineGroup__item--small-flushEnd::after {
+    border-inline-end-width: 0;
+  }
+
+  .GridlineGroup__item--small-notFlushEnd::after {
+    border-inline-end-width: var(--brand-borderWidth-thin);
+  }
+
+  .GridlineGroup__item--small-lastRow::after {
+    border-block-end-width: 0;
+  }
+
+  .GridlineGroup__item--small-notLastRow::after {
+    border-block-end-width: var(--brand-borderWidth-thin);
+  }
+}
+
+@media screen and (min-width: 48rem) {
+  .GridlineGroup__item--medium-flushEnd::after {
+    border-inline-end-width: 0;
+  }
+
+  .GridlineGroup__item--medium-notFlushEnd::after {
+    border-inline-end-width: var(--brand-borderWidth-thin);
+  }
+
+  .GridlineGroup__item--medium-lastRow::after {
+    border-block-end-width: 0;
+  }
+
+  .GridlineGroup__item--medium-notLastRow::after {
+    border-block-end-width: var(--brand-borderWidth-thin);
+  }
+}
+
+@media screen and (min-width: 63.25rem) {
+  .GridlineGroup__item--large-flushEnd::after {
+    border-inline-end-width: 0;
+  }
+
+  .GridlineGroup__item--large-notFlushEnd::after {
+    border-inline-end-width: var(--brand-borderWidth-thin);
+  }
+
+  .GridlineGroup__item--large-lastRow::after {
+    border-block-end-width: 0;
+  }
+
+  .GridlineGroup__item--large-notLastRow::after {
+    border-block-end-width: var(--brand-borderWidth-thin);
+  }
+}
+
+@media screen and (min-width: 80rem) {
+  .GridlineGroup__item--xlarge-flushEnd::after {
+    border-inline-end-width: 0;
+  }
+
+  .GridlineGroup__item--xlarge-notFlushEnd::after {
+    border-inline-end-width: var(--brand-borderWidth-thin);
+  }
+
+  .GridlineGroup__item--xlarge-lastRow::after {
+    border-block-end-width: 0;
+  }
+
+  .GridlineGroup__item--xlarge-notLastRow::after {
+    border-block-end-width: var(--brand-borderWidth-thin);
+  }
+}
+
+@media screen and (min-width: 87.5rem) {
+  .GridlineGroup__item--xxlarge-flushEnd::after {
+    border-inline-end-width: 0;
+  }
+
+  .GridlineGroup__item--xxlarge-notFlushEnd::after {
+    border-inline-end-width: var(--brand-borderWidth-thin);
+  }
+
+  .GridlineGroup__item--xxlarge-lastRow::after {
+    border-block-end-width: 0;
+  }
+
+  .GridlineGroup__item--xxlarge-notLastRow::after {
+    border-block-end-width: var(--brand-borderWidth-thin);
+  }
+}

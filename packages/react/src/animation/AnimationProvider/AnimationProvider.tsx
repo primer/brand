@@ -1,4 +1,4 @@
-import React, {createContext, PropsWithChildren, useEffect, useState} from 'react'
+import React, {createContext, PropsWithChildren, useCallback, useEffect, useMemo, useState} from 'react'
 
 /**
  * Design tokens
@@ -67,6 +67,11 @@ type AnimationProviderProps = {
    * Stagger delay increment. Should be used alongside `autoStaggerChildren`.
    */
   staggerDelayIncrement?: number
+
+  /**
+   * Delay before animations begin, in milliseconds.
+   */
+  initialDelay?: number
 }
 
 export const AnimationContext = createContext<AnimationProviderProps>({})
@@ -111,6 +116,7 @@ export function AnimationProvider({
   runOnce = false,
   autoStaggerChildren = true,
   staggerDelayIncrement = 100,
+  initialDelay = 0,
 }: PropsWithChildren<AnimationProviderProps>) {
   const uniqueId = useId()
   const [animationContext, setAnimationContext] = useState<AnimationProviderProps>({
@@ -119,6 +125,19 @@ export function AnimationProvider({
     visibilityOptions,
     runOnce,
   })
+  const manualInitialDelay = autoStaggerChildren ? 0 : initialDelay
+  const contextValue = useMemo(
+    () => (manualInitialDelay === 0 ? animationContext : {...animationContext, initialDelay: manualInitialDelay}),
+    [animationContext, manualInitialDelay],
+  )
+  const getAnimatedElements = useCallback(() => {
+    const provider = document.getElementById(uniqueId)
+    if (!provider) return []
+
+    return Array.from(provider.querySelectorAll<HTMLElement>(`.${styles.Animation}`)).filter(
+      element => element.closest('[data-animation-provider]') === provider,
+    )
+  }, [uniqueId])
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -137,34 +156,36 @@ export function AnimationProvider({
   useEffect(() => {
     if (!disableAnimations && autoStaggerChildren && uniqueId) {
       const stagger = staggerDelayIncrement
-      const animationProvider = document.getElementById(uniqueId)
-
-      if (!animationProvider) return
-
-      const items = Array.from(animationProvider.querySelectorAll<HTMLElement>(`.${styles.Animation}`))
+      const items = getAnimatedElements()
 
       if (items.length === 0) return
 
       for (let i = 0; i < items.length; i++) {
-        items[i].style.transitionDelay = `${i * stagger}ms`
+        items[i].style.transitionDelay = `${initialDelay + i * stagger}ms`
       }
     }
-  }, [disableAnimations, autoStaggerChildren, staggerDelayIncrement, uniqueId])
+  }, [
+    children,
+    disableAnimations,
+    autoStaggerChildren,
+    staggerDelayIncrement,
+    initialDelay,
+    uniqueId,
+    getAnimatedElements,
+  ])
 
   // Immediately run animations and bypass intersection observer
   useEffect(() => {
     if (!disableAnimations && animationTrigger === 'immediate' && uniqueId) {
-      const animationProvider = document.getElementById(uniqueId)
-      if (!animationProvider) return
-
-      requestAnimationFrame(() => {
-        const elements = Array.from(animationProvider.querySelectorAll(`.${styles.Animation}`))
-        for (const element of elements) {
+      const frame = requestAnimationFrame(() => {
+        for (const element of getAnimatedElements()) {
           element.classList.add(styles['Animation--active'])
         }
       })
+
+      return () => cancelAnimationFrame(frame)
     }
-  }, [disableAnimations, animationTrigger, uniqueId])
+  }, [children, disableAnimations, animationTrigger, uniqueId, getAnimatedElements])
 
   useEffect(() => {
     if (!disableAnimations && animationTrigger === 'on-visible') {
@@ -187,9 +208,7 @@ export function AnimationProvider({
         }),
       )
 
-      const elements = Array.from(document.querySelectorAll(`.${styles.Animation}`))
-
-      for (const element of elements) {
+      for (const element of getAnimatedElements()) {
         observer.observe(element)
       }
 
@@ -201,7 +220,7 @@ export function AnimationProvider({
     if (!disableAnimations && animationTrigger === 'click') {
       const handleClick = (event: MouseEvent) => {
         const target = event.target as HTMLElement
-        if (target.classList.contains(styles.Animation)) {
+        if (getAnimatedElements().includes(target)) {
           target.classList.add(styles['Animation--active'])
         }
       }
@@ -212,10 +231,12 @@ export function AnimationProvider({
         document.removeEventListener('click', handleClick)
       }
     }
-  }, [disableAnimations, animationTrigger, visibilityOptions, runOnce])
+  }, [children, disableAnimations, animationTrigger, visibilityOptions, runOnce, getAnimatedElements])
   return (
-    <AnimationContext.Provider value={animationContext}>
-      <div id={uniqueId}>{children}</div>
+    <AnimationContext.Provider value={contextValue}>
+      <div id={uniqueId} data-animation-provider>
+        {children}
+      </div>
     </AnimationContext.Provider>
   )
 }

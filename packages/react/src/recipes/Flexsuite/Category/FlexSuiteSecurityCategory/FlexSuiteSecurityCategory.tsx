@@ -5,6 +5,7 @@ import {
   Box,
   Card,
   Grid,
+  GridlineGroup,
   Hero,
   Pillar,
   LogoSuite,
@@ -94,45 +95,39 @@ export function FlexSuiteSecurityCategoryTemplate({content}: FlexSuiteSecurityCa
         </Box>
       </Stack>
       <Box
-        className={clsx(styles.cardGridFrame)}
+        className={styles.cardGridFrame}
         marginBlockStart={{narrow: 24, wide: 80}}
         marginBlockEnd={{narrow: 24, wide: 64}}
       >
         <Box className={styles.cardGridContent}>
-          <Grid columnGap="none" rowGap="none" enableGutters={false}>
+          <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
             {content.highlights.map((card, index) => (
-              <Grid.Column
-                key={card.heading}
-                span={{xsmall: 12, large: 4}}
-                className={clsx(styles.cardGridColumn, styles.cardGridColumnArrowHover)}
-              >
-                <Box className={styles.cardGridItem}>
-                  <Card
-                    href="#"
-                    fullWidth
-                    ctaVariant="arrow"
-                    ctaText={content.common.learnMore}
-                    className={clsx(styles.resourceCard, styles.resourceCardWithIcon)}
-                  >
-                    <Card.Icon
-                      icon={cardIcons[index]}
-                      color="green"
-                      hasBackground
-                      size="medium"
-                      className={styles.resourceCardIcon}
-                    />
-                    {card.tag ? (
-                      <Card.Tokens>
-                        <Token>{card.tag}</Token>
-                      </Card.Tokens>
-                    ) : null}
-                    <Card.Heading as="h2">{card.heading}</Card.Heading>
-                    <Card.Description>{card.description}</Card.Description>
-                  </Card>
-                </Box>
-              </Grid.Column>
+              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}} className={styles.cardGridItem}>
+                <Card
+                  href="#"
+                  fullWidth
+                  ctaVariant="arrow"
+                  ctaText={content.common.learnMore}
+                  className={clsx(styles.resourceCard, styles.resourceCardWithIcon)}
+                >
+                  <Card.Icon
+                    icon={cardIcons[index]}
+                    color="green"
+                    hasBackground
+                    size="medium"
+                    className={styles.resourceCardIcon}
+                  />
+                  {card.tag ? (
+                    <Card.Tokens>
+                      <Token>{card.tag}</Token>
+                    </Card.Tokens>
+                  ) : null}
+                  <Card.Heading as="h2">{card.heading}</Card.Heading>
+                  <Card.Description>{card.description}</Card.Description>
+                </Card>
+              </GridlineGroup.Item>
             ))}
-          </Grid>
+          </GridlineGroup>
         </Box>
       </Box>
 
@@ -152,29 +147,23 @@ export function FlexSuiteSecurityCategoryTemplate({content}: FlexSuiteSecurityCa
 
       <Box className={styles.cardGridFrame} marginBlockStart={48}>
         <Box className={styles.cardGridContent}>
-          <Grid columnGap="none" rowGap="none" enableGutters={false}>
+          <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
             {content.capabilities.map(card => (
-              <Grid.Column
-                key={card.heading}
-                span={{xsmall: 12, large: 6}}
-                className={clsx(styles.cardGridColumn, styles.cardGridColumnArrowHover)}
-              >
-                <Box className={styles.cardGridItem}>
-                  <Card
-                    href="#"
-                    fullWidth
-                    ctaVariant="arrow"
-                    ctaText={content.common.learnMore}
-                    className={styles.resourceCard}
-                  >
-                    <Card.Image aspectRatio="16:10" src={placeholderImage} alt="" />
-                    <Card.Heading>{card.heading}</Card.Heading>
-                    <Card.Description>{card.description}</Card.Description>
-                  </Card>
-                </Box>
-              </Grid.Column>
+              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 6}} className={styles.cardGridItem}>
+                <Card
+                  href="#"
+                  fullWidth
+                  ctaVariant="arrow"
+                  ctaText={content.common.learnMore}
+                  className={styles.resourceCard}
+                >
+                  <Card.Image aspectRatio="16:10" src={placeholderImage} alt="" />
+                  <Card.Heading>{card.heading}</Card.Heading>
+                  <Card.Description>{card.description}</Card.Description>
+                </Card>
+              </GridlineGroup.Item>
             ))}
-          </Grid>
+          </GridlineGroup>
         </Box>
       </Box>
 
@@ -187,27 +176,21 @@ export function FlexSuiteSecurityCategoryTemplate({content}: FlexSuiteSecurityCa
 
       <Box className={styles.cardGridFrame} marginBlockStart={48}>
         <Box className={styles.cardGridContent}>
-          <Grid columnGap="none" rowGap="none" enableGutters={false}>
+          <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
             {content.customerStories.cards.map(card => (
-              <Grid.Column
-                key={card.heading}
-                span={{xsmall: 12, large: 4}}
-                className={clsx(styles.cardGridColumn, styles.cardGridColumnArrowHover)}
-              >
-                <Box className={styles.cardGridItem}>
-                  <Card href="#" fullWidth ctaVariant="arrow" className={styles.resourceCard}>
-                    {card.tag ? (
-                      <Card.Tokens>
-                        <Token>{card.tag}</Token>
-                      </Card.Tokens>
-                    ) : null}
-                    <Card.Heading>{card.heading}</Card.Heading>
-                    <Card.Description>{card.description}</Card.Description>
-                  </Card>
-                </Box>
-              </Grid.Column>
+              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}} className={styles.cardGridItem}>
+                <Card href="#" fullWidth ctaVariant="arrow" className={styles.resourceCard}>
+                  {card.tag ? (
+                    <Card.Tokens>
+                      <Token>{card.tag}</Token>
+                    </Card.Tokens>
+                  ) : null}
+                  <Card.Heading>{card.heading}</Card.Heading>
+                  <Card.Description>{card.description}</Card.Description>
+                </Card>
+              </GridlineGroup.Item>
             ))}
-          </Grid>
+          </GridlineGroup>
         </Box>
       </Box>
 
@@ -271,33 +254,27 @@ export function FlexSuiteSecurityCategoryTemplate({content}: FlexSuiteSecurityCa
 
       <Box className={styles.cardGridFrame} marginBlockEnd={80}>
         <Box className={styles.cardGridContent}>
-          <Grid columnGap="none" rowGap="none" enableGutters={false}>
+          <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
             {content.resources.cards.map(card => (
-              <Grid.Column
-                key={card.heading}
-                span={{xsmall: 12, large: 4}}
-                className={clsx(styles.cardGridColumn, styles.cardGridColumnArrowHover)}
-              >
-                <Box className={styles.cardGridItem}>
-                  <Card
-                    href="#"
-                    fullWidth
-                    ctaVariant="arrow"
-                    ctaText={content.common.learnMore}
-                    className={styles.resourceCard}
-                  >
-                    {card.tag ? (
-                      <Card.Tokens>
-                        <Token>{card.tag}</Token>
-                      </Card.Tokens>
-                    ) : null}
-                    <Card.Heading>{card.heading}</Card.Heading>
-                    <Card.Description>{card.description}</Card.Description>
-                  </Card>
-                </Box>
-              </Grid.Column>
+              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}} className={styles.cardGridItem}>
+                <Card
+                  href="#"
+                  fullWidth
+                  ctaVariant="arrow"
+                  ctaText={content.common.learnMore}
+                  className={styles.resourceCard}
+                >
+                  {card.tag ? (
+                    <Card.Tokens>
+                      <Token>{card.tag}</Token>
+                    </Card.Tokens>
+                  ) : null}
+                  <Card.Heading>{card.heading}</Card.Heading>
+                  <Card.Description>{card.description}</Card.Description>
+                </Card>
+              </GridlineGroup.Item>
             ))}
-          </Grid>
+          </GridlineGroup>
         </Box>
       </Box>
 

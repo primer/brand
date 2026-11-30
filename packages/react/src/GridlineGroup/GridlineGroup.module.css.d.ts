@@ -1,0 +1,37 @@
+declare const styles: {
+  readonly "GridlineGroup": string;
+  readonly "GridlineGroup--contained": string;
+  readonly "GridlineGroup--outerBorder-all": string;
+  readonly "GridlineGroup--outerBorder-block": string;
+  readonly "GridlineGroup--outerBorder-inline": string;
+  readonly "GridlineGroup-content-enter": string;
+  readonly "GridlineGroup-item-enter": string;
+  readonly "GridlineGroup__container": string;
+  readonly "GridlineGroup__content": string;
+  readonly "GridlineGroup__item": string;
+  readonly "GridlineGroup__item--animated": string;
+  readonly "GridlineGroup__item--large-flushEnd": string;
+  readonly "GridlineGroup__item--large-lastRow": string;
+  readonly "GridlineGroup__item--large-notFlushEnd": string;
+  readonly "GridlineGroup__item--large-notLastRow": string;
+  readonly "GridlineGroup__item--medium-flushEnd": string;
+  readonly "GridlineGroup__item--medium-lastRow": string;
+  readonly "GridlineGroup__item--medium-notFlushEnd": string;
+  readonly "GridlineGroup__item--medium-notLastRow": string;
+  readonly "GridlineGroup__item--small-flushEnd": string;
+  readonly "GridlineGroup__item--small-lastRow": string;
+  readonly "GridlineGroup__item--small-notFlushEnd": string;
+  readonly "GridlineGroup__item--small-notLastRow": string;
+  readonly "GridlineGroup__item--xlarge-flushEnd": string;
+  readonly "GridlineGroup__item--xlarge-lastRow": string;
+  readonly "GridlineGroup__item--xlarge-notFlushEnd": string;
+  readonly "GridlineGroup__item--xlarge-notLastRow": string;
+  readonly "GridlineGroup__item--xsmall-flushEnd": string;
+  readonly "GridlineGroup__item--xsmall-lastRow": string;
+  readonly "GridlineGroup__item--xxlarge-flushEnd": string;
+  readonly "GridlineGroup__item--xxlarge-lastRow": string;
+  readonly "GridlineGroup__item--xxlarge-notFlushEnd": string;
+  readonly "GridlineGroup__item--xxlarge-notLastRow": string;
+};
+export = styles;
+

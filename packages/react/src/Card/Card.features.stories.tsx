@@ -5,14 +5,13 @@ import {expect, userEvent, waitFor, within} from 'storybook/test'
 import {Card, CardIconColors} from '.'
 import {Avatar} from '../Avatar'
 import {Token} from '../Token'
-import {Box, Grid, InlineCode, Section, Stack, Text, ThemeProvider} from '..'
+import {Box, Grid, GridlineGroup, InlineCode, Section, Stack, Text, ThemeProvider} from '..'
 import avatarMona from '../fixtures/images/avatar-mona.png'
 import darkHorizontalBannerAlt from '../fixtures/images/dark-horizontal-banner-alt.png'
 import placeholderImage from '../fixtures/images/placeholder.png'
 import {CopilotIcon, GitBranchIcon, RocketIcon, ZapIcon} from '@primer/octicons-react'
 import {MicrosoftLogo} from '../fixtures/third-party-logos/MicrosoftLogo'
 import type {IconProps} from '../Icon'
-import styles from './Card.stories.shared.module.css'
 
 type Story = StoryObj<typeof Card>
 
@@ -719,32 +718,26 @@ export const Stacked: StoryFn<typeof Card> = () => {
   const {t} = useTranslation('Card')
 
   return (
-    <Box className={styles.gridFrame}>
-      <Box className={styles.gridContent}>
-        <Grid columnGap="none" rowGap="none" enableGutters={false}>
-          {stackedCardData.map(({headingKey, descriptionKey, href, icon, iconColor, tokens}, id) => {
-            return (
-              <Grid.Column key={id} span={{xsmall: 12, xlarge: 4}} className={styles.gridColumn}>
-                <Box className={styles.gridItem}>
-                  <Card href={href} fullWidth ctaVariant="arrow">
-                    <Card.Icon icon={icon} hasBackground color={iconColor} />
-                    <Card.Tokens>
-                      {tokens.map(({labelKey, variant}) => (
-                        <Token key={labelKey} variant={variant}>
-                          {t(labelKey)}
-                        </Token>
-                      ))}
-                    </Card.Tokens>
-                    <Card.Heading>{t(headingKey)}</Card.Heading>
-                    <Card.Description>{t(descriptionKey)}</Card.Description>
-                  </Card>
-                </Box>
-              </Grid.Column>
-            )
-          })}
-        </Grid>
-      </Box>
-    </Box>
+    <GridlineGroup>
+      {stackedCardData.map(({headingKey, descriptionKey, href, icon, iconColor, tokens}, id) => {
+        return (
+          <GridlineGroup.Item key={id} span={{xsmall: 12, xlarge: 4}}>
+            <Card href={href} fullWidth ctaVariant="arrow">
+              <Card.Icon icon={icon} hasBackground color={iconColor} />
+              <Card.Tokens>
+                {tokens.map(({labelKey, variant}) => (
+                  <Token key={labelKey} variant={variant}>
+                    {t(labelKey)}
+                  </Token>
+                ))}
+              </Card.Tokens>
+              <Card.Heading>{t(headingKey)}</Card.Heading>
+              <Card.Description>{t(descriptionKey)}</Card.Description>
+            </Card>
+          </GridlineGroup.Item>
+        )
+      })}
+    </GridlineGroup>
   )
 }
 

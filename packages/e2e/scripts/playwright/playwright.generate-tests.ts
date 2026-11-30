@@ -34,6 +34,7 @@ const storiesWaitingForPlay = new Set([
  * Manual lookup for tests that need animation or side-effects to complete before tests start
  */
 const waitForTimeoutLookup = {
+  'components-gridlinegroup-features--staggered-animation': 2000, // for the staggered entrance animation
   'components-hero-examples--default': 4000, // for the label animation
   'components-hero-examples--gridline-expressive-with-image-carousel': 4000, // for the label animation
   'components-hero-examples--with-custom-input': 4000, // for the label animation
@@ -132,6 +133,19 @@ const waitForTimeoutLookup = {
   'recipes-flexsuite-overview--ai': 4000, // for the animation to complete
   'recipes-flexsuite-category--security': 4000, // for the animation to complete,
   'recipes-flexsuite-details--ai': 7000, // for the youtube video posters to load
+  'recipes-github-resources-category-index--ebooks-and-whitepapers': 3200,
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-tablet': 3200,
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-narrow': 3200,
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-narrow-filters-open': 3200,
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-tablet-filters-open': 3200,
+  'recipes-github-resources-seo-category-index--light': 3200,
+  'recipes-github-resources-seo-category-index--narrow-light': 3200,
+  'recipes-github-resources-seo-category-index--narrow-filters-open': 3200,
+  'recipes-github-resources-seo-category-index--tablet': 3200,
+  'recipes-github-resources-seo-category-index--tablet-filters-open': 3200,
+  'recipes-github-resources-thank-you-page--light': 3200,
+  'recipes-github-resources-thank-you-page--narrow-light': 3200,
+  'recipes-github-resources-thank-you-page--tablet': 3200,
   'components-textcursoranimation-features--animated-with-long-delay': 4000, // for the animation
   'components-textcursoranimation-features--with-initial-text': 4000, // for the animation
 }

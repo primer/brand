@@ -43,8 +43,8 @@ Body content must sit in one centered, max-width grid framed by the brand's grid
 Examples of this are in the Flexsuite recipes.
 
 - **Do** — keep heroes, `River`s, `ComparisonTable` / `PricingOptions`, connected Card or Pillar groups, forms, `CTABanner`s, and prose on the same `Grid` / `Section` column. Draw thin side rules on the column and full-bleed horizontal rules between major sections.
-- **Do** — for connected `Card` and `Pillar` groups, put block-start and block-end rules on a page-width outer frame outside the centered, max-width `Grid` / `Section`. Put outer inline rules on the centered content container and internal dividers on zero-gap cell wrappers.
-- **Do** — for these custom group frames, make every horizontal rule reach both viewport edges. It may instead end at vertical page-grid rules only when those rules continue beyond the group into adjacent sections.
+- **Do** — use `GridlineGroup` and `GridlineGroup.Item` for connected `Card` and `Pillar` groups. Its default container supplies parent-width block rules around a centered responsive grid. Place it outside constrained page content. When an existing page layout owns the sizing and frame, set `fullWidth` so the inner grid fills its parent and use `outerBorder` to avoid duplicate rules.
+- **Do** — make every horizontal frame rule reach both viewport edges. It may instead end at vertical page-grid rules only when those rules continue beyond the group into adjacent sections.
 - **Do** — preserve rule intersections when the max-width or column count changes at responsive breakpoints.
 
 - **Don't** — put all four outer borders for a `Card` or `Pillar` group on a centered, max-width container. This creates a disconnected box with empty margins around it.
@@ -52,7 +52,7 @@ Examples of this are in the Flexsuite recipes.
 - **Don't** — give sections different widths, add gaps between borders that should connect, or put borders on inset wrappers where their endpoints stop in empty space.
 - **Don't** — stretch content edge-to-edge or let a section bleed full-width unless it is a deliberate background band behind the shared grid.
 
-Retrieve the canonical grouped `Card` or `Pillar` structure with `primer_brand_examples` and carry its companion CSS with the JSX. Do not reproduce that structure from this prose.
+Retrieve the canonical grouped `Card` or `Pillar` structure with `primer_brand_examples`.
 
 - **Mobile** — use a modest, consistent side inset and make sure nothing overflows the viewport.
 
@@ -136,9 +136,9 @@ Resolve exact sizes and weights with `primer_brand_tokens`.
 
 **Do**
 
-- Default to placing connected `Card` or `Pillar` groups in a page-width outer frame around a centered zero-gap `Grid`. Retrieve the current structure and companion CSS with `primer_brand_examples`.
+- Default to `GridlineGroup`'s built-in responsive container for connected `Card` or `Pillar` groups, placed at page width. When a group sits inside an existing frame, use `fullWidth` and the appropriate `outerBorder` value to let the parent own its sizing and rules. Retrieve the current structure with `primer_brand_examples`.
 - When Card images need to stretch to fill the Card width, set `padding="none"` on every `Card.Image` and `hasBorder` on every `Card` to provide visual containment. Place these full-bleed Cards in a regular `Grid` with a clear gap between them; this is a separate visual treatment from gridline Cards. Keep image position and aspect ratio consistent across the group, and retrieve Card examples with `primer_brand_examples` for reference.
-- Draw shared dividers on custom frame/cell wrappers and use `border-radius: 0` there.
+- Use `GridlineGroup` for shared cell dividers and keep frame borders square.
 
 **Don't**
 

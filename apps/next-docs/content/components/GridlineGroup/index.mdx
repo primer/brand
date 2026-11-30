@@ -1,0 +1,234 @@
+---
+title: Gridline group
+description: Separate items in a grid with continuous lines.
+keywords: ['grid', 'gridlines', 'cards', 'divider', 'border', 'group']
+show-tabs: false
+tab-label: React
+ready: true
+source: https://github.com/primer/brand/blob/main/packages/react/src/GridlineGroup/GridlineGroup.tsx
+storybook: '/brand/storybook/?path=/story/components-gridlinegroup--playground'
+---
+
+```js
+import {GridlineGroup, Pillar, Statistic} from '@primer/react-brand'
+```
+
+## Examples
+
+### Default
+
+```jsx live
+<GridlineGroup>
+  <GridlineGroup.Item span={{xsmall: 12, large: 4}}>
+    <Card href="https://github.com" fullWidth backgroundColor="none">
+      <Card.Icon icon={CodeIcon} />
+      <Card.Heading>Collaborate on code</Card.Heading>
+      <Card.Description>Review changes and discuss ideas in one place.</Card.Description>
+    </Card>
+  </GridlineGroup.Item>
+  <GridlineGroup.Item span={{xsmall: 12, large: 4}}>
+    <Card href="https://github.com" fullWidth backgroundColor="none">
+      <Card.Icon icon={WorkflowIcon} />
+      <Card.Heading>Automate workflows</Card.Heading>
+      <Card.Description>Build, test and deploy from your repository.</Card.Description>
+    </Card>
+  </GridlineGroup.Item>
+  <GridlineGroup.Item span={{xsmall: 12, large: 4}}>
+    <Card href="https://github.com" fullWidth backgroundColor="none">
+      <Card.Icon icon={ShieldCheckIcon} />
+      <Card.Heading>Secure your software</Card.Heading>
+      <Card.Description>Find and fix vulnerabilities before they ship.</Card.Description>
+    </Card>
+  </GridlineGroup.Item>
+</GridlineGroup>
+```
+
+### Outer borders
+
+The group is framed on **all** sides by default. Use `outerBorder` to optionally apply borders only to specific sides. Supported values include `inline`, `block` or `none`.
+
+```jsx live
+<Stack direction="vertical">
+  <GridlineGroup outerBorder="inline">
+    <GridlineGroup.Item span={{xsmall: 12, medium: 6}}>
+      <Card href="https://github.com" fullWidth backgroundColor="none">
+        <Card.Heading>Inline outer borders only</Card.Heading>
+      </Card>
+    </GridlineGroup.Item>
+    <GridlineGroup.Item span={{xsmall: 12, medium: 6}}>
+      <Card href="https://github.com" fullWidth backgroundColor="none">
+        <Card.Heading>Inline outer borders only</Card.Heading>
+      </Card>
+    </GridlineGroup.Item>
+  </GridlineGroup>
+  <br />
+  <br />
+  <GridlineGroup outerBorder="block">
+    <GridlineGroup.Item span={{xsmall: 12, medium: 6}}>
+      <Card href="https://github.com" fullWidth backgroundColor="none">
+        <Card.Heading>Block outer borders only</Card.Heading>
+      </Card>
+    </GridlineGroup.Item>
+    <GridlineGroup.Item span={{xsmall: 12, medium: 6}}>
+      <Card href="https://github.com" fullWidth backgroundColor="none">
+        <Card.Heading>Block outer borders only</Card.Heading>
+      </Card>
+    </GridlineGroup.Item>
+  </GridlineGroup>
+
+  <br />
+  <br />
+  <GridlineGroup outerBorder="none">
+    <GridlineGroup.Item span={{xsmall: 12, medium: 6}}>
+      <Card href="https://github.com" fullWidth backgroundColor="none">
+        <Card.Heading>No outer borders only</Card.Heading>
+      </Card>
+    </GridlineGroup.Item>
+    <GridlineGroup.Item span={{xsmall: 12, medium: 6}}>
+      <Card href="https://github.com" fullWidth backgroundColor="none">
+        <Card.Heading>No outer borders</Card.Heading>
+      </Card>
+    </GridlineGroup.Item>
+  </GridlineGroup>
+</Stack>
+```
+
+### Staggered animation
+
+Use `enableAnimation` to apply a staggered animation to each item and `initialAnimationDelay` to delay the first item's entrance.
+
+```jsx filename="noinline"
+const App = () => {
+  const [replayKey, setReplayKey] = React.useState(0)
+
+  return (
+    <Stack direction="vertical" alignItems="center">
+      <GridlineGroup key={replayKey} enableAnimation initialAnimationDelay={400}>
+        <GridlineGroup.Item span={{xsmall: 12, medium: 6}}>
+          <Card href="https://github.com" fullWidth backgroundColor="none">
+            <Card.Heading>Collaborate on code</Card.Heading>
+            <Card.Description>Review changes and discuss ideas in one place.</Card.Description>
+          </Card>
+        </GridlineGroup.Item>
+        <GridlineGroup.Item span={{xsmall: 12, medium: 6}}>
+          <Card href="https://github.com" fullWidth backgroundColor="none">
+            <Card.Heading>Automate workflows</Card.Heading>
+            <Card.Description>Build, test and deploy from your repository.</Card.Description>
+          </Card>
+        </GridlineGroup.Item>
+      </GridlineGroup>
+      <Box>
+        <IconButton icon={SyncIcon} aria-label="Replay animation" onClick={() => setReplayKey(key => key + 1)} />
+      </Box>
+    </Stack>
+  )
+}
+
+render(<App />)
+```
+
+### With Pillar
+
+```jsx filename="noinline"
+const App = () => {
+  const [replayKey, setReplayKey] = React.useState(0)
+
+  return (
+    <Stack direction="vertical" alignItems="center">
+      <GridlineGroup key={replayKey} enableAnimation initialAnimationDelay={400}>
+        <GridlineGroup.Item span={{xsmall: 12, medium: 6, large: 4}}>
+          <Box padding="normal">
+            <Pillar fullWidth>
+              <Pillar.Icon icon={CodeIcon} />
+              <Pillar.Heading>Collaborate on code</Pillar.Heading>
+              <Pillar.Description>Bring your team together to plan, build, and ship software.</Pillar.Description>
+            </Pillar>
+          </Box>
+        </GridlineGroup.Item>
+        <GridlineGroup.Item span={{xsmall: 12, medium: 6, large: 4}}>
+          <Box padding="normal">
+            <Pillar fullWidth>
+              <Pillar.Icon icon={WorkflowIcon} />
+              <Pillar.Heading>Automate workflows</Pillar.Heading>
+              <Pillar.Description>Build, test, and deploy from your repository.</Pillar.Description>
+            </Pillar>
+          </Box>
+        </GridlineGroup.Item>
+        <GridlineGroup.Item span={{xsmall: 12, medium: 6, large: 4}}>
+          <Box padding="normal">
+            <Pillar fullWidth>
+              <Pillar.Icon icon={ShieldCheckIcon} />
+              <Pillar.Heading>Secure your software</Pillar.Heading>
+              <Pillar.Description>Find and fix vulnerabilities before they ship.</Pillar.Description>
+            </Pillar>
+          </Box>
+        </GridlineGroup.Item>
+      </GridlineGroup>
+      <Box>
+        <IconButton icon={SyncIcon} aria-label="Replay animation" onClick={() => setReplayKey(key => key + 1)} />
+      </Box>
+    </Stack>
+  )
+}
+
+render(<App />)
+```
+
+### With Statistic
+
+```jsx filename="noinline"
+const App = () => {
+  const [replayKey, setReplayKey] = React.useState(0)
+
+  return (
+    <Stack direction="vertical" alignItems="center">
+      <GridlineGroup key={replayKey} enableAnimation initialAnimationDelay={400}>
+        <GridlineGroup.Item span={{xsmall: 12, medium: 6, large: 4}}>
+          <Statistic size="small" padding="normal">
+            <Statistic.Heading>100M+</Statistic.Heading>
+            <Statistic.Description>Developers</Statistic.Description>
+          </Statistic>
+        </GridlineGroup.Item>
+        <GridlineGroup.Item span={{xsmall: 12, medium: 6, large: 4}}>
+          <Statistic size="small" padding="normal">
+            <Statistic.Heading>90%</Statistic.Heading>
+            <Statistic.Description>Code coverage</Statistic.Description>
+          </Statistic>
+        </GridlineGroup.Item>
+        <GridlineGroup.Item span={{xsmall: 12, medium: 6, large: 4}}>
+          <Statistic size="small" padding="normal">
+            <Statistic.Heading>3.5K+</Statistic.Heading>
+            <Statistic.Description>Security alerts</Statistic.Description>
+          </Statistic>
+        </GridlineGroup.Item>
+      </GridlineGroup>
+      <Box>
+        <IconButton icon={SyncIcon} aria-label="Replay animation" onClick={() => setReplayKey(key => key + 1)} />
+      </Box>
+    </Stack>
+  )
+}
+
+render(<App />)
+```
+
+## Component props
+
+### GridlineGroup
+
+`GridlineGroup` accepts the [Grid](/layout/Grid) props, except `columnGap`, `rowGap`, `enableGutters` and `enableOverlay`.
+
+| Name                    | Type                                     | Default | Description                                                                   |
+| :---------------------- | :--------------------------------------- | :------ | :---------------------------------------------------------------------------- |
+| `children`              | `GridlineGroup.Item`                     |         | Direct item children.                                                         |
+| `outerBorder`           | `'none'`, `'inline'`, `'block'`, `'all'` | `'all'` | Controls lines around the outside of the group.                               |
+| `enableAnimation`       | `boolean`                                | `false` | Enables staggered entrance animations for items and their gridlines.          |
+| `initialAnimationDelay` | `number`                                 | `0`     | Delays the first item's entrance, in milliseconds, when animation is enabled. |
+| `fullWidth`             | `boolean`                                | `false` | Removes the inner grid's tablet inset and maximum width.                      |
+| `as`                    | `'div'`, `'span'`, `'section'`           | `'div'` | The HTML element of the root.                                                 |
+| `className`             | `string`                                 |         | Custom root class.                                                            |
+| `id`                    | `string`                                 |         | Custom root ID.                                                               |
+
+### GridlineGroup.Item
+
+`GridlineGroup.Item` accepts the [Grid.Column](/layout/Grid) props, including responsive `span` and `start`.

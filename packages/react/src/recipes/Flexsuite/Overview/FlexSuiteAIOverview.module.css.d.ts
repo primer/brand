@@ -1,9 +1,8 @@
 declare const styles: {
-  readonly "cardGridColumn": string;
-  readonly "cardGridColumnArrowHover": string;
   readonly "cardGridContent": string;
   readonly "cardGridFrame": string;
   readonly "cardGridFrameNoTopBorder": string;
+  readonly "cardGridGroup": string;
   readonly "cardGridItem": string;
   readonly "fullWidthTabsPanel": string;
   readonly "heroTrailingPeek": string;

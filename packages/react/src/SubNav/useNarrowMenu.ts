@@ -1,10 +1,10 @@
-import {useCallback, useEffect, useRef, useState} from 'react'
+import {useCallback, useEffect, useRef, useState, type RefObject} from 'react'
 import {useFocusTrap} from '../hooks/useFocusTrap'
 import {useKeyboardEscape} from '../hooks/useKeyboardEscape'
 import {useOnClickOutside} from '../hooks/useOnClickOutside'
 
 // Uses a more traditional burger+takeover menu for narrower viewports.
-export function useNarrowMenu(isLarge: boolean | undefined) {
+export function useNarrowMenu(isLarge: boolean | undefined, toggleRef: RefObject<HTMLButtonElement | null>) {
   const navRef = useRef<HTMLElement>(null)
   const narrowMenuRef = useRef<HTMLDivElement>(null)
   const [isOpen, setIsOpen] = useState(false)
@@ -31,7 +31,12 @@ export function useNarrowMenu(isLarge: boolean | undefined) {
   }, [isLarge])
 
   useOnClickOutside(narrowMenuRef, closeNarrowMenu)
-  useKeyboardEscape(closeNarrowMenu)
+  useKeyboardEscape(() => {
+    if (isNarrowMenuOpen) {
+      closeNarrowMenu()
+      toggleRef.current?.focus()
+    }
+  })
 
   // Locks page scrolling and gives the open menu the space it needs.
   useEffect(() => {

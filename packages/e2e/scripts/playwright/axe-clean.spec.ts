@@ -172,6 +172,9 @@ const testsWithCustomDelay = {
   'components-hero-examples--gridline-expressive-with-image-carousel': 6000, // recipe / example that features long animation sequence
   'recipes-flexsuite-overview--ai': 6000, // recipe with hero animation sequence
   'recipes-flexsuite-category--security': 6000, // recipe with hero animation sequence
+  'recipes-github-resources-thank-you-page--light': 3200, // wait for the hero and card animations before checking contrast
+  'recipes-github-resources-thank-you-page--narrow-light': 3200,
+  'recipes-github-resources-thank-you-page--tablet': 3200,
 }
 const defaultDelay = 1000
 

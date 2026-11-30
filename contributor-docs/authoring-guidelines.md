@@ -94,6 +94,7 @@ These are the Primer Brand maintainers' coding preferences. Follow these guideli
 ## Pages And Recipes
 
 - Follow the [page-design guide](../packages/mcp/content/page-design.md) and its examples when building full-page recipes.
+- Keep new full-page recipe stories self-contained. Give each page its own folder with a unique name, since visual specs are named after it. The folder holds `<Page>.stories.tsx`, `<Page>.module.css` and any unique `fixtures/`.
 
 ## Reference Components
 

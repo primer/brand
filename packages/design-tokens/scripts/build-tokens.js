@@ -173,6 +173,7 @@ const darkJson = require('../src/tokens/base/colors/dark')
     `tokens/functional/components/section/section.json`,
     `tokens/functional/components/logosuite/base.json`,
     `tokens/functional/components/testimonial/base.json`,
+    `tokens/functional/components/hero/base.json`,
   ]
 
   for (const path of filesForResponsiveTokens) {
@@ -269,6 +270,7 @@ const darkJson = require('../src/tokens/base/colors/dark')
     `tokens/functional/components/footer/colors.json`,
     `tokens/functional/components/action-menu/colors.js`,
     `tokens/functional/components/grid/colors.json`,
+    `tokens/functional/components/gridline-group/colors.json`,
     `tokens/functional/components/logosuite/colors.json`,
     `tokens/functional/components/timeline/colors.json`,
     `tokens/functional/components/video-player/colors.js`,

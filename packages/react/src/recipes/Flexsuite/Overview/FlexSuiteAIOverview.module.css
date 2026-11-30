@@ -15,10 +15,6 @@
   block-size: auto;
 }
 
-/*
- * Because gridlines stretch outside the native Grid, we need to use a wrapper.
- * TODO: Create a CardGroup (or similar) component.
- */
 .cardGridFrame {
   width: 100%;
   border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
@@ -33,40 +29,9 @@
   width: 100%;
 }
 
-.cardGridColumn {
-  display: flex;
-}
-
-.cardGridItem {
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
-}
-
-.cardGridColumnArrowHover .cardGridItem {
-  transition: background var(--brand-animation-duration-extended) var(--brand-animation-easing-default);
-}
-
-.cardGridColumnArrowHover .cardGridItem:is(:hover, :focus-within) {
-  background: linear-gradient(180deg, rgba(242, 245, 243, 0.5) 0%, rgba(242, 245, 243, 0) 100%),
-    var(--brand-color-canvas-default);
-}
-
-[data-color-mode='dark'] .cardGridColumnArrowHover .cardGridItem:is(:hover, :focus-within) {
-  background: linear-gradient(180deg, rgba(242, 245, 243, 0.1) 0%, rgba(242, 245, 243, 0) 100%),
-    var(--brand-color-canvas-default);
-}
-
-@media (prefers-color-scheme: dark) {
-  [data-color-mode='auto'] .cardGridColumnArrowHover .cardGridItem:is(:hover, :focus-within) {
-    background: linear-gradient(180deg, rgba(242, 245, 243, 0.1) 0%, rgba(242, 245, 243, 0) 100%),
-      var(--brand-color-canvas-default);
-  }
-}
-
-.cardGridColumn:first-child .cardGridItem {
-  border-block-start: 0;
+.cardGridGroup {
+  --brand-GridlineGroup-borderColor: var(--brand-color-border-muted);
+  box-sizing: border-box;
 }
 
 .resourceCard {
@@ -81,11 +46,6 @@
   .cardGridContent {
     box-sizing: border-box;
     padding-inline: 91px; /* This is intentionally very specific for Refactor*/
-  }
-
-  .cardGridItem {
-    padding: var(--base-size-24);
-    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 
   .resourceCardWithIcon {
@@ -112,21 +72,13 @@
   margin-block-start: var(--base-size-88);
 }
 
-@media screen and (min-width: 63.25rem) {
+@media screen and (min-width: 48rem) {
+  .cardGridGroup {
+    border-inline: var(--brand-borderWidth-thin) solid var(--brand-GridlineGroup-borderColor);
+  }
+
   .cardGridItem {
     padding: var(--base-size-24);
-    border-block-start: 0;
-    border-inline-end: 0;
-    border-inline-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
-  }
-
-  .cardGridColumn:nth-child(n + 4) .cardGridItem {
-    border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
-  }
-
-  .cardGridColumn:nth-child(3n) .cardGridItem,
-  .cardGridColumn:last-child .cardGridItem {
-    border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 }
 

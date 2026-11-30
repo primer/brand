@@ -7,6 +7,8 @@ declare const styles: {
   readonly "customVideo": string;
   readonly "d-lg-none": string;
   readonly "d-none-d-lg-block": string;
+  readonly "resourceHero": string;
+  readonly "resourceHeroDescription": string;
 };
 export = styles;
 
