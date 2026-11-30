@@ -55,13 +55,13 @@
   grid-template-areas: 'button action';
   align-items: center;
   column-gap: var(--base-size-16);
-  min-block-size: var(--brand-AnchorNav-height);
+  min-block-size: calc(var(--brand-AnchorNav-height) - 1px); /* subtract for border */
   padding-inline: var(--base-size-16);
   background-color: var(--brand-color-canvas-default);
 }
 
 .AnchorNav-inner-container--expanded {
-  grid-template-rows: var(--brand-AnchorNav-height) auto;
+  grid-template-rows: calc(var(--brand-AnchorNav-height) - 1px) auto; /* subtract for border */
   grid-template-areas:
     'button action'
     'links links';
@@ -74,7 +74,7 @@
 /* Only a folded action moves into the open menu. Otherwise it stays in the bar. */
 .AnchorNav-inner-container--folded-action {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: var(--brand-AnchorNav-height) auto auto;
+  grid-template-rows: calc(var(--brand-AnchorNav-height) - 1px) auto auto; /* subtract for border */
   grid-template-areas:
     'button'
     'links'
@@ -313,6 +313,7 @@
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-areas: '. links action';
     column-gap: var(--base-size-28);
+    min-block-size: calc(var(--brand-AnchorNav-height) + 1px);
   }
 
   .AnchorNav-menu-button {
