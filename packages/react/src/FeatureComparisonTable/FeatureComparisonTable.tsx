@@ -57,7 +57,7 @@ export type FeatureComparisonTableProps = PropsWithChildren<
 
 type GroupOpenState = {
   breakpoint: BreakpointCategory
-  groups: Record<string, {signature: string; open: boolean}>
+  groups: Partial<Record<string, {signature: string; open: boolean}>>
 }
 
 const toggleAllGroupsControlKey = 'toggleAllGroups'
@@ -104,26 +104,29 @@ const FeatureComparisonTableRoot = forwardRef<HTMLDivElement, FeatureComparisonT
     const hasStickyHeaders = useFeatureComparisonTableStickyHeaders(tableRef, breakpoint === 'wide', items.length > 0)
     const [groupOpenState, setGroupOpenState] = useState<GroupOpenState>({breakpoint, groups: {}})
 
-    // Expanded state resets to each group's defaults whenever the layout changes.
-    if (groupOpenState.breakpoint !== breakpoint) {
-      setGroupOpenState({breakpoint, groups: {}})
-    }
-
     const getExpandedSignature = (expanded: FeatureComparisonTableGroupProps['expanded']) =>
       typeof expanded === 'boolean'
         ? String(expanded)
         : expanded
         ? `${expanded.narrow}-${expanded.regular}-${expanded.wide}`
         : 'default'
+    const storedGroupStates = groupOpenState.breakpoint === breakpoint ? groupOpenState.groups : {}
+    const nextGroupStates = {...storedGroupStates}
+    let shouldUpdateGroupOpenState = groupOpenState.breakpoint !== breakpoint
     const groupStates = groups.map(group => {
       const {expanded} = group.props
       const identity = String(group.key)
       const signature = getExpandedSignature(expanded)
-      const state = groupOpenState.breakpoint === breakpoint ? groupOpenState.groups[identity] : undefined
+      const state = storedGroupStates[identity]
       const defaultOpen =
         typeof expanded === 'boolean' ? expanded : expanded ? expanded[breakpoint] : breakpoint !== 'narrow'
+      if (state?.signature !== signature) {
+        nextGroupStates[identity] = {signature, open: defaultOpen}
+        shouldUpdateGroupOpenState = true
+      }
       return {identity, signature, open: state?.signature === signature ? state.open : defaultOpen}
     })
+    if (shouldUpdateGroupOpenState) setGroupOpenState({breakpoint, groups: nextGroupStates})
     const allGroupsCollapsed = groupStates.every(({open}) => !open)
 
     const setGroupsOpen = (nextStates: typeof groupStates) =>
@@ -256,7 +259,7 @@ const FeatureComparisonTableRoot = forwardRef<HTMLDivElement, FeatureComparisonT
             ;(breakpoint === 'wide' ? tableControlsRef : narrowControlsRef).current[toggleAllGroupsControlKey] = element
           }}
           size="small"
-          trailingVisual={allGroupsCollapsed ? ChevronDownIcon : ChevronUpIcon}
+          trailingVisual={allGroupsCollapsed ? <ChevronDownIcon /> : <ChevronUpIcon />}
           type="button"
           variant="subtle"
         >

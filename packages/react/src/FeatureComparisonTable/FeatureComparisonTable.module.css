@@ -89,8 +89,8 @@
 }
 
 .FeatureComparisonTable__descriptionIcon svg {
-  width: var(--base-size-12);
-  height: var(--base-size-12);
+  width: var(--base-size-8);
+  height: var(--base-size-8);
 }
 
 .FeatureComparisonTable__cell {

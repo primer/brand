@@ -4,6 +4,7 @@ import '@testing-library/jest-dom'
 import userEvent from '@testing-library/user-event'
 import {axe, toHaveNoViolations} from 'jest-axe'
 import '../test-utils/mocks/match-media-mock'
+import {Button} from '../Button'
 import {
   FeatureComparisonTable,
   type FeatureComparisonTableGroupProps,
@@ -801,6 +802,23 @@ describe('FeatureComparisonTable', () => {
     expect(getByRole('group')).toHaveAttribute('open')
   })
 
+  it('resets group state when expanded configuration returns to a previous value', async () => {
+    setBreakpoint(wideBreakpoint)
+    const user = userEvent.setup()
+    const {getByRole, rerender} = render(<Component expanded={false} />)
+    const getGroupControl = () => getByRole('button', {name: 'Core features'})
+
+    expect(getGroupControl()).toHaveAttribute('aria-expanded', 'false')
+    await user.click(getGroupControl())
+    expect(getGroupControl()).toHaveAttribute('aria-expanded', 'true')
+
+    rerender(<Component expanded />)
+    expect(getGroupControl()).toHaveAttribute('aria-expanded', 'true')
+
+    rerender(<Component expanded={false} />)
+    expect(getGroupControl()).toHaveAttribute('aria-expanded', 'false')
+  })
+
   it.each([
     [narrowBreakpoint, 'Expand all features', 'Collapse all features'],
     [wideBreakpoint, 'Collapse all features', 'Expand all features'],
@@ -812,12 +830,21 @@ describe('FeatureComparisonTable', () => {
       breakpoint === wideBreakpoint
         ? getByRole('button', {name: 'Core features'})
         : within(getByRole('group')).getByRole('heading', {name: 'Core features'}).parentElement
+    const getBulkToggle = (label: string) => {
+      const toggle = getByRole('button', {name: label})
+      const visual = within(toggle).getByTestId(Button.testIds.trailingVisual)
+      expect(visual).toBeVisible()
+      expect(visual.firstElementChild).toHaveClass(
+        label === 'Expand all features' ? 'octicon-chevron-down' : 'octicon-chevron-up',
+      )
+      return toggle
+    }
     const initialExpanded = getGroupControl()!.getAttribute('aria-expanded')
 
-    await user.click(getByRole('button', {name: initialLabel}))
+    await user.click(getBulkToggle(initialLabel))
     await waitFor(() => expect(getGroupControl()).toHaveAttribute('aria-expanded', String(initialExpanded !== 'true')))
 
-    await user.click(getByRole('button', {name: toggledLabel}))
+    await user.click(getBulkToggle(toggledLabel))
     await waitFor(() => expect(getGroupControl()).toHaveAttribute('aria-expanded', initialExpanded))
     expect(getByRole('button', {name: initialLabel})).toBeInTheDocument()
   })
@@ -890,32 +917,45 @@ describe('FeatureComparisonTable', () => {
     expect(within(getByRole('group')).getByRole('heading', {name: 'Core features'}).parentElement).toHaveFocus()
   })
 
-  it('keeps row description state and focus when the layout changes', async () => {
-    const user = userEvent.setup()
-    const {getByRole} = render(
-      <FeatureComparisonTable>
-        <FeatureComparisonTable.Heading>Compare features</FeatureComparisonTable.Heading>
-        <FeatureComparisonTable.Item>
-          <FeatureComparisonTable.ItemHeading>Free</FeatureComparisonTable.ItemHeading>
-        </FeatureComparisonTable.Item>
-        <FeatureComparisonTable.Group expanded>
-          <FeatureComparisonTable.GroupHeading>Core features</FeatureComparisonTable.GroupHeading>
-          <FeatureComparisonTable.Row>
-            <FeatureComparisonTable.RowHeading>Codespaces</FeatureComparisonTable.RowHeading>
-            <FeatureComparisonTable.RowDescription>Develop in the cloud</FeatureComparisonTable.RowDescription>
-            <FeatureComparisonTable.Cell variant="included" />
-          </FeatureComparisonTable.Row>
-        </FeatureComparisonTable.Group>
-      </FeatureComparisonTable>,
-    )
+  it.each([
+    {wideExpanded: true, focusTarget: 'Codespaces Hide description'},
+    {wideExpanded: false, focusTarget: 'Core features'},
+  ])(
+    'moves focus to $focusTarget and preserves row description state on resize',
+    async ({wideExpanded, focusTarget}) => {
+      const user = userEvent.setup()
+      const {getByRole} = render(
+        <FeatureComparisonTable>
+          <FeatureComparisonTable.Heading>Compare features</FeatureComparisonTable.Heading>
+          <FeatureComparisonTable.Item>
+            <FeatureComparisonTable.ItemHeading>Free</FeatureComparisonTable.ItemHeading>
+          </FeatureComparisonTable.Item>
+          <FeatureComparisonTable.Group expanded={{narrow: true, regular: true, wide: wideExpanded}}>
+            <FeatureComparisonTable.GroupHeading>Core features</FeatureComparisonTable.GroupHeading>
+            <FeatureComparisonTable.Row>
+              <FeatureComparisonTable.RowHeading>Codespaces</FeatureComparisonTable.RowHeading>
+              <FeatureComparisonTable.RowDescription>Develop in the cloud</FeatureComparisonTable.RowDescription>
+              <FeatureComparisonTable.Cell variant="included" />
+            </FeatureComparisonTable.Row>
+          </FeatureComparisonTable.Group>
+        </FeatureComparisonTable>,
+      )
 
-    await user.click(getByRole('button', {name: /Codespaces/}))
-    setBreakpoint(wideBreakpoint)
+      await user.click(getByRole('button', {name: 'Codespaces Show description'}))
+      const focus = HTMLButtonElement.prototype.focus
+      // JSDOM can focus buttons inside hidden rows, unlike browsers.
+      jest
+        .spyOn(HTMLButtonElement.prototype, 'focus')
+        .mockImplementation(function focusVisibleButton(this: HTMLButtonElement, options) {
+          if (!this.closest('tbody[hidden]')) focus.call(this, options)
+        })
+      setBreakpoint(wideBreakpoint)
 
-    const toggle = getByRole('button', {name: /Codespaces/})
-    expect(toggle).toHaveFocus()
-    expect(toggle).toHaveAttribute('aria-expanded', 'true')
-  })
+      expect(getByRole('button', {name: focusTarget})).toHaveFocus()
+      if (!wideExpanded) await user.click(getByRole('button', {name: 'Core features'}))
+      expect(getByRole('button', {name: 'Codespaces Hide description'})).toHaveAttribute('aria-expanded', 'true')
+    },
+  )
 
   it('preserves the focused keyed group through wide rerenders, reordering, and layout changes', () => {
     setBreakpoint(wideBreakpoint)
