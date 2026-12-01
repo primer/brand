@@ -172,10 +172,8 @@ const SubNavRoot = memo(
       const resolvedMenuLabels = {...defaultMenuLabels, ...menuLabels}
 
       const {isLarge} = useWindowSize()
-      const {navRef, narrowMenuRef, isNarrowMenuOpen, closeNarrowMenu, toggleNarrowMenu} = useNarrowMenu(
-        isLarge,
-        narrowButtonRef,
-      )
+      const {navRef, narrowMenuRef, isNarrowMenuOpen, closeNarrowMenu, toggleNarrowMenu, isNarrowLabelHidden} =
+        useNarrowMenu(isLarge, narrowButtonRef, children)
       const childrenArr = Children.toArray(children)
 
       const activeLink = childrenArr.find(child => {
@@ -295,7 +293,7 @@ const SubNavRoot = memo(
             <span
               className={clsx(
                 styles['SubNav__overlay-toggle-content'],
-                !activeLinklabel && styles['SubNav__overlay-toggle-content--end'],
+                (!activeLinklabel || isNarrowLabelHidden) && styles['SubNav__overlay-toggle-content--end'],
               )}
             >
               <button
@@ -316,7 +314,15 @@ const SubNavRoot = memo(
                 }
               >
                 {activeLinklabel && (
-                  <Text as="span" size="100">
+                  <Text
+                    as="span"
+                    size="100"
+                    className={clsx(
+                      styles['SubNav__overlay-toggle-text'],
+                      isNarrowLabelHidden && styles['SubNav__overlay-toggle-text--hidden'],
+                    )}
+                    aria-hidden={isNarrowLabelHidden || undefined}
+                  >
                     {activeLinklabel}
                   </Text>
                 )}
@@ -335,6 +341,7 @@ const SubNavRoot = memo(
           idForLinkContainer,
           isNarrowMenuOpen,
           activeLinklabel,
+          isNarrowLabelHidden,
           resolvedMenuLabels.closeLabel,
           resolvedMenuLabels.menuLabel,
           resolvedMenuLabels.activeLabel,

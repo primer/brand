@@ -147,6 +147,31 @@ describe('SubNav', () => {
     })
   }
 
+  const enableNarrowLabelMeasurements = () => {
+    global.ResizeObserver = jest.fn().mockImplementation(callback => {
+      observerCallbacks.push(callback)
+      return resizeObserverMock
+    })
+    jest.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains('SubNav__overlay-toggle-content') ? availableWidth : 0
+    })
+    jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return new DOMRect(0, 0, this.tagName === 'svg' ? (this.isConnected ? 13 : 0) : linkWidth, 24)
+    })
+    const getStyles = window.getComputedStyle
+    jest.spyOn(window, 'getComputedStyle').mockImplementation(element => {
+      const styles = getStyles(element)
+      if (element.classList.contains('SubNav__overlay-toggle-content')) {
+        styles.paddingInlineStart = '16px'
+      } else if (element.classList.contains('SubNav__overlay-toggle-label')) {
+        styles.paddingInlineStart = '12px'
+        styles.paddingInlineEnd = '12px'
+        styles.columnGap = '6px'
+      }
+      return styles
+    })
+  }
+
   // Reports an open/close event without recreating the browser's interactions.
   const notifyPopoverToggle = (menu: HTMLElement, newState: 'open' | 'closed') => {
     act(() => {
@@ -1072,6 +1097,66 @@ describe('SubNav', () => {
     await userEvent.click(button)
     expect(button).toHaveAccessibleName(`Close navigation menu. Current page: ${title}`)
     expect(button).toHaveTextContent(title)
+  })
+
+  it.each([
+    {width: 158, hidden: true},
+    {width: 159, hidden: false},
+    {width: 160, hidden: false},
+  ])('hides the narrow label only when it exceeds the available width: $width', ({width, hidden}) => {
+    enableNarrowLabelMeasurements()
+    availableWidth = width
+    const {getByRole} = render(<MockSubNavFixture />)
+    const button = getByRole('button', {name: 'Navigation menu. Current page: page three'})
+    const label = within(button).getByText('page three')
+
+    expect(label.classList.contains('SubNav__overlay-toggle-text--hidden')).toBe(hidden)
+    expect(label.hasAttribute('aria-hidden')).toBe(hidden)
+    expect(resizeObserverMock.observe).toHaveBeenCalledWith(label)
+  })
+
+  it('restores a hidden narrow label when space returns and rechecks font-size changes', async () => {
+    enableNarrowLabelMeasurements()
+    availableWidth = 150
+    const {getByRole, unmount} = render(<MockSubNavFixture />)
+    const button = getByRole('button', {name: 'Navigation menu. Current page: page three'})
+    const label = within(button).getByText('page three')
+
+    expect(label).toHaveClass('SubNav__overlay-toggle-text--hidden')
+    await userEvent.click(button)
+    expect(button).toHaveAccessibleName('Close navigation menu. Current page: page three')
+    expect(label).toHaveClass('SubNav__overlay-toggle-text--hidden')
+    expect(getByRole('link', {name: 'page three'})).toHaveAttribute('aria-current', 'page')
+    await resize()
+    expect(label).toHaveClass('SubNav__overlay-toggle-text--hidden')
+
+    availableWidth = 300
+    await resize()
+    expect(label).not.toHaveClass('SubNav__overlay-toggle-text--hidden')
+    linkWidth = 250
+    await resize()
+    expect(label).toHaveClass('SubNav__overlay-toggle-text--hidden')
+    await resize()
+    expect(label).toHaveClass('SubNav__overlay-toggle-text--hidden')
+
+    unmount()
+    expect(resizeObserverMock.disconnect).toHaveBeenCalled()
+  })
+
+  it('remeasures the narrow label when the current page changes', () => {
+    enableNarrowLabelMeasurements()
+    const {getByRole, rerender} = render(<MockSubNavFixture />)
+    expect(within(getByRole('button')).getByText('page three')).not.toHaveClass('SubNav__overlay-toggle-text--hidden')
+
+    linkWidth = 300
+    rerender(
+      <MockSubNavFixture data={[{title: 'A longer current page label', href: '#current', 'aria-current': 'page'}]} />,
+    )
+    expect(
+      within(getByRole('button', {name: 'Navigation menu. Current page: A longer current page label'})).getByText(
+        'A longer current page label',
+      ),
+    ).toHaveClass('SubNav__overlay-toggle-text--hidden')
   })
 
   it('shows the current submenu parent without its submenu links in the narrow button', () => {
