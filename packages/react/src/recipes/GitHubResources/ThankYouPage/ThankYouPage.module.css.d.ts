@@ -1,6 +1,6 @@
 declare const styles: {
   readonly "backLink": string;
-  readonly "cardCell": string;
+  readonly "card": string;
   readonly "cardContainer": string;
   readonly "cardDescription": string;
   readonly "cardFrame": string;

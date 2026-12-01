@@ -39,9 +39,13 @@ describe('ResourceFilters', () => {
     HTMLElement.prototype.scrollIntoView = originalScrollIntoView
   })
 
-  const renderFilters = (initialDraftFilters?: ResourceFilterValues) => {
+  const renderFilters = (
+    initialDraftFilters?: ResourceFilterValues,
+    appliedFilters: ResourceFilterValues = {topics: ['ai']},
+    groups: ResourceFilterGroup[] = [topicGroup],
+  ) => {
     const onApply = jest.fn()
-    const props = {groups: [topicGroup], appliedFilters: {topics: ['ai']}, initialDraftFilters, labels, onApply}
+    const props = {groups, appliedFilters, initialDraftFilters, labels, onApply}
     const result = render(<ResourceFilters {...props} />)
     const dialog = result.container.querySelector('dialog')
     if (!dialog) throw new Error('Expected the narrow filters dialog')
@@ -137,6 +141,34 @@ describe('ResourceFilters', () => {
     expect(within(panel).getByRole('checkbox', {name: 'AI'})).toBeChecked()
     expect(within(panel).getByRole('checkbox', {name: 'Cloud'})).not.toBeChecked()
   })
+
+  it.each<ResourceFilterValues>([{}, {types: ['ebook']}])(
+    'normalizes missing groups when resetting to applied filters %j',
+    async appliedFilters => {
+      const {dialog, toggle, getByRole, props, rerender, onApply} = renderFilters(undefined, appliedFilters, [
+        typeGroup,
+        topicGroup,
+      ])
+      fireEvent.click(within(dialog).getByRole('checkbox', {name: 'Cloud'}))
+      fireEvent.click(within(dialog).getByRole('button', {name: 'Close filters'}))
+      fireEvent.click(toggle)
+
+      expect(within(dialog).getByRole('checkbox', {name: 'Cloud'})).not.toBeChecked()
+      expect(within(dialog).getByRole('checkbox', {name: 'Ebook'})).toHaveProperty('checked', 'types' in appliedFilters)
+      fireEvent.click(within(dialog).getByRole('checkbox', {name: 'AI'}))
+      jest.mocked(useWindowSize).mockReturnValue({width: 1280})
+      await act(async () => rerender(<ResourceFilters {...props} />))
+
+      const panel = getByRole('complementary', {name: 'Filters'})
+      expect(within(panel).getByRole('checkbox', {name: 'AI'})).not.toBeChecked()
+      fireEvent.click(within(panel).getByRole('button', {name: 'Apply'}))
+      expect(onApply).toHaveBeenCalledWith({types: [], topics: [], ...appliedFilters})
+
+      rerender(<ResourceFilters {...props} appliedFilters={{topics: ['cloud']}} />)
+      expect(within(panel).getByRole('checkbox', {name: 'Ebook'})).not.toBeChecked()
+      expect(within(panel).getByRole('checkbox', {name: 'Cloud'})).toBeChecked()
+    },
+  )
 
   it.each([
     ['above', 50],

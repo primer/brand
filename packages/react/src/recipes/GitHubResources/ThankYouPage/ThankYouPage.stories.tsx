@@ -123,8 +123,14 @@ export const Light: Story = {
               <Box className={styles.cardContainer}>
                 <GridlineGroup outerBorder="inline" fullWidth>
                   {resources.map(card => (
-                    <GridlineGroup.Item key={card.headingKey} span={{xsmall: 12, large: 4}} className={styles.cardCell}>
-                      <Card href={card.href} variant="minimal" fullWidth ctaText={t('GitHubResources:readMore')}>
+                    <GridlineGroup.Item key={card.headingKey} span={{xsmall: 12, large: 4}}>
+                      <Card
+                        href={card.href}
+                        variant="minimal"
+                        fullWidth
+                        ctaText={t('GitHubResources:readMore')}
+                        className={styles.card}
+                      >
                         <Card.Image src={card.image} alt="" aspectRatio="custom" />
                         <Card.Tokens className={styles.cardTokens}>
                           <Token className={styles.resourceToken}>{t(card.tagKey)}</Token>

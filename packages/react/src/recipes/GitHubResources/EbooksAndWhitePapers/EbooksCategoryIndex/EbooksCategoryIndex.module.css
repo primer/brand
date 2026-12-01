@@ -81,7 +81,7 @@
   scroll-margin-block-start: var(--base-size-24);
 }
 
-.cardCell {
+.results .card {
   padding: var(--base-size-32) var(--base-size-20);
 }
 
@@ -152,13 +152,17 @@
     border-inline: 0;
   }
 
-  .cardCell {
+  .results .card {
     padding: calc(var(--base-size-64) - var(--base-size-8)) var(--base-size-40);
   }
 }
 
 @media screen and (min-width: 80rem) {
-  .cardCell {
+  .container {
+    inline-size: 100%;
+  }
+
+  .results .card {
     padding-inline: var(--base-size-60);
   }
 }

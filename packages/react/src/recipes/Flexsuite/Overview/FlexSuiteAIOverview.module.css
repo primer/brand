@@ -67,7 +67,7 @@
   }
 }
 
-.fullWidthTabsPanel :global([class*='Tabs__panelContainer']) {
+.fullWidthTabsPanel > :has(> .pricingTabsPanel) {
   width: 100%;
   justify-self: stretch;
   margin-block-start: var(--base-size-88);
@@ -78,8 +78,9 @@
     border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 
-  .cardGridItem {
-    padding: var(--base-size-24);
+  .resourceCard {
+    padding-block: calc(var(--brand-Card-padding-block) + var(--base-size-24));
+    padding-inline: calc(var(--brand-Card-padding-inline) + var(--base-size-24));
   }
 }
 

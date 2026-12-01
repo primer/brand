@@ -219,8 +219,12 @@ export function AnimationProvider({
 
     if (!disableAnimations && animationTrigger === 'click') {
       const handleClick = (event: MouseEvent) => {
-        const target = event.target as HTMLElement
-        if (getAnimatedElements().includes(target)) {
+        const target = event.target
+        if (
+          target instanceof Element &&
+          target.classList.contains(styles.Animation) &&
+          target.closest('[data-animation-provider]')?.id === uniqueId
+        ) {
           target.classList.add(styles['Animation--active'])
         }
       }
@@ -231,7 +235,7 @@ export function AnimationProvider({
         document.removeEventListener('click', handleClick)
       }
     }
-  }, [children, disableAnimations, animationTrigger, visibilityOptions, runOnce, getAnimatedElements])
+  }, [children, disableAnimations, animationTrigger, visibilityOptions, runOnce, getAnimatedElements, uniqueId])
   return (
     <AnimationContext.Provider value={contextValue}>
       <div id={uniqueId} data-animation-provider>

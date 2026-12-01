@@ -146,6 +146,40 @@ describe('AnimationProvider', () => {
     expect(getByText('One').style.transitionDelay).toBe('')
   })
 
+  it('only activates clicked animations owned by the click-triggered provider', () => {
+    const {getByText} = render(
+      <AnimationProvider animationTrigger="click">
+        <Animate animate="fade-in">Outer</Animate>
+        <AnimationProvider>
+          <Animate animate="fade-in">Inner</Animate>
+        </AnimationProvider>
+      </AnimationProvider>,
+    )
+
+    fireEvent.click(getByText('Inner'))
+    expect(getByText('Inner')).not.toHaveClass('Animation--active')
+    fireEvent.click(getByText('Outer'))
+    expect(getByText('Outer')).toHaveClass('Animation--active')
+    fireEvent.click(document)
+  })
+
+  it('does not scan animated descendants on document clicks', () => {
+    const {container, getByText} = render(
+      <AnimationProvider animationTrigger="click">
+        <Animate animate="fade-in">One</Animate>
+      </AnimationProvider>,
+    )
+    const provider = container.firstElementChild
+    if (!provider) throw new Error('Expected the animation provider')
+    const queryAnimatedElements = jest.spyOn(provider, 'querySelectorAll')
+
+    fireEvent.click(document.body)
+    fireEvent.click(getByText('One'))
+
+    expect(getByText('One')).toHaveClass('Animation--active')
+    expect(queryAnimatedElements).not.toHaveBeenCalled()
+  })
+
   it('does not observe or restagger a nested immediate provider', () => {
     const {getByText} = render(
       <AnimationProvider staggerDelayIncrement={500} initialDelay={400}>

@@ -103,6 +103,7 @@
 }
 
 .filterOption {
+  position: relative;
   min-block-size: var(--base-size-40);
   align-items: center;
   padding-inline: var(--base-size-12);
@@ -114,8 +115,16 @@
 }
 
 .filterOption .filterOptionLabel {
+  position: static;
   color: var(--brand-color-text-muted);
   font-weight: var(--base-text-weight-regular);
+}
+
+.filterOptionLabel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
 }
 
 .filterOptionSelected .filterOptionLabel,

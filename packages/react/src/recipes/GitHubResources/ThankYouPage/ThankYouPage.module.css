@@ -1,13 +1,11 @@
 .page {
-  /* TODO: Figma's shared content column is 1296px; Section's current token is 1280px. */
-  --resources-max-width: calc(var(--brand-Section-container-maxWidth) + var(--base-size-16));
   font-family: var(--brand-body-fontFamily);
 }
 
 .navigationInner {
   margin-inline: auto;
   inline-size: calc(100% - var(--base-size-32));
-  max-inline-size: var(--resources-max-width);
+  max-inline-size: var(--brand-Section-container-maxWidth);
 }
 
 .backLink {
@@ -15,7 +13,7 @@
 }
 
 .heroSurface {
-  max-inline-size: var(--resources-max-width);
+  max-inline-size: var(--brand-Section-container-maxWidth);
   margin-inline: auto;
 }
 
@@ -146,24 +144,24 @@
 
 .cardContainer {
   inline-size: calc(100% - var(--base-size-40));
-  max-inline-size: var(--resources-max-width);
+  max-inline-size: var(--brand-Section-container-maxWidth);
   margin-inline: auto;
 }
 
-.cardCell {
+.cardContainer .card {
   /* TODO: The ebook artwork's design slot is 312 by 178, not exactly 16:9. */
   --brand-image-aspectRatio: 312 / 178;
   padding-block: var(--base-size-32) calc(var(--base-size-28) + var(--brand-borderWidth-thin));
   padding-inline: var(--base-size-20);
 }
 
-.cardCell .cardTokens {
+.card .cardTokens {
   /* Card.Image's wrapper already contributes 28px of the design's 32px gap. */
   margin-block-start: var(--base-size-4);
   margin-block-end: calc(var(--base-size-16) + var(--base-size-2));
 }
 
-.cardCell .cardDescription {
+.card .cardDescription {
   /* TODO: The design's 1.6 body line-height is not available in the shared text tokens. */
   line-height: 1.6;
 }
@@ -221,17 +219,22 @@
     padding-block: var(--base-size-88);
   }
 
-  .cardCell {
+  .cardContainer .card {
     padding: calc(var(--base-size-64) - var(--base-size-8)) var(--base-size-40);
   }
 
-  .cardCell .cardTokens {
+  .card .cardTokens {
     margin-block-end: calc(var(--base-size-20) + var(--base-size-2));
   }
 }
 
 @media screen and (min-width: 80rem) {
-  .cardCell {
+  .heroSurface,
+  .cardContainer {
+    inline-size: 100%;
+  }
+
+  .cardContainer .card {
     padding-inline: var(--base-size-60);
   }
 }

@@ -139,6 +139,7 @@ Resolve exact sizes and weights with `primer_brand_tokens`.
 - Default to `GridlineGroup`'s built-in responsive container for connected `Card` or `Pillar` groups, placed at page width. When a group sits inside an existing frame, use `fullWidth` and the appropriate `outerBorder` value to let the parent own its sizing and rules. Retrieve the current structure with `primer_brand_examples`.
 - When Card images need to stretch to fill the Card width, set `padding="none"` on every `Card.Image` and `hasBorder` on every `Card` to provide visual containment. Place these full-bleed Cards in a regular `Grid` with a clear gap between them; this is a separate visual treatment from gridline Cards. Keep image position and aspect ratio consistent across the group, and retrieve Card examples with `primer_brand_examples` for reference.
 - Use `GridlineGroup` for shared cell dividers and keep frame borders square.
+- Put card spacing on the `Card`, not its `GridlineGroup.Item`, so the link covers the whole cell, including its padding.
 
 **Don't**
 

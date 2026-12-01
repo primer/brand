@@ -1,6 +1,5 @@
 declare const styles: {
   readonly "card": string;
-  readonly "cardCell": string;
   readonly "collection": string;
   readonly "container": string;
   readonly "documentDotMove": string;

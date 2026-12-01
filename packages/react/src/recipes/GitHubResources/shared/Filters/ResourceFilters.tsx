@@ -1,4 +1,4 @@
-import React, {useEffect, useId, useRef, useState} from 'react'
+import React, {useEffect, useId, useMemo, useRef, useState} from 'react'
 import {FilterIcon, TriangleDownIcon, TriangleUpIcon} from '@primer/octicons-react'
 import {clsx} from 'clsx'
 
@@ -43,10 +43,14 @@ export function ResourceFilters({
   onApply,
 }: ResourceFiltersProps) {
   const [isFiltersOpen, setIsFiltersOpen] = useState(initiallyOpen)
-  const emptyFilters = groups.reduce<ResourceFilterValues>((filters, group) => {
-    filters[group.key] = []
-    return filters
-  }, {})
+  const emptyFilters = useMemo(
+    () =>
+      groups.reduce<ResourceFilterValues>((filters, group) => {
+        filters[group.key] = []
+        return filters
+      }, {}),
+    [groups],
+  )
   const [draftFilters, setDraftFilters] = useState<ResourceFilterValues>(() => ({
     ...emptyFilters,
     ...appliedFilters,
@@ -78,11 +82,11 @@ export function ResourceFilters({
 
     if (isWide && (!wasWideRef.current || appliedFiltersChanged)) {
       setIsFiltersOpen(false)
-      setDraftFilters(appliedFilters)
+      setDraftFilters({...emptyFilters, ...appliedFilters})
     }
     previousAppliedFiltersRef.current = appliedFilters
     wasWideRef.current = isWide
-  }, [isWide, appliedFilters])
+  }, [isWide, appliedFilters, emptyFilters])
 
   useEffect(() => {
     if (!isFiltersOpen || isWide) return
@@ -157,7 +161,7 @@ export function ResourceFilters({
 
   const handleCloseFilters = () => {
     if (closingRef.current) return
-    setDraftFilters(appliedFilters)
+    setDraftFilters({...emptyFilters, ...appliedFilters})
     closeFilters()
   }
 

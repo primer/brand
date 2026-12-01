@@ -219,7 +219,7 @@ export const EbooksAndWhitepapers: Story = {
                   initialAnimationDelay={resultsRevision === 0 ? 750 : 0}
                 >
                   {visibleResources.map(resource => (
-                    <GridlineGroup.Item key={resource.id} span={{xsmall: 12, medium: 6}} className={styles.cardCell}>
+                    <GridlineGroup.Item key={resource.id} span={{xsmall: 12, medium: 6}}>
                       <Card
                         href={resource.href}
                         fullWidth

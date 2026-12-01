@@ -157,11 +157,7 @@ export function FlexSuiteAIDetailsPlaylistTemplate({content}: FlexSuiteAIDetails
         <Box className={overviewStyles.cardGridContent}>
           <GridlineGroup fullWidth outerBorder="none" className={overviewStyles.cardGridGroup}>
             {content.resources.cards.map((card, index) => (
-              <GridlineGroup.Item
-                key={card.heading}
-                span={{xsmall: 12, large: 4}}
-                className={overviewStyles.cardGridItem}
-              >
+              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}}>
                 <Card
                   href="#"
                   fullWidth

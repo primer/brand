@@ -244,7 +244,7 @@ export const Light: Story = {
                   initialAnimationDelay={resultsRevision === 0 ? 750 : 0}
                 >
                   {visibleArticles.map(article => (
-                    <GridlineGroup.Item key={article.id} span={{xsmall: 12, medium: 6}} className={styles.cardCell}>
+                    <GridlineGroup.Item key={article.id} span={{xsmall: 12, medium: 6}}>
                       <Card
                         href={article.href}
                         fullWidth

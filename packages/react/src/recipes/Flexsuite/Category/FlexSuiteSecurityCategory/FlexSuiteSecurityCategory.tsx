@@ -102,7 +102,7 @@ export function FlexSuiteSecurityCategoryTemplate({content}: FlexSuiteSecurityCa
         <Box className={styles.cardGridContent}>
           <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
             {content.highlights.map((card, index) => (
-              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}} className={styles.cardGridItem}>
+              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}}>
                 <Card
                   href="#"
                   fullWidth
@@ -149,7 +149,7 @@ export function FlexSuiteSecurityCategoryTemplate({content}: FlexSuiteSecurityCa
         <Box className={styles.cardGridContent}>
           <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
             {content.capabilities.map(card => (
-              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 6}} className={styles.cardGridItem}>
+              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 6}}>
                 <Card
                   href="#"
                   fullWidth
@@ -178,7 +178,7 @@ export function FlexSuiteSecurityCategoryTemplate({content}: FlexSuiteSecurityCa
         <Box className={styles.cardGridContent}>
           <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
             {content.customerStories.cards.map(card => (
-              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}} className={styles.cardGridItem}>
+              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}}>
                 <Card href="#" fullWidth ctaVariant="arrow" className={styles.resourceCard}>
                   {card.tag ? (
                     <Card.Tokens>
@@ -256,7 +256,7 @@ export function FlexSuiteSecurityCategoryTemplate({content}: FlexSuiteSecurityCa
         <Box className={styles.cardGridContent}>
           <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
             {content.resources.cards.map(card => (
-              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}} className={styles.cardGridItem}>
+              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}}>
                 <Card
                   href="#"
                   fullWidth

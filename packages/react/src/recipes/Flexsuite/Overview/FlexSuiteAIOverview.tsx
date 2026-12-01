@@ -167,7 +167,7 @@ export function FlexSuiteAIOverviewTemplate({content}: FlexSuiteAIOverviewTempla
           <Box className={styles.cardGridContent}>
             <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
               {content.resourceCards.map((card, index) => (
-                <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}} className={styles.cardGridItem}>
+                <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}}>
                   <Card
                     href="#"
                     fullWidth
@@ -302,7 +302,7 @@ export function FlexSuiteAIOverviewTemplate({content}: FlexSuiteAIOverviewTempla
           <Box className={styles.cardGridContent}>
             <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
               {content.organization.cards.map((card, index) => (
-                <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}} className={styles.cardGridItem}>
+                <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}}>
                   <Card
                     href="#"
                     fullWidth
@@ -342,7 +342,7 @@ export function FlexSuiteAIOverviewTemplate({content}: FlexSuiteAIOverviewTempla
             <Tabs.Item key={tab}>{tab}</Tabs.Item>
           ))}
           {content.plans.tabs.map(tab => (
-            <Tabs.Panel key={tab}>
+            <Tabs.Panel key={tab} className={styles.pricingTabsPanel}>
               <Box className={styles.cardGridFrame} backgroundColor="default">
                 <Grid>
                   <Grid.Column span={12}>
@@ -477,7 +477,7 @@ export function FlexSuiteAIOverviewTemplate({content}: FlexSuiteAIOverviewTempla
           <Box className={styles.cardGridContent}>
             <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
               {content.resources.cards.map((card, index) => (
-                <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}} className={styles.cardGridItem}>
+                <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}}>
                   <Card
                     href="#"
                     fullWidth

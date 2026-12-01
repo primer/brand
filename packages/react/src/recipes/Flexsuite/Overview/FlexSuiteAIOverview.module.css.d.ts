@@ -3,11 +3,11 @@ declare const styles: {
   readonly "cardGridFrame": string;
   readonly "cardGridFrameNoTopBorder": string;
   readonly "cardGridGroup": string;
-  readonly "cardGridItem": string;
   readonly "fullWidthTabsPanel": string;
   readonly "heroTrailingPeek": string;
   readonly "heroTrailingPeekImage": string;
   readonly "page": string;
+  readonly "pricingTabsPanel": string;
   readonly "resourceCard": string;
   readonly "resourceCardIcon": string;
   readonly "resourceCardWithIcon": string;
