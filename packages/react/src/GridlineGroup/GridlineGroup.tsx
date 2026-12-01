@@ -95,11 +95,7 @@ function GridlineGroupItem({className, ...rest}: GridlineGroupItemProps) {
 /**
  * Use GridlineGroup to separate items in a grid with continuous lines.
  * @see https://primer.style/brand/components/GridlineGroup
- * @example
- *   <GridlineGroup>
- *     <GridlineGroup.Item span={{xsmall: 12, large: 4}}>...</GridlineGroup.Item>
- *   </GridlineGroup>
- */
+ * */
 export const GridlineGroup = Object.assign(GridlineGroupRoot, {
   Item: GridlineGroupItem,
   testIds,

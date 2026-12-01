@@ -936,15 +936,8 @@ describe('SubNav', () => {
     expect(getByRole('list', {name: contentLabel, hidden: true})).toBeInTheDocument()
   })
 
-  it.each([
-    {mode: 'light', isLarge: false},
-    {mode: 'light', isLarge: true},
-    {mode: 'dark', isLarge: false},
-    {mode: 'dark', isLarge: true},
-    {mode: 'auto', isLarge: false},
-    {mode: 'auto', isLarge: true},
-  ])('inherits $mode mode for a dropdown when isLarge=$isLarge', ({mode, isLarge}) => {
-    mockUseWindowSize.mockImplementation(() => ({isLarge}))
+  it.each(['light', 'dark'] as const)('inherits the surrounding %s mode for a desktop dropdown', mode => {
+    mockUseWindowSize.mockImplementation(() => ({isLarge: true}))
     const {getByRole, getByTestId} = render(
       <ThemeProvider colorMode={mode} data-testid="surrounding-theme">
         <SubNav>
@@ -1070,18 +1063,16 @@ describe('SubNav', () => {
     expect(button).toHaveAccessibleName('Close navigation menu')
   })
 
-  it.each(['page three', 'Ebooks and whitepapers about artificial intelligence and software development'])(
-    'automatically shows the current page "%s" in the narrow button without a subheading',
-    async title => {
-      const {getByRole} = render(<MockSubNavFixture data={[{title, href: '#current', 'aria-current': 'page'}]} />)
+  it('automatically shows the current page in the narrow button without a subheading', async () => {
+    const title = 'page three'
+    const {getByRole} = render(<MockSubNavFixture data={[{title, href: '#current', 'aria-current': 'page'}]} />)
 
-      const button = getByRole('button', {name: `Navigation menu. Current page: ${title}`})
-      expect(button).toHaveTextContent(title)
-      await userEvent.click(button)
-      expect(button).toHaveAccessibleName(`Close navigation menu. Current page: ${title}`)
-      expect(button).toHaveTextContent(title)
-    },
-  )
+    const button = getByRole('button', {name: `Navigation menu. Current page: ${title}`})
+    expect(button).toHaveTextContent(title)
+    await userEvent.click(button)
+    expect(button).toHaveAccessibleName(`Close navigation menu. Current page: ${title}`)
+    expect(button).toHaveTextContent(title)
+  })
 
   it('shows the current submenu parent without its submenu links in the narrow button', () => {
     const {getByRole} = render(

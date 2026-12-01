@@ -32,7 +32,6 @@
 }
 
 .cardGridGroup {
-  --brand-GridlineGroup-borderColor: var(--brand-color-border-muted);
   box-sizing: border-box;
 }
 
@@ -76,7 +75,7 @@
 
 @media screen and (min-width: 48rem) {
   .cardGridGroup {
-    border-inline: var(--brand-borderWidth-thin) solid var(--brand-GridlineGroup-borderColor);
+    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 
   .cardGridItem {

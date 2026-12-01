@@ -1,5 +1,4 @@
-/* Transitioning a registered color lets the hover gradient fade, as gradients themselves can't be interpolated. */
-@property --GridlineGroup-hoverStart {
+@property --brand-GridlineGroup-hoverStart {
   syntax: '<color>';
   inherits: false;
   initial-value: transparent;
@@ -74,7 +73,6 @@
   }
 }
 
-/* Keyboard focus must never wait for the entrance animation. */
 .GridlineGroup__item--animated:focus-within {
   opacity: 1 !important;
 }
@@ -95,12 +93,13 @@
 }
 
 .GridlineGroup .GridlineGroup__item {
-  background-image: linear-gradient(180deg, var(--GridlineGroup-hoverStart) 0%, transparent 100%);
-  transition: --GridlineGroup-hoverStart var(--brand-animation-duration-extended) var(--brand-animation-easing-default);
+  background-image: linear-gradient(180deg, var(--brand-GridlineGroup-hoverStart) 0%, transparent 100%);
+  transition: --brand-GridlineGroup-hoverStart var(--brand-animation-duration-extended)
+    var(--brand-animation-easing-default);
 }
 
 .GridlineGroup .GridlineGroup__item:is(:hover, :focus-within) {
-  --GridlineGroup-hoverStart: var(--brand-GridlineGroup-bgColor-hover);
+  --brand-GridlineGroup-hoverStart: var(--brand-GridlineGroup-bgColor-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -113,8 +112,6 @@
     animation: none;
   }
 }
-
-/* Edge classes are derived in React from each item's placement, as CSS can't detect the last column or row. */
 
 .GridlineGroup__item--xsmall-flushEnd::after {
   border-inline-end-width: 0;

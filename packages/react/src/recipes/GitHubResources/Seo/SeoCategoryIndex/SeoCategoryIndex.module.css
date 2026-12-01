@@ -1,6 +1,4 @@
 .page {
-  --brand-color-border-muted: var(--brand-color-border-subtle);
-
   min-block-size: 100dvh;
   font-family: var(--brand-body-fontFamily);
 }
@@ -157,7 +155,6 @@
 }
 
 .results {
-  --brand-GridlineGroup-borderColor: var(--brand-color-border-muted);
   min-inline-size: 0;
   border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   scroll-margin-block-start: var(--base-size-24);

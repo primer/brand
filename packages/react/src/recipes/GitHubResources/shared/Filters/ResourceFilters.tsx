@@ -212,7 +212,9 @@ export function ResourceFilters({
         {groups.map(group => (
           <CheckboxGroup key={group.key} className={styles.filterGroup}>
             <CheckboxGroup.Label className={styles.filterLegend}>
-              <span className={styles.filterLegendText}>{group.label}</span>
+              <Text as="span" size="100" font="monospace" weight="normal">
+                {group.label}
+              </Text>
             </CheckboxGroup.Label>
             {group.options.map(option => (
               <FormControl
@@ -295,7 +297,14 @@ export function ResourceFilters({
             padding="none"
             className={styles.filterBar}
           >
-            <Heading as="h2" id={filtersHeadingId} size="6" weight="medium" className={styles.filterBarLabel}>
+            <Heading
+              as="h2"
+              id={filtersHeadingId}
+              size="6"
+              weight="medium"
+              letterSpacing="none"
+              className={styles.filterBarLabel}
+            >
               {labels.filters}
             </Heading>
             <Button

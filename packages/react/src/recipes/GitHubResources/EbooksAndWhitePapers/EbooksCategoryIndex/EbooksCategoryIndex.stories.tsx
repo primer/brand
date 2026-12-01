@@ -187,7 +187,9 @@ export const EbooksAndWhitepapers: Story = {
                   <WikiGithubIcon size={64} aria-hidden="true" className={styles.wikiIcon} />
                 </Text>
               </Hero.Eyebrow>
-              <Hero.Heading size="2">{t('heading')}</Hero.Heading>
+              <Hero.Heading size="2" className={styles.heroHeading}>
+                {t('heading')}
+              </Hero.Heading>
               <Hero.Description size="200" className={styles.heroDescription}>
                 {t('description')}
               </Hero.Description>

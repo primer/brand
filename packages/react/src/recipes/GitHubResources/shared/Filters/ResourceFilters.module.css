@@ -4,7 +4,7 @@
 }
 
 .filtersToggle.filtersToggleActive {
-  background-color: var(--brand-color-border-subtle);
+  background-color: var(--brand-color-border-muted);
   color: var(--brand-color-text-muted);
 }
 
@@ -86,7 +86,6 @@
 .filterDialog .filterBarLabel {
   font-size: var(--brand-text-size-100);
   line-height: var(--brand-text-lineHeight-100);
-  letter-spacing: normal;
 }
 
 .filterDialog .filterForm {
@@ -99,14 +98,8 @@
 }
 
 .filterLegend {
-  --brand-body-fontFamily: var(--brand-fontStack-monospace);
-
   margin-block-end: var(--base-size-16);
   text-transform: uppercase;
-}
-
-.filterLegendText {
-  font-weight: var(--base-text-weight-regular);
 }
 
 .filterOption {

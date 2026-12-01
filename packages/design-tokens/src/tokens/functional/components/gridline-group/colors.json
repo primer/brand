@@ -1,8 +1,8 @@
 {
   "GridlineGroup": {
     "borderColor": {
-      "value": "var(--brand-color-border-subtle)",
-      "dark": "var(--brand-color-border-subtle)"
+      "value": "var(--brand-color-border-muted)",
+      "dark": "var(--brand-color-border-muted)"
     },
     "bgColor": {
       "hover": {

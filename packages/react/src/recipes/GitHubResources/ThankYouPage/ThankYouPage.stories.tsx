@@ -65,7 +65,7 @@ export const Light: Story = {
           </Stack>
         </nav>
         <main>
-          <Box borderBlockStartWidth="thin" borderBlockEndWidth="thin" borderColor="subtle" borderStyle="solid">
+          <Box borderBlockStartWidth="thin" borderBlockEndWidth="thin" borderColor="muted" borderStyle="solid">
             <Box backgroundColor="subtle" className={styles.heroSurface}>
               <Hero align="center" variant="gridline" className={styles.hero} enableAnimation>
                 <Hero.Eyebrow>

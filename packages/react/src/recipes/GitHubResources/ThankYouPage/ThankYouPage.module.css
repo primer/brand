@@ -131,14 +131,17 @@
   text-align: center;
 }
 
-.resourcesIntro h2 {
-  font-weight: 450;
+@media screen and (width < 63.25rem) {
+  .resourcesIntro h2 {
+    /* TODO: Use a Heading weight prop when it supports the design's 450 weight. */
+    font-weight: 450;
+  }
 }
 
 /* Inset shadows mirror Figma's inside strokes, so gridlines don't shift the card content. */
 .cardFrame {
-  box-shadow: inset 0 var(--brand-borderWidth-thin) 0 var(--brand-color-border-subtle),
-    inset 0 calc(var(--brand-borderWidth-thin) * -1) 0 var(--brand-color-border-subtle);
+  box-shadow: inset 0 var(--brand-borderWidth-thin) 0 var(--brand-color-border-muted),
+    inset 0 calc(var(--brand-borderWidth-thin) * -1) 0 var(--brand-color-border-muted);
 }
 
 .cardContainer {
@@ -191,14 +194,14 @@
 
   .backLink {
     padding-inline-end: var(--base-size-24);
-    border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 
   .hero > div {
     /* The wrapper's bottom rule is inside the design frame, so the frame loses 1px of padding. */
     padding-block: var(--base-size-88) calc(var(--base-size-88) - var(--brand-borderWidth-thin));
     padding-inline: var(--base-size-60);
-    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 
   .successIcon {
@@ -216,10 +219,6 @@
 
   .resourcesIntro {
     padding-block: var(--base-size-88);
-  }
-
-  .resourcesIntro h2 {
-    font-weight: var(--brand-heading-weight-700);
   }
 
   .cardCell {

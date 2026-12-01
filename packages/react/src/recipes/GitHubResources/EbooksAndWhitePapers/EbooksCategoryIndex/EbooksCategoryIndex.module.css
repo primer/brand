@@ -76,7 +76,6 @@
 }
 
 .results {
-  --brand-GridlineGroup-borderColor: var(--brand-color-border-muted);
   min-inline-size: 0;
   border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   scroll-margin-block-start: var(--base-size-24);
@@ -94,7 +93,11 @@
 @media screen and (width < 48rem) {
   .hero {
     --brand-Hero-eyebrow-marginBlockEnd: var(--base-size-16);
-    --brand-heading-weight-800: var(--brand-heading-weight-900);
+  }
+
+  .hero .heroHeading {
+    /* Heading's weight prop cannot express this token's weight. */
+    font-weight: var(--brand-heading-weight-900);
   }
 
   .hero > div {
