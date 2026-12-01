@@ -103,11 +103,11 @@ Alternatively, use `delay` to stagger animations on adjacent elements if this fe
 
 ### Immediate animations
 
-Use `animationTrigger="immediate"` to run animations as soon as the component mounts
+Use `animationTrigger="immediate"` to trigger animations as soon as the component mounts. Add `initialDelay` to postpone their entrance.
 
 ```jsx
-<AnimationProvider animationTrigger="immediate">
-  <Heading animate="fade-in">This heading animates in immediately</Heading>
+<AnimationProvider animationTrigger="immediate" initialDelay={400}>
+  <Heading animate="fade-in">This heading animates in after 400ms</Heading>
 </AnimationProvider>
 ```
 
@@ -126,3 +126,4 @@ Use `animationTrigger="immediate"` to run animations as soon as the component mo
 | `runOnce`               | `boolean`                                                                                                       | `false`              | `false`  | Will persist the animation end-state after the animation has completed.                      |
 | `autoStaggerChildren`   | `boolean`                                                                                                       | `true`               |          | Will stagger the animations of the children using an incrementing delay                      |
 | `staggerDelayIncrement` | `number`                                                                                                        | `100`                |          | Stagger delay increment. Should be used alongside `autoStaggerChildren`.                     |
+| `initialDelay`          | `number`                                                                                                        | `0`                  | `false`  | Delay after the trigger, in milliseconds, before animations begin.                           |

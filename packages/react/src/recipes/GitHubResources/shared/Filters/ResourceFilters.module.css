@@ -1,0 +1,167 @@
+.filtersToggle {
+  border-radius: var(--brand-borderRadius-full);
+  background-color: var(--brand-color-canvas-subtle);
+}
+
+.filtersToggle.filtersToggleActive {
+  background-color: var(--brand-color-border-muted);
+  color: var(--brand-color-text-muted);
+}
+
+.filterBar {
+  min-block-size: var(--base-size-60);
+  padding-inline-end: var(--base-size-16);
+  margin-inline: calc(var(--base-size-20) * -1);
+  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+}
+
+.filterBarLabel {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding-inline: var(--base-size-16);
+  border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+}
+
+.filterDialog {
+  --filters-top: clamp(0px, var(--filters-offset), calc(100dvh - var(--base-size-128)));
+
+  position: fixed;
+  inset: auto 0;
+  inset-block-start: var(--filters-top);
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: calc(100dvh - var(--filters-top));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  color: var(--brand-color-text-default);
+  background-color: var(--brand-color-canvas-default);
+  opacity: 0;
+}
+
+.filterDialog[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+}
+
+.filterDialog::backdrop {
+  /* TODO: Replace the scrim with a shared backdrop token when available. */
+  background-color: color-mix(in srgb, var(--base-color-scale-black-0) 30%, transparent);
+  -webkit-backdrop-filter: blur(var(--base-size-8));
+  backdrop-filter: blur(var(--base-size-8));
+  opacity: 0;
+}
+
+.filterDialog[open]::backdrop {
+  opacity: 1;
+}
+
+.filterDialogClosing[open],
+.filterDialogClosing[open]::backdrop {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .filterDialog,
+  .filterDialog::backdrop {
+    transition: opacity var(--brand-animation-duration-fast) var(--brand-animation-easing-default);
+  }
+
+  @starting-style {
+    .filterDialog[open],
+    .filterDialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+.filterDialog .filterBar {
+  flex-shrink: 0;
+  margin-inline: 0;
+}
+
+.filterDialog .filterBarLabel {
+  font-size: var(--brand-text-size-100);
+  line-height: var(--brand-text-lineHeight-100);
+}
+
+.filterDialog .filterForm {
+  padding: var(--base-size-36) var(--base-size-20);
+  overflow-y: auto;
+}
+
+.filterGroup {
+  gap: 0;
+}
+
+.filterLegend {
+  margin-block-end: var(--base-size-16);
+  text-transform: uppercase;
+}
+
+.filterOption {
+  position: relative;
+  min-block-size: var(--base-size-40);
+  align-items: center;
+  padding-inline: var(--base-size-12);
+  border-radius: var(--brand-borderRadius-medium);
+}
+
+.filterOption:hover {
+  background-color: var(--brand-color-canvas-subtle);
+}
+
+.filterOption .filterOptionLabel {
+  position: static;
+  color: var(--brand-color-text-muted);
+  font-weight: var(--base-text-weight-regular);
+}
+
+.filterOptionLabel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.filterOptionSelected .filterOptionLabel,
+.filterOption:hover .filterOptionLabel {
+  color: var(--brand-color-text-default);
+}
+
+@media screen and (min-width: 48rem) {
+  .filterBar {
+    margin-inline: calc(var(--base-size-40) * -1);
+  }
+
+  .filterDialog .filterForm {
+    padding-inline: var(--base-size-40);
+  }
+}
+
+@media screen and (min-width: 64rem) {
+  .filterBar {
+    display: none;
+  }
+
+  .filterPanel {
+    padding: calc(var(--base-size-64) - var(--base-size-8)) var(--base-size-40);
+    border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  }
+
+  .filterForm {
+    position: sticky;
+    inset-block-start: var(--base-size-24);
+    max-block-size: calc(100dvh - var(--base-size-48));
+    overflow-y: auto;
+  }
+}
+
+@media screen and (min-width: 80rem) {
+  .filterPanel {
+    padding-inline: var(--base-size-60);
+  }
+}

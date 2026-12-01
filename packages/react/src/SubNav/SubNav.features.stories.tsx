@@ -183,18 +183,33 @@ export const ActiveSubHeadingNarrowOpen: Story = {
 }
 
 export const CurrentPageNarrow: Story = {
-  render: args => (
-    <SubNav {...args}>
-      <SubNav.Heading href="#">GitHub Security</SubNav.Heading>
-      <SubNav.Link href="#" aria-current="page">
-        Advanced Security
-      </SubNav.Link>
-      <SubNav.Link href="#">Secret Protection</SubNav.Link>
-      <SubNav.Link href="#">Code Security</SubNav.Link>
-      <SubNav.Link href="#">Supply Chain Security</SubNav.Link>
-      <SubNav.Link href="#">Plans & pricing</SubNav.Link>
-    </SubNav>
-  ),
+  render: function RenderCurrentPageNarrow(args) {
+    const {t: translate} = useTranslation('SubNav')
+
+    return (
+      <SubNav
+        {...args}
+        menuLabels={{
+          menuLabel: translate('menu_label'),
+          closeLabel: translate('close_label'),
+          activeLabel: translate('active_label'),
+          closeActiveLabel: translate('close_active_label'),
+          overflowMenuLabel: translate('overflow_menu_label'),
+          ...args.menuLabels,
+        }}
+      >
+        <SubNav.Heading href="#">{translate('ai')}</SubNav.Heading>
+        <SubNav.Link href="#" aria-current="page">
+          {translate('copilot_code_review')}
+        </SubNav.Link>
+        <SubNav.Link href="#">{translate('desktop_app')}</SubNav.Link>
+        <SubNav.Link href="#">{translate('agents_on_github')}</SubNav.Link>
+        <SubNav.Link href="#">{translate('copilot_cli')}</SubNav.Link>
+        <SubNav.Link href="#">{translate('for_business')}</SubNav.Link>
+        <SubNav.Link href="#">{translate('plans_pricing')}</SubNav.Link>
+      </SubNav>
+    )
+  },
   globals: {
     viewport: {value: 'iphone5'},
   },

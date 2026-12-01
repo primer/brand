@@ -1,11 +1,9 @@
 import React from 'react'
 import type {Meta, StoryObj} from '@storybook/react'
-import {clsx} from 'clsx'
 import {CpuIcon, HeartIcon, LightBulbIcon} from '@primer/octicons-react'
 
-import gridStyles from '../Card/Card.stories.shared.module.css'
 import {Pillar} from '.'
-import {Box, Grid, Section, SectionIntro, Stack} from '..'
+import {Box, GridlineGroup, Section, SectionIntro, Stack} from '..'
 
 type StoryProps = Record<string, never>
 
@@ -49,31 +47,26 @@ export const Gridline: Story = {
             </SectionIntro.Heading>
           </SectionIntro>
 
-          <Box className={gridStyles.gridFrame}>
-            <Box className={clsx(gridStyles.gridContent, gridStyles.gridContentWide)}>
-              <Grid columnGap="none" rowGap="none" enableGutters={false}>
-                {educationPillars.map(pillar => {
-                  return (
-                    <Grid.Column key={pillar.heading} span={{xsmall: 12, large: 4}} className={gridStyles.gridColumn}>
-                      <Box
-                        className={gridStyles.gridItem}
-                        paddingBlockStart={{narrow: 48, regular: 64}}
-                        paddingBlockEnd={{narrow: 48, regular: 64}}
-                        paddingInlineStart={{narrow: 32, regular: 64}}
-                        paddingInlineEnd={{narrow: 32, regular: 64}}
-                      >
-                        <Pillar>
-                          <Pillar.Icon icon={pillar.icon} />
-                          <Pillar.Heading>{pillar.heading}</Pillar.Heading>
-                          <Pillar.Description>{pillar.description}</Pillar.Description>
-                        </Pillar>
-                      </Box>
-                    </Grid.Column>
-                  )
-                })}
-              </Grid>
-            </Box>
-          </Box>
+          <GridlineGroup>
+            {educationPillars.map(pillar => {
+              return (
+                <GridlineGroup.Item key={pillar.heading} span={{xsmall: 12, large: 4}}>
+                  <Box
+                    paddingBlockStart={{narrow: 48, regular: 64}}
+                    paddingBlockEnd={{narrow: 48, regular: 64}}
+                    paddingInlineStart={{narrow: 32, regular: 64}}
+                    paddingInlineEnd={{narrow: 32, regular: 64}}
+                  >
+                    <Pillar>
+                      <Pillar.Icon icon={pillar.icon} />
+                      <Pillar.Heading>{pillar.heading}</Pillar.Heading>
+                      <Pillar.Description>{pillar.description}</Pillar.Description>
+                    </Pillar>
+                  </Box>
+                </GridlineGroup.Item>
+              )
+            })}
+          </GridlineGroup>
         </Stack>
       </Section>
     )

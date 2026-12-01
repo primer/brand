@@ -11,6 +11,7 @@ import {
   FAQ,
   FAQGroup,
   Grid,
+  GridlineGroup,
   Hero,
   Heading,
   InlineLink,
@@ -164,35 +165,29 @@ export function FlexSuiteAIOverviewTemplate({content}: FlexSuiteAIOverviewTempla
 
         <Box className={clsx(styles.cardGridFrame, styles.cardGridFrameNoTopBorder)}>
           <Box className={styles.cardGridContent}>
-            <Grid columnGap="none" rowGap="none" enableGutters={false}>
+            <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
               {content.resourceCards.map((card, index) => (
-                <Grid.Column
-                  key={card.heading}
-                  span={{xsmall: 12, large: 4}}
-                  className={clsx(styles.cardGridColumn, styles.cardGridColumnArrowHover)}
-                >
-                  <Box className={styles.cardGridItem}>
-                    <Card
-                      href="#"
-                      fullWidth
-                      ctaVariant="arrow"
-                      ctaText={content.common.learnMore}
-                      className={clsx(styles.resourceCard, styles.resourceCardWithIcon)}
-                    >
-                      <Card.Icon
-                        icon={cardIcons[index]}
-                        color="green"
-                        hasBackground
-                        size="medium"
-                        className={styles.resourceCardIcon}
-                      />
-                      <Card.Heading>{card.heading}</Card.Heading>
-                      <Card.Description>{card.description}</Card.Description>
-                    </Card>
-                  </Box>
-                </Grid.Column>
+                <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}}>
+                  <Card
+                    href="#"
+                    fullWidth
+                    ctaVariant="arrow"
+                    ctaText={content.common.learnMore}
+                    className={clsx(styles.resourceCard, styles.resourceCardWithIcon)}
+                  >
+                    <Card.Icon
+                      icon={cardIcons[index]}
+                      color="green"
+                      hasBackground
+                      size="medium"
+                      className={styles.resourceCardIcon}
+                    />
+                    <Card.Heading>{card.heading}</Card.Heading>
+                    <Card.Description>{card.description}</Card.Description>
+                  </Card>
+                </GridlineGroup.Item>
               ))}
-            </Grid>
+            </GridlineGroup>
           </Box>
         </Box>
 
@@ -305,38 +300,32 @@ export function FlexSuiteAIOverviewTemplate({content}: FlexSuiteAIOverviewTempla
 
         <Box className={styles.cardGridFrame}>
           <Box className={styles.cardGridContent}>
-            <Grid columnGap="none" rowGap="none" enableGutters={false}>
+            <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
               {content.organization.cards.map((card, index) => (
-                <Grid.Column
-                  key={card.heading}
-                  span={{xsmall: 12, large: 4}}
-                  className={clsx(styles.cardGridColumn, styles.cardGridColumnArrowHover)}
-                >
-                  <Box className={styles.cardGridItem}>
-                    <Card
-                      href="#"
-                      fullWidth
-                      ctaVariant="arrow"
-                      ctaText={content.common.learnMore}
-                      className={clsx(styles.resourceCard, styles.resourceCardWithIcon)}
-                    >
-                      <Card.Icon
-                        icon={cardIcons[index]}
-                        color="green"
-                        hasBackground
-                        size="medium"
-                        className={styles.resourceCardIcon}
-                      />
-                      <Card.Tokens>
-                        <Token>{card.tag}</Token>
-                      </Card.Tokens>
-                      <Card.Heading>{card.heading}</Card.Heading>
-                      <Card.Description>{card.description}</Card.Description>
-                    </Card>
-                  </Box>
-                </Grid.Column>
+                <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}}>
+                  <Card
+                    href="#"
+                    fullWidth
+                    ctaVariant="arrow"
+                    ctaText={content.common.learnMore}
+                    className={clsx(styles.resourceCard, styles.resourceCardWithIcon)}
+                  >
+                    <Card.Icon
+                      icon={cardIcons[index]}
+                      color="green"
+                      hasBackground
+                      size="medium"
+                      className={styles.resourceCardIcon}
+                    />
+                    <Card.Tokens>
+                      <Token>{card.tag}</Token>
+                    </Card.Tokens>
+                    <Card.Heading>{card.heading}</Card.Heading>
+                    <Card.Description>{card.description}</Card.Description>
+                  </Card>
+                </GridlineGroup.Item>
               ))}
-            </Grid>
+            </GridlineGroup>
           </Box>
         </Box>
 
@@ -353,7 +342,7 @@ export function FlexSuiteAIOverviewTemplate({content}: FlexSuiteAIOverviewTempla
             <Tabs.Item key={tab}>{tab}</Tabs.Item>
           ))}
           {content.plans.tabs.map(tab => (
-            <Tabs.Panel key={tab}>
+            <Tabs.Panel key={tab} className={styles.pricingTabsPanel}>
               <Box className={styles.cardGridFrame} backgroundColor="default">
                 <Grid>
                   <Grid.Column span={12}>
@@ -486,38 +475,32 @@ export function FlexSuiteAIOverviewTemplate({content}: FlexSuiteAIOverviewTempla
 
         <Box className={styles.cardGridFrame} marginBlockEnd={80}>
           <Box className={styles.cardGridContent}>
-            <Grid columnGap="none" rowGap="none" enableGutters={false}>
+            <GridlineGroup fullWidth outerBorder="none" className={styles.cardGridGroup}>
               {content.resources.cards.map((card, index) => (
-                <Grid.Column
-                  key={card.heading}
-                  span={{xsmall: 12, large: 4}}
-                  className={clsx(styles.cardGridColumn, styles.cardGridColumnArrowHover)}
-                >
-                  <Box className={styles.cardGridItem}>
-                    <Card
-                      href="#"
-                      fullWidth
-                      ctaVariant="arrow"
-                      ctaText={content.common.learnMore}
-                      className={clsx(styles.resourceCard, styles.resourceCardWithIcon)}
-                    >
-                      <Card.Icon
-                        icon={cardIcons[index]}
-                        color="green"
-                        hasBackground
-                        size="medium"
-                        className={styles.resourceCardIcon}
-                      />
-                      <Card.Tokens>
-                        <Token>{card.tag}</Token>
-                      </Card.Tokens>
-                      <Card.Heading>{card.heading}</Card.Heading>
-                      <Card.Description>{card.description}</Card.Description>
-                    </Card>
-                  </Box>
-                </Grid.Column>
+                <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}}>
+                  <Card
+                    href="#"
+                    fullWidth
+                    ctaVariant="arrow"
+                    ctaText={content.common.learnMore}
+                    className={clsx(styles.resourceCard, styles.resourceCardWithIcon)}
+                  >
+                    <Card.Icon
+                      icon={cardIcons[index]}
+                      color="green"
+                      hasBackground
+                      size="medium"
+                      className={styles.resourceCardIcon}
+                    />
+                    <Card.Tokens>
+                      <Token>{card.tag}</Token>
+                    </Card.Tokens>
+                    <Card.Heading>{card.heading}</Card.Heading>
+                    <Card.Description>{card.description}</Card.Description>
+                  </Card>
+                </GridlineGroup.Item>
               ))}
-            </Grid>
+            </GridlineGroup>
           </Box>
         </Box>
         <Box paddingBlockEnd={64}>

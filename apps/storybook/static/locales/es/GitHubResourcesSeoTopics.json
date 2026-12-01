@@ -1,0 +1,9 @@
+{
+  "heading": "Artículos de GitHub",
+  "description": "Lorem ipsum dolor sit amet...",
+  "topic": "Tema",
+  "learningHeading": "¿Qué es el aprendizaje no supervisado?",
+  "learningDescription": "El aprendizaje no supervisado encuentra patrones en datos sin etiquetar y ayuda a entender conjuntos de datos complejos.",
+  "sastHeading": "¿Qué son las pruebas estáticas de seguridad de aplicaciones (SAST)?",
+  "sastDescription": "SAST permite a los equipos detectar amenazas de seguridad antes en el proceso de desarrollo y proteger la implementación correcta de una aplicación."
+}

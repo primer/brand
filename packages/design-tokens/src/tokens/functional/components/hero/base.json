@@ -1,13 +1,16 @@
 {
   "Hero": {
-    "narrow": {
-      "padding": {
-        "value": "var(--base-size-96) 0"
+    "padding": {
+      "value": "var(--base-size-96) 0",
+      "responsive": {
+        "34rem": {
+          "value": "var(--base-size-128) 0"
+        }
       }
     },
-    "regular": {
-      "padding": {
-        "value": "var(--base-size-128) 0"
+    "eyebrow": {
+      "marginBlockEnd": {
+        "value": "var(--base-size-32)"
       }
     }
   }
