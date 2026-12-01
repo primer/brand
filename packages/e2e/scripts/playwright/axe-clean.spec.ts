@@ -168,6 +168,7 @@ const testsWithCustomDelay = {
   'components-hero-examples--custom-background-block-end-video': 5000, // recipe / example that features long animation sequence
   'components-hero-examples--custom-background-inline-end-padded-image': 5000, // recipe / example that features long animation sequence
   'components-hero-examples--custom-background-block-end-image': 5000, // recipe / example that features long animation sequence
+  'components-hero-examples--hero-with-octovisual': 3200, // waits for Hero animation to finish before checking contrast
   'components-hero-examples--gridline-expressive-block-end-padded-trailing-component': 6000, // recipe / example that features long animation sequence
   'components-hero-examples--gridline-expressive-with-image-carousel': 6000, // recipe / example that features long animation sequence
   'recipes-flexsuite-overview--ai': 6000, // recipe with hero animation sequence
