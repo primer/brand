@@ -211,7 +211,9 @@ export function ResourceFilters({
       <Stack gap={32} padding="none">
         {groups.map(group => (
           <CheckboxGroup key={group.key} className={styles.filterGroup}>
-            <CheckboxGroup.Label className={styles.filterLegend}>{group.label}</CheckboxGroup.Label>
+            <CheckboxGroup.Label className={styles.filterLegend}>
+              <span className={styles.filterLegendText}>{group.label}</span>
+            </CheckboxGroup.Label>
             {group.options.map(option => (
               <FormControl
                 key={option.value}
@@ -254,7 +256,7 @@ export function ResourceFilters({
         padding="none"
         className={styles.filterBar}
       >
-        <Text as="span" size="200" weight="medium" className={styles.filterBarLabel} aria-hidden="true">
+        <Text as="span" size="100" weight="medium" className={styles.filterBarLabel} aria-hidden="true">
           {labels.filters}
         </Text>
         <Button

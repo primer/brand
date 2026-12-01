@@ -110,11 +110,6 @@
   }
 }
 
-.hero h1 {
-  /* TODO: The Figma mobile heading uses 450 rather than the shared heading token's 460. */
-  font-weight: 450;
-}
-
 .desktopBreak {
   display: none;
 }
@@ -213,10 +208,6 @@
   .successIconGraphic {
     inline-size: var(--base-size-64);
     block-size: var(--base-size-64);
-  }
-
-  .hero h1 {
-    font-weight: var(--brand-heading-weight-700);
   }
 
   .desktopBreak {

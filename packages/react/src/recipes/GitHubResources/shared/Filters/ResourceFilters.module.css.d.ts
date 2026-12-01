@@ -6,6 +6,7 @@ declare const styles: {
   readonly "filterForm": string;
   readonly "filterGroup": string;
   readonly "filterLegend": string;
+  readonly "filterLegendText": string;
   readonly "filterOption": string;
   readonly "filterOptionLabel": string;
   readonly "filterOptionSelected": string;

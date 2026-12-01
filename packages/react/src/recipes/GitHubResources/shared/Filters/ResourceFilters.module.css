@@ -84,8 +84,8 @@
 }
 
 .filterDialog .filterBarLabel {
-  font-size: var(--brand-text-size-200);
-  line-height: var(--brand-text-lineHeight-200);
+  font-size: var(--brand-text-size-100);
+  line-height: var(--brand-text-lineHeight-100);
   letter-spacing: normal;
 }
 
@@ -105,6 +105,10 @@
   text-transform: uppercase;
 }
 
+.filterLegendText {
+  font-weight: var(--base-text-weight-regular);
+}
+
 .filterOption {
   min-block-size: var(--base-size-40);
   align-items: center;
@@ -112,13 +116,13 @@
   border-radius: var(--brand-borderRadius-medium);
 }
 
-.filterOptionSelected,
 .filterOption:hover {
   background-color: var(--brand-color-canvas-subtle);
 }
 
-.filterOptionLabel {
+.filterOption .filterOptionLabel {
   color: var(--brand-color-text-muted);
+  font-weight: var(--base-text-weight-regular);
 }
 
 .filterOptionSelected .filterOptionLabel,

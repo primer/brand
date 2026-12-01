@@ -38,6 +38,28 @@ test.describe('Visual Comparison: GridlineGroup', () => {
     await expect(page).toHaveScreenshot({fullPage: true})
   })
 
+  test('GridlineGroup / With Pillars', async ({page}) => {
+    await page.goto(
+      'http://localhost:6006/iframe.html?args=&id=components-gridlinegroup-features--with-pillars&viewMode=story',
+      {waitUntil: 'networkidle'},
+    )
+    await page.locator('body.sb-show-main').waitFor({state: 'visible'})
+
+    await page.waitForTimeout(500)
+    await expect(page).toHaveScreenshot({fullPage: true})
+  })
+
+  test('GridlineGroup / With Statistics', async ({page}) => {
+    await page.goto(
+      'http://localhost:6006/iframe.html?args=&id=components-gridlinegroup-features--with-statistics&viewMode=story',
+      {waitUntil: 'networkidle'},
+    )
+    await page.locator('body.sb-show-main').waitFor({state: 'visible'})
+
+    await page.waitForTimeout(500)
+    await expect(page).toHaveScreenshot({fullPage: true})
+  })
+
   test('GridlineGroup / Outer border (inline)', async ({page}) => {
     await page.goto(
       'http://localhost:6006/iframe.html?args=&id=components-gridlinegroup-features--outer-border-inline&viewMode=story',

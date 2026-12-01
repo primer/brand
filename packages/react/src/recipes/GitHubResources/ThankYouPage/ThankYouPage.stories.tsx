@@ -97,7 +97,7 @@ export const Light: Story = {
                     </Text>
                   </Stack>
                 </Hero.Eyebrow>
-                <Hero.Heading size="3" textWrap="wrap">
+                <Hero.Heading size="2" textWrap="wrap">
                   {t('heading')}
                   <br className={styles.desktopBreak} /> {t('headingContinuation')}
                 </Hero.Heading>
