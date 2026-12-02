@@ -1,0 +1,9 @@
+{
+  "heading": "GitHub Artikel",
+  "description": "Lorem ipsum dolor sit amet...",
+  "topic": "Thema",
+  "learningHeading": "Was ist unüberwachtes Lernen?",
+  "learningDescription": "Unüberwachtes Lernen erkennt Muster in unbeschrifteten Daten und erschließt komplexe Datensätze.",
+  "sastHeading": "Was ist statische Anwendungssicherheitsprüfung (SAST)?",
+  "sastDescription": "SAST hilft Entwicklungsteams, Sicherheitsrisiken früher im Entwicklungsprozess zu erkennen und die erfolgreiche Bereitstellung einer Anwendung zu schützen."
+}

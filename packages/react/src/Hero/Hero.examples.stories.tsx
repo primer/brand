@@ -1,5 +1,7 @@
 import React, {useCallback, useEffect, useState, useTransition} from 'react'
 import type {Meta, StoryObj} from '@storybook/react'
+import {WikiGithubIcon} from '@primer/octovisuals-react'
+import {useTranslation} from 'react-i18next'
 
 import placeholderBg from '../fixtures/images/dither-bg-landscape-green.png'
 import posterImage from '../fixtures/images/example-poster.png'
@@ -61,6 +63,29 @@ export const Default: Story = {
       </Hero.ButtonGroup>
     </Hero>
   ),
+}
+
+export const HeroWithOctovisual: Story = {
+  name: 'Hero with Octovisual',
+  render: function Render() {
+    const {t} = useTranslation('Hero')
+
+    return (
+      <Box borderColor="muted" borderStyle="solid" borderBlockEndWidth="thin">
+        <Hero enableAnimation variant="gridline" align="center" className={styles.resourceHero}>
+          <Hero.Eyebrow>
+            <Text as="p">
+              <WikiGithubIcon size={64} aria-hidden="true" />
+            </Text>
+          </Hero.Eyebrow>
+          <Hero.Heading size="2">{t('ebooks_heading')}</Hero.Heading>
+          <Hero.Description size="200" className={styles.resourceHeroDescription}>
+            {t('ebooks_description')}
+          </Hero.Description>
+        </Hero>
+      </Box>
+    )
+  },
 }
 
 export const CustomBackgroundBlockEndImage: Story = {

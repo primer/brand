@@ -1,0 +1,9 @@
+{
+  "heading": "GitHub Articles",
+  "description": "Lorem ipsum dolor sit amet...",
+  "topic": "Topic",
+  "learningHeading": "What is Unsupervised Learning?",
+  "learningDescription": "Unsupervised learning finds patterns in unlabeled data, making sense of complex datasets.",
+  "sastHeading": "What is static application security testing (SAST)?",
+  "sastDescription": "SAST enables developers to uncover security threats earlier in the development process, thereby safeguarding an application’s successful deployment."
+}

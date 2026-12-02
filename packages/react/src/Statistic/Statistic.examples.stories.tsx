@@ -4,13 +4,13 @@ import type {Meta, StoryObj} from '@storybook/react'
 import {Statistic, StatisticProps} from '.'
 import {Box} from '../Box'
 import {Grid} from '../Grid'
+import {GridlineGroup} from '../GridlineGroup'
 import {Card} from '../Card'
 import placeholderImage from '../fixtures/images/placeholder.png'
 import {Stack} from '../Stack'
 import {Section} from '../Section'
 import {SectionIntro} from '../SectionIntro'
 import {Token} from '../Token'
-import styles from './Statistic.stories.shared.module.css'
 
 type StoryProps = {
   heading: string
@@ -49,31 +49,27 @@ export const Gridline: Story = {
             </SectionIntro.Heading>
           </SectionIntro>
 
-          <Box className={styles.gridFrame}>
-            <Box className={styles.gridContent}>
-              <Grid columnGap="none" rowGap="none" enableGutters={false}>
-                {gridlineStatistics.map(statistic => (
-                  <Grid.Column key={statistic.heading} span={{xsmall: 12, large: 4}} className={styles.gridColumn}>
-                    <Box className={styles.gridItem} padding={{narrow: 32, wide: 48}}>
-                      <Statistic>
-                        <Statistic.Heading
-                          font="monospace"
-                          weight="normal"
-                          size="700"
-                          style={{color: 'var(--brand-color-accent-primary)'}}
-                        >
-                          {statistic.heading}
-                        </Statistic.Heading>
-                        <Statistic.Description font="monospace" size="100">
-                          {statistic.description}
-                        </Statistic.Description>
-                      </Statistic>
-                    </Box>
-                  </Grid.Column>
-                ))}
-              </Grid>
-            </Box>
-          </Box>
+          <GridlineGroup>
+            {gridlineStatistics.map(statistic => (
+              <GridlineGroup.Item key={statistic.heading} span={{xsmall: 12, large: 4}}>
+                <Box padding={{narrow: 32, wide: 48}}>
+                  <Statistic>
+                    <Statistic.Heading
+                      font="monospace"
+                      weight="normal"
+                      size="700"
+                      style={{color: 'var(--brand-color-accent-primary)'}}
+                    >
+                      {statistic.heading}
+                    </Statistic.Heading>
+                    <Statistic.Description font="monospace" size="100">
+                      {statistic.description}
+                    </Statistic.Description>
+                  </Statistic>
+                </Box>
+              </GridlineGroup.Item>
+            ))}
+          </GridlineGroup>
         </Stack>
       </Section>
     )

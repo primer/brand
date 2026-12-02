@@ -4,6 +4,7 @@ import '@testing-library/jest-dom'
 import {axe, toHaveNoViolations} from 'jest-axe'
 
 import {SubNav} from './SubNav'
+import {ThemeProvider} from '../ThemeProvider'
 import '../test-utils/mocks/match-media-mock'
 import userEvent from '@testing-library/user-event'
 import {useWindowSize} from '../hooks/useWindowSize'
@@ -175,6 +176,23 @@ describe('SubNav', () => {
     expect(getByRole('navigation')).toBeInTheDocument()
   })
 
+  it('uses the supplied label for the navigation landmark', () => {
+    const {getByRole} = render(<MockSubNavFixture aria-label="Resources navigation" />)
+
+    expect(getByRole('navigation', {name: 'Resources navigation'})).toBeInTheDocument()
+  })
+
+  it('can label the navigation landmark with an existing element', () => {
+    const {getByRole} = render(
+      <>
+        <span id="navigation-name">Resources navigation</span>
+        <MockSubNavFixture aria-labelledby="navigation-name" />
+      </>,
+    )
+
+    expect(getByRole('navigation', {name: 'Resources navigation'})).toBeInTheDocument()
+  })
+
   it.each(anchorViewports)('ignores stale sticky anchor updates at $viewport viewports', ({isLarge}) => {
     const {target, callback, observer} = renderAnchorMenu(isLarge)
 
@@ -210,8 +228,7 @@ describe('SubNav', () => {
   })
 
   it.each(anchorViewports)('renders $viewport anchor links into the shared portal', ({isLarge}) => {
-    jest.replaceProperty(window, 'innerWidth', isLarge ? 1280 : 360)
-    mockUseWindowSize.mockImplementation(jest.requireActual('../hooks/useWindowSize').useWindowSize)
+    mockUseWindowSize.mockImplementation(() => ({isLarge}))
     const {getByRole} = render(
       <SubNav>
         <SubNav.Link href="#overview" aria-current="page">
@@ -787,8 +804,24 @@ describe('SubNav', () => {
     expect(getByRole('link', {name: 'page five'})).toHaveFocus()
 
     await userEvent.keyboard('{escape}')
-    await userEvent.tab()
-    expect(getByRole('button', {name: 'Outside navigation'})).toHaveFocus()
+    expect(button).toHaveFocus()
+    const outsideButton = getByRole('button', {name: 'Outside navigation'})
+    await userEvent.click(outsideButton)
+    expect(outsideButton).toHaveFocus()
+  })
+
+  it('does not move focus on Escape when the narrow menu is closed', async () => {
+    const {getByRole} = render(
+      <>
+        <MockSubNavFixture />
+        <button>Outside navigation</button>
+      </>,
+    )
+    const outsideButton = getByRole('button', {name: 'Outside navigation'})
+    outsideButton.focus()
+
+    await userEvent.keyboard('{escape}')
+    expect(outsideButton).toHaveFocus()
   })
 
   it('updates narrow-menu height and cleans up on close and unmount', async () => {
@@ -903,9 +936,27 @@ describe('SubNav', () => {
     expect(getByRole('list', {name: contentLabel, hidden: true})).toBeInTheDocument()
   })
 
+  it.each(['light', 'dark'] as const)('inherits the surrounding %s mode for a desktop dropdown', mode => {
+    mockUseWindowSize.mockImplementation(() => ({isLarge: true}))
+    const {getByRole, getByTestId} = render(
+      <ThemeProvider colorMode={mode} data-testid="surrounding-theme">
+        <SubNav>
+          <SubNav.Link href="#topics">
+            Topics
+            <SubNav.SubMenu aria-label="Topics">
+              <SubNav.Link href="#ai">AI</SubNav.Link>
+            </SubNav.SubMenu>
+          </SubNav.Link>
+        </SubNav>
+      </ThemeProvider>,
+    )
+
+    const submenu = getByRole('list', {name: 'Topics', hidden: true})
+    expect(submenu.closest('[data-color-mode]')).toBe(getByTestId('surrounding-theme'))
+    expect(submenu.closest('[data-color-mode]')).toHaveAttribute('data-color-mode', mode)
+  })
+
   it('uses a custom label for the anchor navigation landmark', () => {
-    jest.replaceProperty(window, 'innerWidth', 360)
-    mockUseWindowSize.mockImplementation(jest.requireActual('../hooks/useWindowSize').useWindowSize)
     const {getByRole} = render(
       <SubNav>
         <SubNav.Link href="#overview" aria-current="page">
@@ -1012,11 +1063,44 @@ describe('SubNav', () => {
     expect(button).toHaveAccessibleName('Close navigation menu')
   })
 
-  it('hides the aria-current text from the button when no subheading is present', () => {
-    const {getByRole} = render(<MockSubNavFixture />)
+  it('automatically shows the current page in the narrow button without a subheading', async () => {
+    const title = 'page three'
+    const {getByRole} = render(<MockSubNavFixture data={[{title, href: '#current', 'aria-current': 'page'}]} />)
 
-    const buttonEl = getByRole('button', {name: 'Navigation menu. Current page: page three'})
-    expect(buttonEl).not.toHaveTextContent('page three')
+    const button = getByRole('button', {name: `Navigation menu. Current page: ${title}`})
+    expect(button).toHaveTextContent(title)
+    await userEvent.click(button)
+    expect(button).toHaveAccessibleName(`Close navigation menu. Current page: ${title}`)
+    expect(button).toHaveTextContent(title)
+  })
+
+  it('shows the current submenu parent without its submenu links in the narrow button', () => {
+    const {getByRole} = render(
+      <SubNav>
+        <SubNav.Link href="#topics" aria-current="page">
+          Topics
+          <SubNav.SubMenu>
+            <SubNav.Link href="#ai">AI</SubNav.Link>
+          </SubNav.SubMenu>
+        </SubNav.Link>
+      </SubNav>,
+    )
+
+    expect(getByRole('button', {name: 'Navigation menu. Current page: Topics'})).toHaveTextContent('Topics')
+  })
+
+  it('does not treat aria-current="false" as the current link', () => {
+    const {getByRole} = render(
+      <MockSubNavFixture
+        data={[
+          {title: 'page one', href: '#page1', 'aria-current': 'false'},
+          {title: 'page two', href: '#page2', 'aria-current': 'page'},
+        ]}
+      />,
+    )
+
+    const button = getByRole('button', {name: 'Navigation menu. Current page: page two'})
+    expect(button).toHaveTextContent('page two')
   })
 
   it('shows the aria-current text next to the button when a subheading is present', () => {

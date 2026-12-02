@@ -1,0 +1,14 @@
+{
+  "GridlineGroup": {
+    "borderColor": {
+      "value": "var(--brand-color-border-muted)",
+      "dark": "var(--brand-color-border-muted)"
+    },
+    "bgColor": {
+      "hover": {
+        "value": "rgba(242, 245, 243, 0.5)",
+        "dark": "rgba(242, 245, 243, 0.1)"
+      }
+    }
+  }
+}

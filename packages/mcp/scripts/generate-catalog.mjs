@@ -315,6 +315,7 @@ function bestStoryExample(directory, name, byName) {
     if (code.includes('columnGap="none"') && code.includes('rowGap="none"') && code.includes('enableGutters={false}')) {
       total += 20
     }
+    if (code.includes('<GridlineGroup') && code.includes('<GridlineGroup.Item')) total += 30
     return total
   }
 
@@ -684,8 +685,8 @@ function buildRecipes() {
     for (const entry of readdirSync(dir, {withFileTypes: true})) {
       const fullPath = join(dir, entry.name)
       if (entry.isDirectory()) {
-        walk(fullPath)
-      } else if (entry.name.endsWith('.tsx') && !entry.name.endsWith('.stories.tsx')) {
+        if (entry.name !== 'shared') walk(fullPath)
+      } else if (entry.name.endsWith('.tsx') && !/\.(stories|test|spec)\.tsx$/.test(entry.name)) {
         const name = entry.name.slice(0, -'.tsx'.length)
         const source = readFileOrNull(fullPath)
         if (!source) continue

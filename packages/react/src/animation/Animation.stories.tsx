@@ -12,7 +12,7 @@ export default {
 
 export const Playground = args => {
   return (
-    <AnimationProvider {...args} key={args.variant}>
+    <AnimationProvider {...args} key={`${args.variant}-${args.initialDelay}`}>
       <Stack
         className={styles.Playground}
         justifyContent="center"
@@ -29,6 +29,7 @@ export const Playground = args => {
 
 Playground.args = {
   variant: 'fade-in',
+  initialDelay: 0,
 }
 
 Playground.argTypes = {
@@ -37,5 +38,8 @@ Playground.argTypes = {
       type: 'inline-radio',
       options: AnimationVariants,
     },
+  },
+  initialDelay: {
+    control: {type: 'number', min: 0, step: 100},
   },
 }

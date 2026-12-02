@@ -26,6 +26,7 @@ const defaultTimeout = 500 // Storybook 7 introduced a small delay in loading st
 
 const storiesWaitingForPlay = new Set([
   'components-featurecomparisontable-features--expanded-row-description',
+  'components-anchornav-features--overflow-menu-open',
   'components-forms-toggleswitch-features--status-label',
   'components-forms-toggleswitch-features--status-label-narrow',
   'components-forms-toggleswitch-examples--optimistic-update-failure',
@@ -35,6 +36,7 @@ const storiesWaitingForPlay = new Set([
  * Manual lookup for tests that need animation or side-effects to complete before tests start
  */
 const waitForTimeoutLookup = {
+  'components-gridlinegroup-features--staggered-animation': 2000, // for the staggered entrance animation
   'components-hero-examples--default': 4000, // for the label animation
   'components-hero-examples--gridline-expressive-with-image-carousel': 4000, // for the label animation
   'components-hero-examples--with-custom-input': 4000, // for the label animation
@@ -60,12 +62,15 @@ const waitForTimeoutLookup = {
   'components-button-features--subtle-with-hover-interaction': 2000, // for the interaction test
   'components-anchornav--playground': 2000, // for the animation
   'components-anchornav-features--fewer-anchor-links': 2000, // for the animation
-  'components-anchornav-features--custom-background': 2000, // for the animation
   'components-anchornav-features--shorter-labels': 2000, // for the animation
+  'components-anchornav-features--without-action': 2000, // for the animation
+  'components-anchornav-features--maximum-links': 2000, // for the animation
+  'components-anchornav-features--overflow-menu': 2000, // wait for responsive overflow measurement
   'components-anchornav-features--narrow-view': 2000, // for the interaction test
   'components-anchornav-features--narrow-view-menu-open': 2000, // for the interaction test
-  'components-anchornav-features--regular-view': 2000, // for the interaction test
-  'components-anchornav-features--regular-view-menu-open': 2000, // for the interaction test
+  'components-anchornav-features--narrow-view-maximum-links-menu-open': 2000, // for the interaction test
+  'components-anchornav-features--narrow-view-action-folded': 2000, // wait for the action measurement
+  'components-anchornav-features--regular-view': 2000, // wait for responsive overflow measurement
   'components-anchornav-features--longer-labels': 2000, // for the animation
   'components-minimalfooter--default': 5000, // for external social imagery to load
   'components-minimalfooter--playground': 5000, // for external social imagery to load
@@ -133,6 +138,19 @@ const waitForTimeoutLookup = {
   'recipes-flexsuite-overview--ai': 4000, // for the animation to complete
   'recipes-flexsuite-category--security': 4000, // for the animation to complete,
   'recipes-flexsuite-details--ai': 7000, // for the youtube video posters to load
+  'recipes-github-resources-category-index--ebooks-and-whitepapers': 3200,
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-tablet': 3200,
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-narrow': 3200,
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-narrow-filters-open': 3200,
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-tablet-filters-open': 3200,
+  'recipes-github-resources-seo-category-index--light': 3200,
+  'recipes-github-resources-seo-category-index--narrow-light': 3200,
+  'recipes-github-resources-seo-category-index--narrow-filters-open': 3200,
+  'recipes-github-resources-seo-category-index--tablet': 3200,
+  'recipes-github-resources-seo-category-index--tablet-filters-open': 3200,
+  'recipes-github-resources-thank-you-page--light': 3200,
+  'recipes-github-resources-thank-you-page--narrow-light': 3200,
+  'recipes-github-resources-thank-you-page--tablet': 3200,
   'components-textcursoranimation-features--animated-with-long-delay': 4000, // for the animation
   'components-textcursoranimation-features--with-initial-text': 4000, // for the animation
 }
@@ -148,6 +166,8 @@ const waitForTimeoutLookup = {
  */
 const skipTestLookup = [
   'components-featurecomparisontable-features--localized-labels', // localization-only story
+  'components-anchornav-features--maximum-links-localized-tablet', // localized stories are checked interactively, not with snapshots
+  'components-anchornav-features--regular-view-overflow-menu-localized', // localized stories are checked interactively, not with snapshots
   'components-iconbutton-features--long-delayed-tooltip', // delayed hover timing is covered by the interaction test
   'components-river--video', // video makes this too flakey
   'components-river--custom-logos', // for external social imagery to load

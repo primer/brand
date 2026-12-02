@@ -7,7 +7,7 @@ import {
   Button,
   Card,
   CTABanner,
-  Grid,
+  GridlineGroup,
   Heading,
   Hero,
   Image,
@@ -155,38 +155,32 @@ export function FlexSuiteAIDetailsPlaylistTemplate({content}: FlexSuiteAIDetails
 
       <Box className={overviewStyles.cardGridFrame}>
         <Box className={overviewStyles.cardGridContent}>
-          <Grid columnGap="none" rowGap="none" enableGutters={false}>
+          <GridlineGroup fullWidth outerBorder="none" className={overviewStyles.cardGridGroup}>
             {content.resources.cards.map((card, index) => (
-              <Grid.Column
-                key={card.heading}
-                span={{xsmall: 12, large: 4}}
-                className={clsx(overviewStyles.cardGridColumn, overviewStyles.cardGridColumnArrowHover)}
-              >
-                <Box className={overviewStyles.cardGridItem}>
-                  <Card
-                    href="#"
-                    fullWidth
-                    ctaVariant="arrow"
-                    ctaText={content.common.learnMore}
-                    className={clsx(overviewStyles.resourceCard, overviewStyles.resourceCardWithIcon)}
-                  >
-                    <Card.Icon
-                      icon={cardIcons[index]}
-                      color="green"
-                      hasBackground
-                      size="medium"
-                      className={overviewStyles.resourceCardIcon}
-                    />
-                    <Card.Tokens>
-                      <Token>{card.tag}</Token>
-                    </Card.Tokens>
-                    <Card.Heading>{card.heading}</Card.Heading>
-                    <Card.Description>{card.description}</Card.Description>
-                  </Card>
-                </Box>
-              </Grid.Column>
+              <GridlineGroup.Item key={card.heading} span={{xsmall: 12, large: 4}}>
+                <Card
+                  href="#"
+                  fullWidth
+                  ctaVariant="arrow"
+                  ctaText={content.common.learnMore}
+                  className={clsx(overviewStyles.resourceCard, overviewStyles.resourceCardWithIcon)}
+                >
+                  <Card.Icon
+                    icon={cardIcons[index]}
+                    color="green"
+                    hasBackground
+                    size="medium"
+                    className={overviewStyles.resourceCardIcon}
+                  />
+                  <Card.Tokens>
+                    <Token>{card.tag}</Token>
+                  </Card.Tokens>
+                  <Card.Heading>{card.heading}</Card.Heading>
+                  <Card.Description>{card.description}</Card.Description>
+                </Card>
+              </GridlineGroup.Item>
             ))}
-          </Grid>
+          </GridlineGroup>
         </Box>
       </Box>
 

@@ -1,0 +1,228 @@
+.page {
+  min-block-size: 100dvh;
+  font-family: var(--brand-body-fontFamily);
+}
+
+/* SubNav's className targets the inner nav, so position its outer wrapper here. */
+.navigation > div {
+  position: relative;
+}
+
+.container {
+  inline-size: calc(100% - var(--base-size-40));
+  max-inline-size: var(--brand-Section-container-maxWidth);
+  margin-inline: auto;
+}
+
+.hero {
+  --brand-Hero-eyebrow-marginBlockEnd: var(--base-size-8);
+
+  padding-block: var(--base-size-8);
+}
+
+.heroFrame {
+  border-block-end-color: var(--base-color-scale-green-6);
+}
+
+.heroEyebrow svg {
+  inline-size: calc(var(--base-size-64) - var(--base-size-8));
+  block-size: calc(var(--base-size-64) - var(--base-size-8));
+}
+
+.documentIcon {
+  position: relative;
+  display: inline-block;
+}
+
+.documentPaper {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Adapted from primer/octovisuals#28; the overlay supplies the animated fold. */
+  .documentPaper {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: block;
+    animation: documentPaperOverlay 800ms steps(1, end) forwards;
+  }
+
+  .documentPaper > g {
+    transform-box: view-box;
+    transform-origin: center;
+    animation: documentScale 700ms cubic-bezier(0.165, 0.84, 0.44, 1) backwards;
+  }
+
+  .documentGraphic > path[stroke] {
+    animation: documentPaperOriginal 800ms steps(1, end) backwards;
+  }
+
+  .documentGraphic > path:nth-child(2),
+  .documentGraphic > path:nth-child(3) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: documentDotScale 200ms cubic-bezier(0.165, 0.84, 0.44, 1) backwards, documentDotMove 1s linear backwards;
+  }
+
+  .documentGraphic > path:nth-child(2) {
+    animation-delay: 400ms;
+  }
+
+  .documentGraphic > path:nth-child(3) {
+    animation-delay: 550ms;
+  }
+}
+
+@keyframes documentScale {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes documentDotScale {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes documentDotMove {
+  0% {
+    translate: 0 10px;
+  }
+
+  10% {
+    translate: 0 4.045px;
+  }
+
+  20% {
+    translate: 0 0.773px;
+  }
+
+  30% {
+    translate: 0 -0.386px;
+  }
+
+  40% {
+    translate: 0 -0.506px;
+  }
+
+  50% {
+    translate: 0 -0.313px;
+  }
+
+  70% {
+    translate: 0 -0.024px;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes documentPaperOverlay {
+  from {
+    visibility: visible;
+  }
+
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes documentPaperOriginal {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: visible;
+  }
+}
+
+.hero .heroDescription {
+  margin-block-start: calc(var(--base-size-16) + var(--base-size-2));
+  /* TODO: Replace the design's prose measure when a shared text-width token exists. */
+  max-inline-size: 36rem;
+}
+
+.results {
+  min-inline-size: 0;
+  border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  scroll-margin-block-start: var(--base-size-24);
+}
+
+.results .card {
+  padding: var(--base-size-32) var(--base-size-20);
+}
+
+.card {
+  /* TODO: Replace the design's image ratio when a matching shared ratio exists. */
+  --brand-image-aspectRatio: 312 / 178;
+
+  overflow-wrap: anywhere;
+}
+
+@media screen and (min-width: 48rem) {
+  .container {
+    inline-size: calc(100% - var(--base-size-80));
+  }
+}
+
+@media screen and (min-width: 63.25rem) {
+  .navigation .navigationInner {
+    inline-size: calc(100% - var(--base-size-80));
+    max-inline-size: var(--brand-Section-container-maxWidth);
+    margin-inline: auto;
+    padding-inline-start: var(--base-size-24);
+  }
+
+  .navigation .navigationInner .topicsMenu {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+}
+
+@media screen and (min-width: 64rem) {
+  .hero {
+    padding-block: 0;
+  }
+
+  .heroEyebrow svg {
+    inline-size: var(--base-size-64);
+    block-size: var(--base-size-64);
+  }
+
+  .collection {
+    display: grid;
+    /* TODO: Replace the design's sidebar proportion when a shared page-layout token exists. */
+    grid-template-columns: minmax(0, 7fr) minmax(0, 20fr);
+    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  }
+
+  .results {
+    border-inline: 0;
+  }
+
+  .results .card {
+    padding: calc(var(--base-size-64) - var(--base-size-8)) var(--base-size-40);
+  }
+}
+
+@media screen and (min-width: 80rem) {
+  .container {
+    inline-size: 100%;
+  }
+
+  .results .card {
+    padding-inline: var(--base-size-60);
+  }
+}
