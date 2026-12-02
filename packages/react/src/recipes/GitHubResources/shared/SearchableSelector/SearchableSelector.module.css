@@ -1,0 +1,143 @@
+/**
+ * IMPORTANT: This is a temporary recreation of
+ * https://gh.io/storybook/?path=/story/others-mkt-swp-contentful-contentfulform-searchableselector--default
+ * For Demo purposes only
+ * TODO: Consider upstreaming later
+ */
+.root {
+  position: relative;
+}
+
+/* Mirrors Select's medium field. */
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--base-size-8);
+  inline-size: 100%;
+  block-size: var(--brand-control-medium-size);
+  padding-inline: var(--brand-control-medium-paddingInline-condensed) var(--base-size-6);
+  color: var(--brand-control-color-fg-default);
+  background-color: var(--brand-color-canvas-default);
+  border: var(--brand-borderWidth-thin) solid var(--brand-control-color-border-default);
+  border-radius: var(--brand-borderRadius-medium);
+  font: inherit;
+  line-height: var(--brand-text-lineHeight-200);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--brand-control-animation-duration) var(--brand-control-animation-easing);
+}
+
+.trigger:focus-visible {
+  border-color: var(--brand-control-color-focus);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--brand-control-color-focus);
+}
+
+.value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: var(--base-size-16);
+}
+
+.dropdown {
+  position: absolute;
+  inset-block-start: calc(100% + var(--base-size-4));
+  inset-inline-start: 0;
+  z-index: 10;
+  inline-size: 100%;
+  background-color: var(--brand-color-canvas-default);
+  border: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  border-radius: var(--brand-borderRadius-medium);
+  /* Matches ActionMenu's floating shadow; no shared shadow token exists. */
+  box-shadow: 0 12px 10px rgba(0, 0, 0, 0.03), 0 6px 5px rgba(0, 0, 0, 0.04), 0 2px 2px rgba(0, 0, 0, 0.07);
+  font-size: var(--brand-text-size-100);
+  line-height: var(--brand-text-lineHeight-100);
+}
+
+.search {
+  min-block-size: var(--base-size-48);
+  padding-inline: var(--base-size-12);
+  color: var(--brand-color-text-muted);
+  border: var(--brand-borderWidth-thin) solid var(--brand-control-color-border-default);
+  border-radius: var(--brand-borderRadius-medium);
+}
+
+.search:focus-within {
+  border-color: var(--brand-control-color-focus);
+  box-shadow: 0 0 0 1px var(--brand-control-color-focus);
+}
+
+.searchInput {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  color: var(--brand-control-color-fg-default);
+  background: transparent;
+  border: 0;
+  outline: none;
+  font: inherit;
+}
+
+.searchInput::placeholder {
+  color: var(--brand-color-text-subtle);
+}
+
+.list {
+  max-block-size: calc(var(--base-size-48) * 5);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--base-size-8);
+  inline-size: 100%;
+  min-block-size: var(--base-size-48);
+  padding-inline: var(--base-size-12);
+  color: var(--brand-color-text-muted);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--brand-borderRadius-medium);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.option:hover,
+.option[aria-current='true'] {
+  color: var(--brand-color-text-default);
+  background-color: var(--brand-color-canvas-subtle);
+}
+
+.label {
+  flex: 1;
+}
+
+.description {
+  color: var(--brand-color-text-muted);
+}
+
+.check {
+  display: flex;
+  inline-size: var(--base-size-16);
+  color: var(--brand-color-success-fg);
+}
+
+@media (forced-colors: active) {
+  .trigger:focus-visible,
+  .search:focus-within {
+    outline: var(--brand-borderWidth-thick) solid Highlight;
+  }
+}

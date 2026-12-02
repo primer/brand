@@ -4,7 +4,8 @@ import {INITIAL_VIEWPORTS} from 'storybook/viewport'
 import {useTranslation} from 'react-i18next'
 import {CheckCircleIcon} from '@primer/octovisuals-react'
 
-import {Box, Button, Card, GridlineGroup, Heading, Hero, Link, Stack, Text, Token} from '../../..'
+import {Box, Button, Card, GridlineGroup, Heading, Hero, Stack, Text, Token} from '../../..'
+import {ResourceBackLink} from '../shared/ResourceBackLink/ResourceBackLink'
 import aiAtScale from './fixtures/ai-at-scale.png'
 import applicationModernization from './fixtures/application-modernization.png'
 import styles from './ThankYouPage.module.css'
@@ -55,17 +56,11 @@ export const Light: Story = {
 
     return (
       <Box className={styles.page} backgroundColor="default">
-        <nav aria-label={t('GitHubResources:navigation')}>
-          <Stack direction="horizontal" gap="none" padding="none" className={styles.navigationInner}>
-            <Stack direction="horizontal" alignItems="center" gap="none" padding="none" className={styles.backLink}>
-              <Link size="small" arrowDirection="start" href={backHref}>
-                {t('GitHubResources:heading')}
-              </Link>
-            </Stack>
-          </Stack>
-        </nav>
+        <ResourceBackLink href={backHref} navigationLabel={t('GitHubResources:navigation')}>
+          {t('GitHubResources:heading')}
+        </ResourceBackLink>
         <main>
-          <Box borderBlockStartWidth="thin" borderBlockEndWidth="thin" borderColor="muted" borderStyle="solid">
+          <Box borderBlockEndWidth="thin" borderColor="muted" borderStyle="solid">
             <Box backgroundColor="subtle" className={styles.heroSurface}>
               <Hero align="center" variant="gridline" className={styles.hero} enableAnimation>
                 <Hero.Eyebrow>

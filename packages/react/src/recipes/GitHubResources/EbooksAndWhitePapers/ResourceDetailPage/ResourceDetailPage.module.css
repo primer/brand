@@ -1,0 +1,297 @@
+.container {
+  max-inline-size: var(--brand-Section-container-maxWidth);
+  margin-inline: auto;
+}
+
+/* Two classes are needed to replace the gridline Hero's own border. */
+.page .hero {
+  position: relative;
+  border-block-end: 0;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  border-block-end: var(--brand-borderWidth-thick) solid var(--base-color-scale-green-6);
+  pointer-events: none;
+}
+
+.heroLabel {
+  block-size: var(--base-size-12);
+  margin-block-end: var(--base-size-16);
+}
+
+.heroLabel > span {
+  line-height: 1;
+}
+
+.whitepaperHero .heroHeading {
+  max-inline-size: 48.5rem;
+}
+
+.whitepaperHero .metadata {
+  max-inline-size: 36rem;
+  margin-block-start: var(--base-size-16);
+}
+
+.whitepaperHero > div {
+  padding: var(--base-size-40) var(--base-size-20);
+}
+
+/* Long localized words must wrap on narrow screens. */
+.heroHeading {
+  overflow-wrap: anywhere;
+}
+
+/* Stacked art sits directly below the copy padding instead of Hero's 40px row gap. */
+.hero > div {
+  --brand-Grid-spacing-row: 0;
+}
+
+/* Hero has no content-column padding prop. Keep its native grid and media layout. */
+.hero > div > div:first-child > div {
+  padding: calc(var(--base-size-32) + var(--base-size-4)) var(--base-size-20);
+}
+
+.whitepaperHero > div > div:first-child > div {
+  padding: 0;
+}
+
+.metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--base-size-12);
+  line-height: 1.625; /* TODO: No shared token matches Figma's 26px body line-height. */
+}
+
+.token > span {
+  overflow: visible;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  font-weight: var(--base-text-weight-medium);
+}
+
+/* Hero.ButtonGroup's animation wrapper has no className; stretch it so the block button fills the column. */
+.hero div:has(> .jumpToFormGroup) {
+  align-self: stretch;
+}
+
+/* ButtonGroup is inline-flex, so it needs a width for the block button to fill. */
+.jumpToFormGroup {
+  inline-size: 100%;
+}
+
+.jumpToForm {
+  min-block-size: var(--base-size-48);
+}
+
+.heroImage {
+  aspect-ratio: 648 / 440;
+  block-size: auto;
+  min-block-size: 340px;
+  object-fit: cover;
+}
+
+.article {
+  min-inline-size: 0;
+}
+
+.body {
+  padding: var(--base-size-48) var(--base-size-20) var(--base-size-60);
+}
+
+.lead {
+  font-weight: var(--brand-heading-weight-600);
+}
+
+.whitepaperFigure {
+  max-inline-size: 44.125rem;
+  margin-block: 0;
+  margin-inline: 0;
+}
+
+.whitepaperFigureImage {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.prose > :last-child {
+  margin-block-end: 0;
+}
+
+.articleFooter {
+  margin-block-start: auto;
+  padding: var(--base-size-40) var(--base-size-20);
+  border-block: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+}
+
+.copiedIcon {
+  color: var(--brand-color-accent-primary);
+}
+
+.formPanel {
+  padding: var(--base-size-48) var(--base-size-20) var(--base-size-60);
+}
+
+.formHeading {
+  margin-block-end: var(--base-size-40);
+  text-align: start;
+  scroll-margin-block-start: var(--base-size-24);
+}
+
+.form {
+  display: grid;
+  gap: var(--base-size-32);
+}
+
+.fieldLabel {
+  min-block-size: var(--base-size-20);
+}
+
+/* The design's 48px controls use the large text size with medium control height. */
+.input {
+  font-size: var(--brand-text-size-200);
+}
+
+.consent {
+  line-height: 1.625; /* TODO: No shared token matches Figma's 26px body line-height. */
+}
+
+.consentControl {
+  column-gap: var(--base-size-12);
+  margin-block-end: calc(-1 * var(--base-size-8));
+}
+
+.captcha {
+  min-block-size: calc(var(--base-size-128) + var(--base-size-80));
+  border-radius: var(--brand-borderRadius-large);
+  background-color: var(--base-color-scale-gray-1);
+  color: var(--brand-color-accent-primary);
+  margin-block-end: var(--base-size-4);
+}
+
+.captchaDark {
+  background-color: var(--base-color-scale-gray-7);
+}
+
+.related {
+  inline-size: calc(100% - var(--base-size-40));
+}
+
+.resourcesIntro {
+  padding: var(--base-size-48) var(--base-size-20);
+  text-align: center;
+}
+
+.card {
+  /* TODO: The supplied book artwork slots use 312:178 rather than 16:9. */
+  --brand-image-aspectRatio: 312 / 178;
+  padding: var(--base-size-32) var(--base-size-20);
+}
+
+.cardTokens {
+  margin-block-start: var(--base-size-4);
+  margin-block-end: calc(var(--base-size-20) + var(--base-size-2));
+}
+
+.cardHeading {
+  margin-block-end: var(--base-size-20);
+}
+
+/* Inset columns get gridline borders; narrow screens stay flush and unbordered. */
+@media screen and (min-width: 48rem) {
+  .container,
+  .hero > div {
+    inline-size: calc(100% - var(--base-size-80));
+  }
+
+  .hero > div {
+    border-inline: 0;
+  }
+
+  .hero > div,
+  .content,
+  .formColumn {
+    box-shadow: inset var(--brand-borderWidth-thin) 0 var(--brand-color-border-muted),
+      inset calc(-1 * var(--brand-borderWidth-thin)) 0 var(--brand-color-border-muted);
+  }
+}
+
+@media screen and (min-width: 63.25rem) {
+  .whitepaperFigure {
+    inline-size: calc(100% + var(--base-size-16));
+  }
+
+  .hero > div > div:first-child > div {
+    padding: var(--base-size-60);
+  }
+
+  .whitepaperHero > div > div:first-child > div {
+    padding: 0;
+  }
+
+  .whitepaperHero > div {
+    padding: var(--base-size-64);
+  }
+
+  .whitepaperHero .heroLabel {
+    margin-block-end: calc(var(--base-size-16) - var(--base-size-2));
+  }
+
+  .hero > div > div:last-child {
+    min-block-size: 0;
+  }
+
+  .jumpToFormGroup {
+    display: none;
+  }
+
+  .heroImage {
+    block-size: 100%;
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 35fr) minmax(0, 19fr);
+  }
+
+  .body {
+    padding: calc(var(--base-size-64) - var(--base-size-8) - var(--base-size-2)) var(--base-size-60) var(--base-size-60);
+  }
+
+  .articleFooter {
+    padding: var(--base-size-40) var(--base-size-60);
+    border-block-end: 0;
+  }
+
+  .formPanel {
+    padding: var(--base-size-64) var(--base-size-40) var(--base-size-80);
+  }
+
+  .stickyFormPanel {
+    position: sticky;
+    inset-block-start: 0;
+  }
+
+  .resourcesIntro {
+    padding-block: var(--base-size-88);
+  }
+
+  .card {
+    padding: calc(var(--base-size-64) - var(--base-size-8)) var(--base-size-40);
+  }
+}
+
+@media screen and (min-width: 80rem) {
+  .body {
+    padding-inline-end: var(--base-size-80);
+  }
+
+  .formPanel,
+  .card {
+    padding-inline: var(--base-size-60);
+  }
+}
