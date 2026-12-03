@@ -7,6 +7,7 @@ import {Result} from 'axe-core'
 import {chromium, Browser, Page} from 'playwright'
 import {test, expect} from '@playwright/test'
 import {injectAxe, getViolations} from 'axe-playwright'
+import {waitForStoryReady} from './wait-for-story-ready'
 // Don't remove the import/no-unresolved, this is needed to avoid breaking CI
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
@@ -167,10 +168,24 @@ const testsWithCustomDelay = {
   'components-hero-examples--custom-background-block-end-video': 5000, // recipe / example that features long animation sequence
   'components-hero-examples--custom-background-inline-end-padded-image': 5000, // recipe / example that features long animation sequence
   'components-hero-examples--custom-background-block-end-image': 5000, // recipe / example that features long animation sequence
+  'components-hero-examples--hero-with-octovisual': 3200, // waits for Hero animation to finish before checking contrast
   'components-hero-examples--gridline-expressive-block-end-padded-trailing-component': 6000, // recipe / example that features long animation sequence
   'components-hero-examples--gridline-expressive-with-image-carousel': 6000, // recipe / example that features long animation sequence
   'recipes-flexsuite-overview--ai': 6000, // recipe with hero animation sequence
   'recipes-flexsuite-category--security': 6000, // recipe with hero animation sequence
+  'recipes-github-resources-category-index--ebooks-and-whitepapers': 3200, // wait for hero and staggered cards
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-tablet': 3200,
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-narrow': 3200,
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-narrow-filters-open': 3200,
+  'recipes-github-resources-category-index--ebooks-and-whitepapers-tablet-filters-open': 3200,
+  'recipes-github-resources-seo-category-index--light': 3200,
+  'recipes-github-resources-seo-category-index--narrow-light': 3200,
+  'recipes-github-resources-seo-category-index--narrow-filters-open': 3200,
+  'recipes-github-resources-seo-category-index--tablet': 3200,
+  'recipes-github-resources-seo-category-index--tablet-filters-open': 3200,
+  'recipes-github-resources-thank-you-page--light': 3200, // wait for the hero and card animations before checking contrast
+  'recipes-github-resources-thank-you-page--narrow-light': 3200,
+  'recipes-github-resources-thank-you-page--tablet': 3200,
 }
 const defaultDelay = 1000
 
@@ -191,6 +206,87 @@ const storybookRoutes = Object.values((IndexData as StoryIndex).entries)
 
 describe.configure({mode: 'parallel'})
 
+// eslint-disable-next-line i18n-text/no-en
+describe('Story readiness', () => {
+  const storyId = 'readiness-fixture'
+
+  async function prepareStory(page: Page, waitForPlay: boolean, phase: string) {
+    await page.goto('about:blank')
+    await page.evaluate(
+      ({fixtureId, shouldWait, initialPhase}) => {
+        const canvas = document.createElement('div')
+        canvas.id = 'readiness-canvas'
+        canvas.setAttribute('data-story-id', fixtureId)
+        canvas.setAttribute('data-story-loaded', 'true')
+        canvas.setAttribute('data-phase', initialPhase)
+        document.body.appendChild(canvas)
+        document.body.classList.add('sb-show-main')
+        Object.assign(window, {
+          __STORYBOOK_PREVIEW__: {
+            storyRenders: [
+              {
+                get id() {
+                  return canvas.getAttribute('data-story-id')
+                },
+                get phase() {
+                  return canvas.getAttribute('data-phase')
+                },
+                canvasElement: canvas,
+                get story() {
+                  return canvas.hasAttribute('data-story-loaded')
+                    ? {parameters: {axe: {waitForPlay: shouldWait}}}
+                    : undefined
+                },
+              },
+            ],
+          },
+        })
+      },
+      {fixtureId: storyId, shouldWait: waitForPlay, initialPhase: phase},
+    )
+  }
+
+  test('waits for an opted-in interaction to finish', async ({page}) => {
+    await prepareStory(page, true, 'playing')
+    const canvas = page.locator('#readiness-canvas')
+    await canvas.evaluate(element => element.setAttribute('data-axe-ready', 'true'))
+    await expect(waitForStoryReady(page, storyId, 500)).rejects.toThrow(/Timeout/)
+    await canvas.evaluate(element => element.setAttribute('data-phase', 'finished'))
+    await waitForStoryReady(page, storyId)
+  })
+
+  test('requires a success marker from opted-in interactions', async ({page}) => {
+    await prepareStory(page, true, 'finished')
+    const canvas = page.locator('#readiness-canvas')
+    await expect(waitForStoryReady(page, storyId, 500)).rejects.toThrow(/Timeout/)
+    await canvas.evaluate(element => {
+      element.textContent = 'Content'
+    })
+    await expect(waitForStoryReady(page, storyId, 500)).rejects.toThrow(/Timeout/)
+    await canvas.evaluate(element => element.setAttribute('data-axe-ready', 'true'))
+    await waitForStoryReady(page, storyId)
+  })
+
+  test('does not require a success marker for other stories', async ({page}) => {
+    await prepareStory(page, false, 'rendering')
+    await waitForStoryReady(page, storyId)
+  })
+
+  test('waits for the requested story to register', async ({page}) => {
+    await prepareStory(page, false, 'rendering')
+    const canvas = page.locator('#readiness-canvas')
+    await canvas.evaluate(element => {
+      element.setAttribute('data-story-id', 'another-story')
+      element.removeAttribute('data-story-loaded')
+    })
+    await expect(waitForStoryReady(page, storyId, 500)).rejects.toThrow(/Timeout/)
+    await canvas.evaluate((element, id) => element.setAttribute('data-story-id', id), storyId)
+    await expect(waitForStoryReady(page, storyId, 500)).rejects.toThrow(/Timeout/)
+    await canvas.evaluate(element => element.setAttribute('data-story-loaded', 'true'))
+    await waitForStoryReady(page, storyId)
+  })
+})
+
 for (const story of storybookRoutes) {
   // eslint-disable-next-line i18n-text/no-en
   describe(`Web page accessibility test for ${story.name} - ${story.story}`, () => {
@@ -205,6 +301,7 @@ for (const story of storybookRoutes) {
       // eslint-disable-next-line no-console
       console.info(`Navigating to ${route}`)
       await page.goto(route)
+      await waitForStoryReady(page, story.id)
       await page.waitForTimeout(testsWithCustomDelay[story.id] ? testsWithCustomDelay[story.id] : defaultDelay)
       await injectAxe(page)
       // inject github house rules

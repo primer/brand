@@ -173,6 +173,7 @@ const darkJson = require('../src/tokens/base/colors/dark')
     `tokens/functional/components/section/section.json`,
     `tokens/functional/components/logosuite/base.json`,
     `tokens/functional/components/testimonial/base.json`,
+    `tokens/functional/components/hero/base.json`,
   ]
 
   for (const path of filesForResponsiveTokens) {
@@ -269,10 +270,10 @@ const darkJson = require('../src/tokens/base/colors/dark')
     `tokens/functional/components/footer/colors.json`,
     `tokens/functional/components/action-menu/colors.js`,
     `tokens/functional/components/grid/colors.json`,
+    `tokens/functional/components/gridline-group/colors.json`,
     `tokens/functional/components/logosuite/colors.json`,
     `tokens/functional/components/timeline/colors.json`,
     `tokens/functional/components/video-player/colors.js`,
-    `tokens/functional/components/prose/colors.js`,
     `tokens/functional/components/eyebrow-banner/colors.js`,
     `tokens/functional/components/testimonial/colors.json`,
     `tokens/functional/components/nav-list/colors.js`,
@@ -328,12 +329,18 @@ const darkJson = require('../src/tokens/base/colors/dark')
    * (`--base-color-scale-*`); functional and component tokens keep the `brand` prefix.
    */
   buildPrimitives({
-    source: [`tokens/base/colors/color-scales.json`, `tokens/functional/colors/global.json`, ...filesForColorModes],
+    source: [
+      `tokens/base/colors/color-scales.json`,
+      `tokens/base/size/size.json`,
+      `tokens/functional/colors/global.json`,
+      `tokens/functional/size/border.json`,
+      ...filesForColorModes,
+    ],
     namespace,
     platforms: {
       jsonColors: {
         prefix: namespace,
-        addPrefix: token => token.isSource && !token.filePath.replace(/\\/g, '/').includes('/base/colors/'),
+        addPrefix: token => token.isSource && !token.filePath.replace(/\\/g, '/').includes('/base/'),
         buildPath: `${outputPath}/json/`,
         transformGroup: 'css',
         files: [
@@ -341,6 +348,12 @@ const darkJson = require('../src/tokens/base/colors/dark')
             destination: `colors.json`,
             format: `json/one-dimensional`,
             filter: token => token.isSource && isColorValue(token.value),
+          },
+          {
+            destination: `colors-with-modes.json`,
+            format: `json/one-dimensional`,
+            filter: token => token.isSource,
+            options: {colorModes: true, preserveReferences: true},
           },
         ],
       },
@@ -364,6 +377,15 @@ const darkJson = require('../src/tokens/base/colors/dark')
             destination: `typography.json`,
             format: `json/one-dimensional`,
             filter: token => token.isSource,
+          },
+          {
+            destination: `typography-with-modes.json`,
+            format: `json/one-dimensional`,
+            filter: token => token.isSource,
+            options: {
+              preserveReferences: true,
+              responsiveModes: {narrow: 0, medium: 768, large: 1012},
+            },
           },
         ],
       },
@@ -392,6 +414,12 @@ const darkJson = require('../src/tokens/base/colors/dark')
             destination: `size.json`,
             format: `json/one-dimensional`,
             filter: token => token.isSource && isSizeValue(token.value),
+          },
+          {
+            destination: `dimensions-with-modes.json`,
+            format: `json/one-dimensional`,
+            filter: token => token.isSource && ['base', 'borderWidth', 'borderRadius'].includes(token.path[0]),
+            options: {colorModes: true, preserveReferences: true},
           },
         ],
       },

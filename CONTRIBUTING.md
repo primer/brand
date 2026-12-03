@@ -43,7 +43,7 @@ Agent-led contributions should refer to [AGENTS.md](AGENTS.md).
    - See [changesets/changesets](https://github.com/changesets/changesets) for more information.
 1. Push your branch and open a pull request. **Please use the supplied pull request template**.
 1. Wait for CI tests to complete.
-   - If the tests pass, you should see a status check advising you that a canary build of `@primer/react-brand` has been published, and ready to test in-app.
+   - If the tests pass, review the results and wait for maintainer review.
    - If the tests fail, review the logs and address any issues.
    - If the builds fail for any other reason (as they occasionally do), they may need to be manually restarted.
 1. Pat yourself on the back and wait for your pull request to be reviewed.
@@ -77,6 +77,12 @@ Files in `apps/next-docs/public/images/figma` are generated artifacts. Do not ed
 Commit only the changes produced by the generator. To update the images through GitHub Actions instead, add the `update figma images` label to your pull request.
 
 CI runs `npm run figma-images:validate --workspace=apps/next-docs` to check the Figma URLs and generated files. This command does not require a Figma access token.
+
+### Reviewing fork pull requests
+
+Fork contributions run as untrusted code for dependency installation, builds and tests. Approving CI permits that code to run and should only be done by maintainers after the proposed code has been manually verified.
+
+See GitHub's guidance on [approving fork workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks)
 
 ## Releasing a new Primer Brand version
 

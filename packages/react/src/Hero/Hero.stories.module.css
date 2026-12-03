@@ -4,6 +4,16 @@
   aspect-ratio: 16 / 9;
 }
 
+.resourceHero {
+  /* Overrides default to ensure tighter spacing when Octovisuals are used */
+  --brand-Hero-eyebrow-marginBlockEnd: var(--base-size-8);
+}
+
+.resourceHeroDescription {
+  margin-block-start: calc(var(--base-size-16) + var(--base-size-2));
+  max-inline-size: 576px;
+}
+
 /* Custom input with ActionMenu and code copying */
 
 .customInputExample {

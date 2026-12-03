@@ -1,5 +1,36 @@
 # @primer/brand-primitives
 
+## 0.82.0
+
+### Minor Changes
+
+- [#1539](https://github.com/primer/brand/pull/1539) [`29c1281`](https://github.com/primer/brand/commit/29c1281857977c09bd69158cac1c3c0ac47164c0) Thanks [@danielguillan](https://github.com/danielguillan)! - Add mode-aware JSON exports for colors, dimensions, and responsive typography.
+
+### Patch Changes
+
+- [#1539](https://github.com/primer/brand/pull/1539) [`29c1281`](https://github.com/primer/brand/commit/29c1281857977c09bd69158cac1c3c0ac47164c0) Thanks [@danielguillan](https://github.com/danielguillan)! - Fix malformed IDE border color and SubNav shadow values.
+
+## 0.81.1
+
+### Patch Changes
+
+- [#1521](https://github.com/primer/brand/pull/1521) [`0332ac7`](https://github.com/primer/brand/commit/0332ac7164ab13defa66414bc907d57a5fdb889a) Thanks [@janmaarten-a11y](https://github.com/janmaarten-a11y)! - Improve `ToggleSwitch` state clarity with optional On/Off labels and stronger border and thumb contrast.
+
+## 0.81.0
+
+### Patch Changes
+
+- [#1523](https://github.com/primer/brand/pull/1523) [`030dbfe`](https://github.com/primer/brand/commit/030dbfef74af964f2c122fc4aa04ac4daf53dfb4) Thanks [@rezrah](https://github.com/rezrah)! - Updates to `Testimonial` component:
+
+  - Adds `Testimonial.testIds`
+  - Refines TypeScript ref types for the root, quote, and name.
+  - Forwards avatar refs to the image and link refs to the anchor.
+  - Forwards HTML attributes, styles, and event handlers from `Testimonial.Quote` and `Testimonial.Name`.
+  - Supports SVG logo children alongside image logos.
+  - `Testimonial.Link` refs now use `HTMLAnchorElement` instead of `HTMLElement`
+  - Localizes Storybook example text and accessible labels while preserving custom Playground text.
+  - Adds responsive tokens for custom expressive typography and layout values without changing the design.
+
 ## 0.80.1
 
 ### Patch Changes

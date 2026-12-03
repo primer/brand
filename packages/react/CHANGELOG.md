@@ -1,5 +1,66 @@
 # @primer/react-brand
 
+## 0.82.0
+
+### Minor Changes
+
+- [#1377](https://github.com/primer/brand/pull/1377) [`1523084`](https://github.com/primer/brand/commit/1523084eb18ea4a7773b8b346585d9ec316c8380) Thanks [@danielguillan](https://github.com/danielguillan)! - Improves `PricingOptions` layouts across desktop, tablet, and mobile:
+
+  - Renders labels inside their corresponding items.
+  - Highlights only items with labels.
+  - Refines borders, dividers, and spacing across pricing layouts.
+  - Adds `hasGridLines` to continue the outer side borders through the label row in gridline layouts.
+  - **Breaking:** `PricingOptions.ActionsMessage` no longer renders a background or border.
+  - **Breaking:** Removes `PricingOptions.testIds.labelRow` because the shared wrapper for all labels no longer exists. Use `PricingOptions.testIds.label` within the corresponding item instead.
+  - **Breaking for `@primer/brand-css` consumers:** Move each label cell inside its corresponding `.PricingOptions__item`. The shared `.PricingOptions__labels` wrapper is no longer rendered.
+
+### Patch Changes
+
+- [#1541](https://github.com/primer/brand/pull/1541) [`c905f88`](https://github.com/primer/brand/commit/c905f88e6c18eb2bc4845432674ef53a04b44752) Thanks [@rezrah](https://github.com/rezrah)! - Updated `CTABanner` content spacing, including increasing the gap between headings and buttons when the description is excluded. Spacing across other combinations have also changed to match revised designs.
+
+## 0.81.1
+
+### Patch Changes
+
+- [#1535](https://github.com/primer/brand/pull/1535) [`4f8a804`](https://github.com/primer/brand/commit/4f8a8047d3537a5ba41cccb9623ad15619312ce2) Thanks [@rezrah](https://github.com/rezrah)! - Fixed `ActionMenu` missing border in `subtle` variants drop down control.
+
+- [#1533](https://github.com/primer/brand/pull/1533) [`09c4185`](https://github.com/primer/brand/commit/09c4185d4bbb579d63fd12d3c7b730ee28c62e1c) Thanks [@rezrah](https://github.com/rezrah)! - Fix `RiverBreakoutTabs.Heading` to correctly forward the `as` prop to its underlying accordion heading.
+
+- [#1521](https://github.com/primer/brand/pull/1521) [`0332ac7`](https://github.com/primer/brand/commit/0332ac7164ab13defa66414bc907d57a5fdb889a) Thanks [@janmaarten-a11y](https://github.com/janmaarten-a11y)! - Improve `ToggleSwitch` state clarity with optional On/Off labels and stronger border and thumb contrast.
+
+## 0.81.0
+
+### Minor Changes
+
+- [#1523](https://github.com/primer/brand/pull/1523) [`030dbfe`](https://github.com/primer/brand/commit/030dbfef74af964f2c122fc4aa04ac4daf53dfb4) Thanks [@rezrah](https://github.com/rezrah)! - Fixed `Avatar` refs to point to the rendered image, matching the declared `HTMLImageElement` type.
+
+- [#1523](https://github.com/primer/brand/pull/1523) [`030dbfe`](https://github.com/primer/brand/commit/030dbfef74af964f2c122fc4aa04ac4daf53dfb4) Thanks [@rezrah](https://github.com/rezrah)! - Updates to `Testimonial` component:
+
+  - Adds `Testimonial.testIds`
+  - Refines TypeScript ref types for the root, quote, and name.
+  - Forwards avatar refs to the image and link refs to the anchor.
+  - Forwards HTML attributes, styles, and event handlers from `Testimonial.Quote` and `Testimonial.Name`.
+  - Supports SVG logo children alongside image logos.
+  - `Testimonial.Link` refs now use `HTMLAnchorElement` instead of `HTMLElement`
+  - Localizes Storybook example text and accessible labels while preserving custom Playground text.
+  - Adds responsive tokens for custom expressive typography and layout values without changing the design.
+
+### Patch Changes
+
+- [#1522](https://github.com/primer/brand/pull/1522) [`53faca0`](https://github.com/primer/brand/commit/53faca0b926e322dc037f953ecf1a1534767b9dd) Thanks [@danielguillan](https://github.com/danielguillan)! - Added a hover and focus tooltip to the `ActionMenu.Button` split-button menu trigger while preserving its accessible name.
+
+- [#1528](https://github.com/primer/brand/pull/1528) [`6c2046c`](https://github.com/primer/brand/commit/6c2046c861f1b17e6f2a14be9c5470abd93c8720) Thanks [@danielguillan](https://github.com/danielguillan)! - Expose Card action-label text to screen readers after the description without adding a tab stop.
+
+- [#1522](https://github.com/primer/brand/pull/1522) [`53faca0`](https://github.com/primer/brand/commit/53faca0b926e322dc037f953ecf1a1534767b9dd) Thanks [@danielguillan](https://github.com/danielguillan)! - Kept the first-column heading in `ComparisonTable` visible in narrow layouts.
+
+- [#1523](https://github.com/primer/brand/pull/1523) [`030dbfe`](https://github.com/primer/brand/commit/030dbfef74af964f2c122fc4aa04ac4daf53dfb4) Thanks [@rezrah](https://github.com/rezrah)! - Added ref forwarding to `Link` so object and callback refs resolve to its anchor element.
+
+- [#1522](https://github.com/primer/brand/pull/1522) [`53faca0`](https://github.com/primer/brand/commit/53faca0b926e322dc037f953ecf1a1534767b9dd) Thanks [@danielguillan](https://github.com/danielguillan)! - Fixed `MediaPlaylist` keyboard focus outlines being clipped by the playlist's overflow containers.
+
+- [#1522](https://github.com/primer/brand/pull/1522) [`53faca0`](https://github.com/primer/brand/commit/53faca0b926e322dc037f953ecf1a1534767b9dd) Thanks [@danielguillan](https://github.com/danielguillan)! - Fixed `MinimalFooter` social links overflowing narrow layouts by allowing them to wrap.
+
+- [#1519](https://github.com/primer/brand/pull/1519) [`e19919a`](https://github.com/primer/brand/commit/e19919aadfe4cbb94f9ec7e8d901193303166c69) Thanks [@danielguillan](https://github.com/danielguillan)! - Fix duplicate `LogoSuite` links and prevent pointer clicks from resetting the marquee.
+
 ## 0.80.1
 
 ### Patch Changes
@@ -215,7 +276,7 @@
   </Tooltip>
   ```
 
-  🔗 [See `Tooltip` documentation for more usage examples](https://primer.style/brand/components/Tooltip/react)
+  🔗 [See `Tooltip` documentation for more usage examples](https://primer.style/brand/components/Tooltip/)
 
 - [#1489](https://github.com/primer/brand/pull/1489) [`2dd5b79`](https://github.com/primer/brand/commit/2dd5b791394d59ca56bfda56b8c19c0ab7118e3b) Thanks [@rezrah](https://github.com/rezrah)! - Added icon-only options `ActionMenu`.
 
@@ -266,7 +327,7 @@
   <TextInput size="small" aria-label="Search" />
   ```
 
-  🔗 [See `TextInput` documentation for more usage examples](https://primer.style/brand/components/TextInput#sizes)
+  🔗 [See `TextInput` documentation for more usage examples](https://primer.style/brand/forms/TextInput/#sizes)
 
 - [#1478](https://github.com/primer/brand/pull/1478) [`1a64aa2`](https://github.com/primer/brand/commit/1a64aa27990f3c2d4e6e15a7170f5e81ac6d3cc8) Thanks [@rezrah](https://github.com/rezrah)! - Added extra `inline-start` padding to `FAQGroup.Heading` on wide breakpoints to better align it with adjacent content. Only applies to the `gridline` variant.
 
@@ -2534,7 +2595,7 @@
   </CheckboxGroup>
   ```
 
-  🔗 [Read the documentation for more `CheckboxGroup` examples](https://primer.style/brand/components/RadioGroup/react)
+  🔗 [Read the documentation for more `CheckboxGroup` examples](https://primer.style/brand/forms/CheckboxGroup/react/)
 
   `RadioGroup`:
 
@@ -2556,7 +2617,7 @@
   </RadioGroup>
   ```
 
-  🔗 [Read the documentation for more `RadioGroup` examples](https://primer.style/brand/components/RadioGroup/react)
+  🔗 [Read the documentation for more `RadioGroup` examples](https://primer.style/brand/forms/RadioGroup/react/)
 
 - [#824](https://github.com/primer/brand/pull/824) [`6e398ba7`](https://github.com/primer/brand/commit/6e398ba7272d53e4fc8e00f4b4fd46b29a4bc666) Thanks [@rezrah](https://github.com/rezrah)! - Updates to `SubNav` component
 
@@ -4015,7 +4076,7 @@
   </>
   ```
 
-  :link: [See the documentation for more details, options and usage examples.](https://primer.style/brand/components/Box)
+  :link: [See the documentation for more details, options and usage examples.](https://primer.style/brand/layout/Box/)
 
 ### Patch Changes
 
@@ -4136,7 +4197,7 @@
   </AnimationProvider>
   ```
 
-  - [Read the documentation for more examples](https://primer.style/brand/getting-started/animation)
+  - [Read the documentation for more examples](https://primer.style/brand/introduction/animation/)
 
 ### Patch Changes
 
@@ -4320,7 +4381,7 @@
   </Grid>
   ```
 
-  :link: [See the documentation for more details and usage examples.](https://primer.style/brand/components/Grid)
+  :link: [See the documentation for more details and usage examples.](https://primer.style/brand/layout/Grid/)
 
 * [#229](https://github.com/primer/brand/pull/229) [`2359c0c`](https://github.com/primer/brand/commit/2359c0c87ec8c419ef156e8ff78eb4fcdd24b4f3) Thanks [@JoshBowdenConcepts](https://github.com/JoshBowdenConcepts)! - Added `Image` component
 
@@ -4778,11 +4839,11 @@
 
 * [#155](https://github.com/primer/brand/pull/155) [`516f828`](https://github.com/primer/brand/commit/516f82865444bba4118c7eeef715770c503401a7) Thanks [@rezrah](https://github.com/rezrah)! - Added `weight` prop to `Heading` component to allow fine-grained control over default `font-weight`.
 
-  [See docs for usage examples](https://primer.style/brand/components/Heading/#weight)
+  [See docs for usage examples](https://primer.style/brand/typography/Heading/react/#weight)
 
 - [#157](https://github.com/primer/brand/pull/157) [`1c3f665`](https://github.com/primer/brand/commit/1c3f665a59b995106b72ef05a5e27b0e8595628f) Thanks [@rezrah](https://github.com/rezrah)! - Added `weight` prop to `Text` component to allow fine-grained control over default `font-weight`.
 
-  [See docs for usage examples](https://primer.style/brand/components/Text/#weight)
+  [See docs for usage examples](https://primer.style/brand/typography/Text/#weight)
 
 * [#161](https://github.com/primer/brand/pull/161) [`c6acd92`](https://github.com/primer/brand/commit/c6acd922da801080d9f36a6db8526110c3628c88) Thanks [@rezrah](https://github.com/rezrah)! - Added a `visually-hidden` utility class to the global stylesheet
 
@@ -4994,7 +5055,7 @@
   </>
   ```
 
-  :link: [See the documentation for more details and usage examples.](https://primer.style/brand/components/Radio)
+  :link: [See the documentation for more details and usage examples.](https://primer.style/brand/forms/Radio/)
 
 - [#117](https://github.com/primer/brand/pull/117) [`68d649f`](https://github.com/primer/brand/commit/68d649fd141c4cc158e0b5a47394d25aa0cc0ccf) Thanks [@rezrah](https://github.com/rezrah)! - New Textarea component available
 
@@ -5008,7 +5069,7 @@
   <Textarea>Enter multiline text here</Textarea>
   ```
 
-  :link: [See the documentation for more details and usage examples.](https://primer.style/brand/components/Textarea)
+  :link: [See the documentation for more details and usage examples.](https://primer.style/brand/forms/TextArea/)
 
 ### Patch Changes
 
@@ -5248,13 +5309,13 @@
 
   **Read the Technical Previews for usage examples:**
 
-  [🔗 FormControl](https://primer.style/brand/components/FormControl)
+  [🔗 FormControl](https://primer.style/brand/forms/FormControl/)
 
-  [🔗 Checkbox](https://primer.style/brand/components/Checkbox)
+  [🔗 Checkbox](https://primer.style/brand/forms/Checkbox/)
 
-  [🔗 TextInput](https://primer.style/brand/components/TextInput)
+  [🔗 TextInput](https://primer.style/brand/forms/TextInput/)
 
-  [🔗 Select](https://primer.style/brand/components/Select)
+  [🔗 Select](https://primer.style/brand/forms/Select/)
 
 ## 0.3.1
 

@@ -366,6 +366,7 @@
     display: flex;
     position: relative;
     width: 100%;
+    min-inline-size: 0;
     z-index: 9999;
     justify-content: flex-end;
     padding-inline-end: var(--base-size-16);
@@ -380,10 +381,13 @@
 
   .SubNav__overlay-toggle-content {
     width: 100%;
+    min-inline-size: 0;
     padding-inline-start: var(--base-size-16);
   }
 
   .SubNav__overlay-toggle-label {
+    position: relative;
+    max-inline-size: 100%;
     background-color: var(--brand-SubNav-color-link-bgColor);
     border: none;
     border-radius: var(--brand-borderRadius-full);
@@ -391,8 +395,24 @@
     gap: var(--base-size-6);
     display: flex;
     align-items: center;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
     cursor: pointer;
     font: inherit;
+    overflow: hidden;
+  }
+
+  .SubNav__overlay-toggle-text {
+    inline-size: max-content;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .SubNav__overlay-toggle-text--hidden {
+    /* Keep the intrinsic width measurable so the label can return when space allows. */
+    position: absolute;
+    visibility: hidden;
   }
 
   .SubNav--full-width .SubNav__overlay-toggle {
@@ -521,6 +541,7 @@
 
 .SubNav__overlay-toggle-icon {
   fill: var(--brand-color-text-default);
+  flex-shrink: 0;
 }
 
 .SubNav__overlay-toggle-content {

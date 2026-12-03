@@ -84,6 +84,7 @@ These are the Primer Brand maintainers' coding preferences. Follow these guideli
 ### Visual Tests
 
 - Visual specs are generated from Storybook with `npm run test:visual:generate`. Specs and snapshots live beside the component; tooling lives in [packages/e2e](../packages/e2e).
+- Don't add hand-written/component-specific Playwright specs to `packages/e2e`. Cover behavior with unit tests and VRT, or a Storybook `play()` interaction test as a last resort.
 
 ### Documentation And Releases
 
@@ -94,6 +95,7 @@ These are the Primer Brand maintainers' coding preferences. Follow these guideli
 ## Pages And Recipes
 
 - Follow the [page-design guide](../packages/mcp/content/page-design.md) and its examples when building full-page recipes.
+- Keep new full-page recipe stories self-contained. Give each page its own folder with a unique name, since visual specs are named after it. The folder holds `<Page>.stories.tsx`, `<Page>.module.css` and any unique `fixtures/`.
 
 ## Reference Components
 

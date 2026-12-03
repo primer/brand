@@ -14,7 +14,7 @@ const animationTypeToClass = AnimationVariants.reduce((acc, key) => {
  * @returns {{classes: string; styles: CSSProperties}} - An object containing CSS classes and styles for animating an element.
  */
 export const useAnimation = (animateProps?: AnimateProps): {classes: string; styles: CSSProperties} => {
-  const {disableAnimations} = useContext(AnimationContext)
+  const {disableAnimations, initialDelay = 0} = useContext(AnimationContext)
 
   const animationClasses = useMemo(() => {
     if (!animateProps || disableAnimations) {
@@ -39,12 +39,14 @@ export const useAnimation = (animateProps?: AnimateProps): {classes: string; sty
     }
 
     const newStyles: CSSProperties = {}
+    const delay = typeof animateProps === 'object' ? animateProps.delay : undefined
+
+    if (typeof delay === 'number' || (!disableAnimations && initialDelay !== 0)) {
+      newStyles.transitionDelay = `${(delay ?? 0) + (disableAnimations ? 0 : initialDelay)}ms`
+    }
 
     if (typeof animateProps === 'object') {
-      const {delay, duration, ease} = animateProps
-      if (typeof delay === 'number') {
-        newStyles.transitionDelay = `${delay}ms`
-      }
+      const {duration, ease} = animateProps
       if (typeof duration === 'number') {
         newStyles.transitionDuration = `${duration}ms`
       }
@@ -55,7 +57,7 @@ export const useAnimation = (animateProps?: AnimateProps): {classes: string; sty
     }
 
     return newStyles
-  }, [animateProps])
+  }, [animateProps, disableAnimations, initialDelay])
 
   return {
     classes: animationClasses,

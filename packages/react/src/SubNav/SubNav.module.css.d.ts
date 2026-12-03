@@ -42,6 +42,8 @@ declare const styles: {
   readonly "SubNav__overlay-toggle-content--end": string;
   readonly "SubNav__overlay-toggle-icon": string;
   readonly "SubNav__overlay-toggle-label": string;
+  readonly "SubNav__overlay-toggle-text": string;
+  readonly "SubNav__overlay-toggle-text--hidden": string;
   readonly "SubNav__sub-menu": string;
   readonly "SubNav__sub-menu--anchor": string;
   readonly "SubNav__sub-menu--dropdown": string;

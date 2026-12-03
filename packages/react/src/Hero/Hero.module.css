@@ -4,7 +4,7 @@
 }
 
 .Hero--variant-default {
-  padding: var(--brand-Hero-narrow-padding);
+  padding: var(--brand-Hero-padding);
 }
 
 .Hero--align-start {
@@ -320,14 +320,7 @@
 }
 
 .Hero-eyebrow {
-  margin-block-end: var(--base-size-32);
-}
-
-/* Small breakpoint and up */
-@media screen and (min-width: 34rem) {
-  .Hero--variant-default {
-    padding: var(--brand-Hero-regular-padding);
-  }
+  margin-block-end: var(--brand-Hero-eyebrow-marginBlockEnd);
 }
 
 .Hero-video-poster-button {

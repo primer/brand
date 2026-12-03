@@ -1,5 +1,43 @@
 # @primer/brand-css
 
+## 0.82.0
+
+### Minor Changes
+
+- [#1377](https://github.com/primer/brand/pull/1377) [`1523084`](https://github.com/primer/brand/commit/1523084eb18ea4a7773b8b346585d9ec316c8380) Thanks [@danielguillan](https://github.com/danielguillan)! - Improves `PricingOptions` layouts across desktop, tablet, and mobile:
+
+  - Renders labels inside their corresponding items.
+  - Highlights only items with labels.
+  - Refines borders, dividers, and spacing across pricing layouts.
+  - Adds `hasGridLines` to continue the outer side borders through the label row in gridline layouts.
+  - **Breaking:** `PricingOptions.ActionsMessage` no longer renders a background or border.
+  - **Breaking:** Removes `PricingOptions.testIds.labelRow` because the shared wrapper for all labels no longer exists. Use `PricingOptions.testIds.label` within the corresponding item instead.
+  - **Breaking for `@primer/brand-css` consumers:** Move each label cell inside its corresponding `.PricingOptions__item`. The shared `.PricingOptions__labels` wrapper is no longer rendered.
+
+### Patch Changes
+
+- [#1541](https://github.com/primer/brand/pull/1541) [`c905f88`](https://github.com/primer/brand/commit/c905f88e6c18eb2bc4845432674ef53a04b44752) Thanks [@rezrah](https://github.com/rezrah)! - Updated `CTABanner` content spacing, including increasing the gap between headings and buttons when the description is excluded. Spacing across other combinations have also changed to match revised designs.
+
+## 0.81.1
+
+### Patch Changes
+
+- [#1535](https://github.com/primer/brand/pull/1535) [`4f8a804`](https://github.com/primer/brand/commit/4f8a8047d3537a5ba41cccb9623ad15619312ce2) Thanks [@rezrah](https://github.com/rezrah)! - Fixed `ActionMenu` missing border in `subtle` variants drop down control.
+
+- [#1521](https://github.com/primer/brand/pull/1521) [`0332ac7`](https://github.com/primer/brand/commit/0332ac7164ab13defa66414bc907d57a5fdb889a) Thanks [@janmaarten-a11y](https://github.com/janmaarten-a11y)! - Improve `ToggleSwitch` state clarity with optional On/Off labels and stronger border and thumb contrast.
+
+## 0.81.0
+
+### Patch Changes
+
+- [#1522](https://github.com/primer/brand/pull/1522) [`53faca0`](https://github.com/primer/brand/commit/53faca0b926e322dc037f953ecf1a1534767b9dd) Thanks [@danielguillan](https://github.com/danielguillan)! - Kept the first-column heading in `ComparisonTable` visible in narrow layouts.
+
+- [#1522](https://github.com/primer/brand/pull/1522) [`53faca0`](https://github.com/primer/brand/commit/53faca0b926e322dc037f953ecf1a1534767b9dd) Thanks [@danielguillan](https://github.com/danielguillan)! - Fixed `MediaPlaylist` keyboard focus outlines being clipped by the playlist's overflow containers.
+
+- [#1522](https://github.com/primer/brand/pull/1522) [`53faca0`](https://github.com/primer/brand/commit/53faca0b926e322dc037f953ecf1a1534767b9dd) Thanks [@danielguillan](https://github.com/danielguillan)! - Fixed `MinimalFooter` social links overflowing narrow layouts by allowing them to wrap.
+
+- [#1519](https://github.com/primer/brand/pull/1519) [`e19919a`](https://github.com/primer/brand/commit/e19919aadfe4cbb94f9ec7e8d901193303166c69) Thanks [@danielguillan](https://github.com/danielguillan)! - Fix duplicate `LogoSuite` links and prevent pointer clicks from resetting the marquee.
+
 ## 0.80.1
 
 ### Patch Changes

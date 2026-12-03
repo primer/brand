@@ -305,6 +305,12 @@ describe('primer_brand_review over generated canonical examples', () => {
     expect(card?.subcomponents).toContain('Card.Label')
   })
 
+  it('does not catalog shared helpers or tests as page recipes', () => {
+    expect(catalog.recipes.map(recipe => recipe.name)).not.toEqual(
+      expect.arrayContaining(['ResourceFilters', 'ResourceFilters.test']),
+    )
+  })
+
   it('does not recommend deprecated Hero action subcomponents', () => {
     for (const example of examples) {
       const deprecatedActions = example.code.match(/<Hero\.(?:PrimaryAction|SecondaryAction)\b/g) ?? []
@@ -312,28 +318,21 @@ describe('primer_brand_review over generated canonical examples', () => {
     }
   })
 
-  it('uses the connected gridline Card example with its companion styles', () => {
+  it('uses the connected gridline Card example', () => {
     const card = catalog.components.find(component => component.name === 'Card')
     const example = card?.examples[0]
-    expect(example?.code).toContain('columnGap="none"')
-    expect(example?.code).toContain('rowGap="none"')
-    expect(example?.code).toContain('enableGutters={false}')
-    expect(example?.styles).toContain('.gridFrame')
-    expect(example?.styles).toContain('.gridItem')
+    expect(example?.code).toContain('<GridlineGroup>')
+    expect(example?.code).toContain('<GridlineGroup.Item')
+    expect(example?.code).toContain('<Card')
     expect(example?.code).not.toContain('color="purple"')
   })
 
-  it('uses the page-width gridline Statistic example with its companion styles', () => {
+  it('uses the page-width gridline Statistic example', () => {
     const statistic = catalog.components.find(component => component.name === 'Statistic')
     const example = statistic?.examples[0]
-    expect(example?.code).toContain('<Box className={styles.gridFrame}>')
-    expect(example?.code).toContain('columnGap="none"')
-    expect(example?.code).toContain('rowGap="none"')
-    expect(example?.code).toContain('enableGutters={false}')
-    expect(example?.styles).toContain('.gridFrame')
-    expect(example?.styles).toContain('border-block-start')
-    expect(example?.styles).toContain('.gridContent')
-    expect(example?.styles).toContain('margin-inline: auto')
+    expect(example?.code).toContain('<GridlineGroup>')
+    expect(example?.code).toContain('<GridlineGroup.Item')
+    expect(example?.code).toContain('<Statistic>')
   })
 
   it('produces no errors on any catalog example', () => {

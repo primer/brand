@@ -14,11 +14,12 @@ import React, {
   type ReactNode,
   type RefObject,
 } from 'react'
-import {Button, ButtonSizes, ButtonVariants, Text, TextProps, ThemeProvider, useWindowSize} from '..'
+import {Button, ButtonSizes, ButtonVariants, Text, TextProps, useWindowSize} from '..'
 
 import {clsx} from 'clsx'
 import {TriangleDownIcon, TriangleUpIcon} from '@primer/octicons-react'
 import {useId} from '../hooks/useId'
+import useIsomorphicLayoutEffect from '../hooks/useIsomorphicLayoutEffect'
 import {useKeyboardEscape} from '../hooks/useKeyboardEscape'
 import {useProvidedRefOrCreate} from '../hooks/useRef'
 import {useContainsFocus} from './useContainsFocus'
@@ -72,6 +73,7 @@ type SubMenuVariants = (typeof SubNavSubMenuVariants)[number]
 
 type SubNavContextType = {
   portalRef: RefObject<HTMLDivElement | null>
+  portalTarget: HTMLDivElement | null
 }
 
 const SubNavContext = createContext<SubNavContextType | undefined>(undefined)
@@ -86,12 +88,18 @@ export const useSubNavContext = () => {
 
 function SubNavProvider({children}: PropsWithChildren) {
   const {anchorMenuRef, portalRef} = useAnchorMenu()
+  const [portalTarget, setPortalTarget] = useState<HTMLDivElement | null>(null)
+
+  useIsomorphicLayoutEffect(() => {
+    setPortalTarget(portalRef.current)
+  }, [portalRef])
 
   const value = useMemo(
     () => ({
       portalRef,
+      portalTarget,
     }),
-    [portalRef],
+    [portalRef, portalTarget],
   )
 
   return (
@@ -136,12 +144,26 @@ export type SubNavProps = {
    */
   menuLabels?: Partial<SubNavMenuLabels>
   'data-testid'?: string
-} & PropsWithChildren<BaseProps<HTMLDivElement>>
+} & Pick<React.AriaAttributes, 'aria-label' | 'aria-labelledby'> &
+  PropsWithChildren<BaseProps<HTMLDivElement>>
 
 // Puts the menus, headings, and actions together.
 const SubNavRoot = memo(
   forwardRef<HTMLDivElement, SubNavProps>(
-    ({id, children, className, 'data-testid': testId, fullWidth, hasShadow, menuLabels}, ref) => {
+    (
+      {
+        id,
+        children,
+        className,
+        'data-testid': testId,
+        'aria-label': ariaLabel,
+        'aria-labelledby': ariaLabelledBy,
+        fullWidth,
+        hasShadow,
+        menuLabels,
+      },
+      ref,
+    ) => {
       const rootRef = useProvidedRefOrCreate<HTMLDivElement>(ref as RefObject<HTMLDivElement>)
       const narrowButtonRef = useRef<HTMLButtonElement>(null)
       const idForLinkContainer = useId()
@@ -150,11 +172,16 @@ const SubNavRoot = memo(
       const resolvedMenuLabels = {...defaultMenuLabels, ...menuLabels}
 
       const {isLarge} = useWindowSize()
-      const {navRef, narrowMenuRef, isNarrowMenuOpen, closeNarrowMenu, toggleNarrowMenu} = useNarrowMenu(isLarge)
+      const {navRef, narrowMenuRef, isNarrowMenuOpen, closeNarrowMenu, toggleNarrowMenu, isNarrowLabelHidden} =
+        useNarrowMenu(isLarge, narrowButtonRef, children)
       const childrenArr = Children.toArray(children)
 
       const activeLink = childrenArr.find(child => {
-        return isValidElement<LinkBaseProps>(child) && Boolean(child.props['aria-current'])
+        return (
+          isValidElement<LinkBaseProps>(child) &&
+          Boolean(child.props['aria-current']) &&
+          child.props['aria-current'] !== 'false'
+        )
       }) as React.ReactElement<LinkBaseProps> | undefined
 
       // Checks whether any link comes with an anchor submenu.
@@ -251,7 +278,6 @@ const SubNavRoot = memo(
         isValidElement<SubHeadingBaseProps>(SubHeadingChild) &&
         SubHeadingChild.type === SubHeadingBase &&
         Boolean(SubHeadingChild.props['aria-current'])
-      const narrowButtonLabel = SubHeadingChild ? activeLinklabel : null
       const hasActiveOverflow = LinkChildren.slice(visibleLinkCount).some(
         link => Boolean(link.props['aria-current']) && link.props['aria-current'] !== 'false',
       )
@@ -267,7 +293,7 @@ const SubNavRoot = memo(
             <span
               className={clsx(
                 styles['SubNav__overlay-toggle-content'],
-                !narrowButtonLabel && styles['SubNav__overlay-toggle-content--end'],
+                (!activeLinklabel || isNarrowLabelHidden) && styles['SubNav__overlay-toggle-content--end'],
               )}
             >
               <button
@@ -287,9 +313,17 @@ const SubNavRoot = memo(
                     : resolvedMenuLabels.menuLabel
                 }
               >
-                {narrowButtonLabel && (
-                  <Text as="span" size="100">
-                    {narrowButtonLabel}
+                {activeLinklabel && (
+                  <Text
+                    as="span"
+                    size="100"
+                    className={clsx(
+                      styles['SubNav__overlay-toggle-text'],
+                      isNarrowLabelHidden && styles['SubNav__overlay-toggle-text--hidden'],
+                    )}
+                    aria-hidden={isNarrowLabelHidden || undefined}
+                  >
+                    {activeLinklabel}
                   </Text>
                 )}
                 {isNarrowMenuOpen ? (
@@ -307,7 +341,7 @@ const SubNavRoot = memo(
           idForLinkContainer,
           isNarrowMenuOpen,
           activeLinklabel,
-          narrowButtonLabel,
+          isNarrowLabelHidden,
           resolvedMenuLabels.closeLabel,
           resolvedMenuLabels.menuLabel,
           resolvedMenuLabels.activeLabel,
@@ -366,6 +400,8 @@ const SubNavRoot = memo(
                 className,
               )}
               data-testid={testId || testIds.root}
+              aria-label={ariaLabel}
+              aria-labelledby={ariaLabelledBy}
             >
               <div ref={narrowMenuRef} className={styles['SubNav--header-container-outer']}>
                 <div className={styles['SubNav__header-container']}>
@@ -745,8 +781,6 @@ function SubMenuBase({
   const context = React.useContext(SubNavContext)
   const navRef = useRef<HTMLElement>(null)
 
-  const {isLarge} = useWindowSize()
-
   /**
    * Effect is needed to prevent the bubbling of onClick events to the overlay trigger.
    * Removing this effect will cause clicks on the anchor nav element to toggle the overlay.
@@ -772,7 +806,7 @@ function SubMenuBase({
     }
   }, [variant])
 
-  if (variant === 'anchor' && context?.portalRef.current) {
+  if (variant === 'anchor' && context?.portalTarget) {
     return createPortal(
       <nav
         ref={navRef}
@@ -794,29 +828,25 @@ function SubMenuBase({
           })}
         </ul>
       </nav>,
-      context.portalRef.current,
-    )
-  } else {
-    const Tag = isLarge && !_isOverflowMenu ? ThemeProvider : React.Fragment
-
-    return (
-      <Tag {...(isLarge && !_isOverflowMenu ? {colorMode: 'light'} : {})}>
-        <ul
-          className={clsx(styles['SubNav__sub-menu'], styles[`SubNav__sub-menu--${variant}`], className)}
-          aria-label={ariaLabel}
-          {...props}
-        >
-          {_isOverflowMenu
-            ? Children.map(children, child =>
-                isValidElement<LinkBaseProps>(child) && child.type === LinkBase
-                  ? React.cloneElement(child, {_isOverflowMenu, _onOverflowLinkActivate})
-                  : child,
-              )
-            : children}
-        </ul>
-      </Tag>
+      context.portalTarget,
     )
   }
+
+  return (
+    <ul
+      className={clsx(styles['SubNav__sub-menu'], styles[`SubNav__sub-menu--${variant}`], className)}
+      aria-label={ariaLabel}
+      {...props}
+    >
+      {_isOverflowMenu
+        ? Children.map(children, child =>
+            isValidElement<LinkBaseProps>(child) && child.type === LinkBase
+              ? React.cloneElement(child, {_isOverflowMenu, _onOverflowLinkActivate})
+              : child,
+          )
+        : children}
+    </ul>
+  )
 }
 
 type SubNavActionProps = {
