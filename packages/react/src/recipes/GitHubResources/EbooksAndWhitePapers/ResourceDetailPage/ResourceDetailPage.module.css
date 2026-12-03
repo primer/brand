@@ -181,10 +181,6 @@
   border-radius: var(--brand-borderRadius-medium);
 }
 
-[data-color-mode='dark'] .errorSummary {
-  background-color: var(--base-color-scale-red-9);
-}
-
 .related {
   inline-size: calc(100% - var(--base-size-40));
 }
