@@ -1,5 +1,4 @@
 {
-  "jumpToForm": "Ir para o formulário",
   "ebookLead": "Reescreva sua abordagem de modernização, não seu código",
   "ebookBody": "<p>Durante anos, líderes de engenharia ficaram presos entre reescritas completas arriscadas e dívidas técnicas crescentes. Este ebook abrangente revela como as ferramentas de desenvolvimento com IA transformaram a modernização de aplicações, tornando a melhoria contínua e incremental viável para qualquer organização. Descubra as estratégias comprovadas, o roteiro de implementação e os recursos de plataforma que as principais equipes de engenharia usam para evoluir aplicações legadas com segurança e eficiência.</p><p>Baixe o guia completo para começar sua transformação hoje.</p><p>Neste ebook, você aprenderá a:</p><ul><li>Substituir reescritas completas por um modelo de modernização contínua que reduz riscos e oferece progresso previsível</li><li>Usar IA para recuperar lógica e documentação legadas sem atrasar as entregas, preenchendo lacunas de conhecimento em minutos em vez de semanas</li><li>Implementar um roteiro de três etapas para integrar recursos de modernização com IA aos seus processos de CI/CD existentes</li><li>Transformar a modernização de um investimento de capital em um custo operacional com gasto mínimo por alteração</li><li>Criar proteções empresariais com contexto de plataforma, auditoria e automação de conformidade para ampliar a modernização com segurança</li></ul>",
   "tags": "Tags",
@@ -27,6 +26,10 @@
   "selectPhoneCountry": "Selecionar país do telefone",
   "searchCountries": "Pesquisar países",
   "searchCountryPlaceholder": "Pesquisar por país ou código telefônico",
+  "fieldRequired": "Este campo é obrigatório.",
+  "invalidEmail": "Insira um endereço de e-mail profissional válido.",
+  "countryRequired": "Selecione seu país ou região",
+  "errorSummary": "Os seguintes campos contêm erros:",
   "consent": "Sim, gostaria que o GitHub e suas afiliadas usassem minhas informações para comunicações personalizadas, publicidade direcionada e medição da eficácia de campanhas. Consulte a <privacy>Declaração de Privacidade do GitHub</privacy> para mais detalhes.",
   "captchaPlaceholder": "Espaço para CAPTCHA",
   "submit": "Enviar",

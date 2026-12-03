@@ -164,28 +164,6 @@ async function getViolationsWithRetry(page: Page): Promise<Result[]> {
 const testsWithCustomDelay = {
   'components-iconbutton-features--long-delayed-tooltip': 2000, // waits for the delayed tooltip to finish opening
   'components-subdomainnavbar-features--mobile-menu-open': 5000, // takes a while for the menu to open
-  'components-hero-examples--custom-background-inline-end-padded-video': 5000, // recipe / example that features long animation sequence
-  'components-hero-examples--custom-background-block-end-video': 5000, // recipe / example that features long animation sequence
-  'components-hero-examples--custom-background-inline-end-padded-image': 5000, // recipe / example that features long animation sequence
-  'components-hero-examples--custom-background-block-end-image': 5000, // recipe / example that features long animation sequence
-  'components-hero-examples--hero-with-octovisual': 3200, // waits for Hero animation to finish before checking contrast
-  'components-hero-examples--gridline-expressive-block-end-padded-trailing-component': 6000, // recipe / example that features long animation sequence
-  'components-hero-examples--gridline-expressive-with-image-carousel': 6000, // recipe / example that features long animation sequence
-  'recipes-flexsuite-overview--ai': 6000, // recipe with hero animation sequence
-  'recipes-flexsuite-category--security': 6000, // recipe with hero animation sequence
-  'recipes-github-resources-category-index--ebooks-and-whitepapers': 3200, // wait for hero and staggered cards
-  'recipes-github-resources-category-index--ebooks-and-whitepapers-tablet': 3200,
-  'recipes-github-resources-category-index--ebooks-and-whitepapers-narrow': 3200,
-  'recipes-github-resources-category-index--ebooks-and-whitepapers-narrow-filters-open': 3200,
-  'recipes-github-resources-category-index--ebooks-and-whitepapers-tablet-filters-open': 3200,
-  'recipes-github-resources-seo-category-index--light': 3200,
-  'recipes-github-resources-seo-category-index--narrow-light': 3200,
-  'recipes-github-resources-seo-category-index--narrow-filters-open': 3200,
-  'recipes-github-resources-seo-category-index--tablet': 3200,
-  'recipes-github-resources-seo-category-index--tablet-filters-open': 3200,
-  'recipes-github-resources-thank-you-page--light': 3200, // wait for the hero and card animations before checking contrast
-  'recipes-github-resources-thank-you-page--narrow-light': 3200,
-  'recipes-github-resources-thank-you-page--tablet': 3200,
 }
 const defaultDelay = 1000
 
@@ -295,7 +273,8 @@ for (const story of storybookRoutes) {
 
     beforeAll(async () => {
       browser = await chromium.launch()
-      page = await browser.newPage()
+      // ignores animations
+      page = await browser.newPage({reducedMotion: 'reduce'})
 
       const route = `${hostname}&id=${story.id}`
       // eslint-disable-next-line no-console

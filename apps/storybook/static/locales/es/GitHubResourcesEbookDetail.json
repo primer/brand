@@ -1,5 +1,4 @@
 {
-  "jumpToForm": "Ir al formulario",
   "ebookLead": "Reescribe tu enfoque de modernización, no tu código",
   "ebookBody": "<p>Durante años, los líderes de ingeniería han tenido que elegir entre reescrituras completas arriesgadas y una deuda técnica creciente. Este completo ebook revela cómo las herramientas de desarrollo con IA han transformado la modernización de aplicaciones, haciendo posible una mejora continua y gradual en cualquier organización. Descubre las estrategias probadas, la hoja de ruta de implementación y las capacidades de plataforma que los principales equipos de ingeniería utilizan para evolucionar aplicaciones heredadas de forma segura y eficiente.</p><p>Descarga la guía completa para comenzar tu transformación hoy.</p><p>En este ebook aprenderás a:</p><ul><li>Sustituir las reescrituras completas por un modelo de modernización continua que reduzca el riesgo y ofrezca avances predecibles</li><li>Usar IA para recuperar lógica y documentación heredadas sin ralentizar las entregas, cerrando brechas de conocimiento en minutos en lugar de semanas</li><li>Implementar una hoja de ruta de tres pasos para integrar capacidades de modernización con IA en tus procesos de CI/CD existentes</li><li>Transformar la modernización de una inversión de capital en un coste operativo con un gasto mínimo por cambio</li><li>Crear controles empresariales con contexto de plataforma, auditoría y automatización del cumplimiento para escalar la modernización con seguridad</li></ul>",
   "tags": "Etiquetas",
@@ -27,6 +26,10 @@
   "selectPhoneCountry": "Seleccionar país del teléfono",
   "searchCountries": "Buscar países",
   "searchCountryPlaceholder": "Buscar por país o prefijo telefónico",
+  "fieldRequired": "Este campo es obligatorio.",
+  "invalidEmail": "Introduce una dirección de correo electrónico del trabajo válida.",
+  "countryRequired": "Selecciona tu país o región",
+  "errorSummary": "Los siguientes campos contienen errores:",
   "consent": "Sí, quiero que GitHub y sus filiales utilicen mi información para comunicaciones personalizadas, publicidad dirigida y medición de la eficacia de las campañas. Consulta la <privacy>Declaración de privacidad de GitHub</privacy> para obtener más información.",
   "captchaPlaceholder": "Marcador de CAPTCHA",
   "submit": "Enviar",

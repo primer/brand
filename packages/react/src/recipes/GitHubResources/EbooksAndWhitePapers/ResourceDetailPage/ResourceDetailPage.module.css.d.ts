@@ -3,7 +3,6 @@ declare const styles: {
   readonly "articleFooter": string;
   readonly "body": string;
   readonly "captcha": string;
-  readonly "captchaDark": string;
   readonly "card": string;
   readonly "cardHeading": string;
   readonly "cardTokens": string;
@@ -12,6 +11,7 @@ declare const styles: {
   readonly "container": string;
   readonly "content": string;
   readonly "copiedIcon": string;
+  readonly "errorSummary": string;
   readonly "fieldLabel": string;
   readonly "form": string;
   readonly "formColumn": string;

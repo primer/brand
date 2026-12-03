@@ -1,5 +1,4 @@
 {
-  "jumpToForm": "Zum Formular",
   "ebookLead": "Modernisiere deinen Ansatz, nicht deinen gesamten Code",
   "ebookBody": "<p>Seit Jahren stehen Entwicklungsverantwortliche zwischen riskanten kompletten Neuentwicklungen und wachsenden technischen Schulden. Dieses umfassende E-Book zeigt, wie KI-gestützte Entwicklungswerkzeuge die Anwendungsmodernisierung grundlegend verändert haben und kontinuierliche, schrittweise Verbesserungen für jedes Unternehmen ermöglichen. Entdecke bewährte Strategien, einen Implementierungsplan und Plattformfunktionen, mit denen führende Entwicklungsteams ältere Anwendungen sicher und effizient weiterentwickeln.</p><p>Lade den vollständigen Leitfaden herunter und starte noch heute deine Transformation.</p><p>In diesem E-Book erfährst du, wie du:</p><ul><li>Komplette Neuentwicklungen durch kontinuierliche Modernisierung ersetzt, die Risiken reduziert und planbare Fortschritte liefert</li><li>Mit KI alte Programmlogik und Dokumentation wiederherstellst, ohne die Auslieferung zu bremsen, und Wissenslücken in Minuten statt Wochen schließt</li><li>Einen dreistufigen Plan zur Integration KI-gestützter Modernisierung in bestehende CI/CD-Prozesse umsetzt</li><li>Modernisierung von einer Kapitalinvestition in laufende Betriebskosten mit minimalem Aufwand pro Änderung verwandelst</li><li>Mit Plattformkontext, Audits und automatisierter Compliance unternehmensweite Leitplanken für eine sichere Modernisierung aufbaust</li></ul>",
   "tags": "Tags",
@@ -27,6 +26,10 @@
   "selectPhoneCountry": "Land für die Telefonnummer auswählen",
   "searchCountries": "Länder suchen",
   "searchCountryPlaceholder": "Nach Land oder Vorwahl suchen",
+  "fieldRequired": "Dieses Feld ist erforderlich.",
+  "invalidEmail": "Bitte gib eine gültige geschäftliche E-Mail-Adresse ein.",
+  "countryRequired": "Bitte wähle dein Land oder deine Region aus",
+  "errorSummary": "Die folgenden Felder enthalten Fehler:",
   "consent": "Ja, GitHub und verbundene Unternehmen dürfen meine Informationen für personalisierte Kommunikation, gezielte Werbung und die Messung der Kampagneneffektivität verwenden. Weitere Informationen findest du in der <privacy>GitHub-Datenschutzerklärung</privacy>.",
   "captchaPlaceholder": "CAPTCHA-Platzhalter",
   "submit": "Absenden",

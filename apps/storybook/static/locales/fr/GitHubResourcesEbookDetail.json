@@ -1,5 +1,4 @@
 {
-  "jumpToForm": "Accéder au formulaire",
   "ebookLead": "Réinventez votre approche de la modernisation, pas votre code",
   "ebookBody": "<p>Depuis des années, les responsables techniques doivent choisir entre des réécritures complètes risquées et une dette technique croissante. Cet ebook complet révèle comment les outils de développement basés sur l'IA ont transformé la modernisation des applications, rendant l'amélioration continue et progressive accessible à toute organisation. Découvrez les stratégies éprouvées, la feuille de route et les fonctionnalités de plateforme que les meilleures équipes utilisent pour faire évoluer leurs applications existantes de façon sûre et efficace.</p><p>Téléchargez le guide complet pour commencer votre transformation dès aujourd'hui.</p><p>Dans cet ebook, vous apprendrez à :</p><ul><li>Remplacer les réécritures complètes par un modèle de modernisation continue qui réduit les risques et garantit des progrès prévisibles</li><li>Utiliser l'IA pour retrouver la logique et la documentation existantes sans ralentir les livraisons, en comblant les lacunes en quelques minutes plutôt qu'en plusieurs semaines</li><li>Mettre en œuvre une feuille de route en trois étapes pour intégrer la modernisation par l'IA dans vos processus CI/CD existants</li><li>Transformer la modernisation d'un investissement en capital en un coût opérationnel avec une dépense minimale par modification</li><li>Établir des garde-fous d'entreprise grâce au contexte de plateforme, à l'audit et à l'automatisation de la conformité pour moderniser à grande échelle en toute sécurité</li></ul>",
   "tags": "Tags",
@@ -27,6 +26,10 @@
   "selectPhoneCountry": "Sélectionner le pays du téléphone",
   "searchCountries": "Rechercher des pays",
   "searchCountryPlaceholder": "Rechercher par pays ou indicatif téléphonique",
+  "fieldRequired": "Ce champ est obligatoire.",
+  "invalidEmail": "Veuillez saisir une adresse e-mail professionnelle valide.",
+  "countryRequired": "Veuillez sélectionner votre pays ou région",
+  "errorSummary": "Les champs suivants contiennent des erreurs :",
   "consent": "Oui, je souhaite que GitHub et ses filiales utilisent mes informations pour des communications personnalisées, des publicités ciblées et la mesure de l'efficacité des campagnes. Consultez la <privacy>Déclaration de confidentialité de GitHub</privacy> pour plus de détails.",
   "captchaPlaceholder": "Emplacement CAPTCHA",
   "submit": "Envoyer",

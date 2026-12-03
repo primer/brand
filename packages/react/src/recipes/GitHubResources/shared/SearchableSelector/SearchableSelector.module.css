@@ -34,6 +34,11 @@
   box-shadow: 0 0 0 1px var(--brand-control-color-focus);
 }
 
+/* Mirrors TextInput's error border, which stays visible on focus. */
+.trigger[aria-invalid='true'] {
+  border-color: var(--brand-color-danger-fg);
+}
+
 .value {
   flex: 1;
   overflow: hidden;

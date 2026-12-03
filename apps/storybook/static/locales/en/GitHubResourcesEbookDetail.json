@@ -1,5 +1,4 @@
 {
-  "jumpToForm": "Get the form",
   "ebookLead": "Rewrite your modernization approach, not your code",
   "ebookBody": "<p>For years, engineering leaders have been trapped between risky big bang rewrites and mounting technical debt. This comprehensive ebook reveals how AI-powered development tools have fundamentally changed the application modernization paradigm, making continuous, incremental improvement practical for any organization. Discover the proven strategies, implementation roadmap, and platform capabilities that leading engineering teams use to evolve legacy applications safely and efficiently.</p><p>Download the complete guide to start your transformation today.</p><p>In this ebook, you'll learn how to:</p><ul><li>Replace big bang rewrites with a continuous modernization model that reduces risk and delivers predictable progress</li><li>Use AI to recover legacy logic and documentation without slowing delivery, bridging knowledge gaps in minutes instead of weeks</li><li>Implement a 3-step roadmap for integrating AI modernization capabilities into your existing CI/CD processes</li><li>Transform modernization from a capital expenditure to an operational cost with minimal expense per change</li><li>Build enterprise-grade guardrails with platform context, auditing, and compliance automation to scale modernization safely</li></ul>",
   "tags": "Tags",
@@ -27,6 +26,10 @@
   "selectPhoneCountry": "Select phone country",
   "searchCountries": "Search countries",
   "searchCountryPlaceholder": "Search by country or calling code",
+  "fieldRequired": "This field is required.",
+  "invalidEmail": "Please enter a valid work email address.",
+  "countryRequired": "Please select your country/region",
+  "errorSummary": "The following fields have errors:",
   "consent": "Yes please, I'd like GitHub and affiliates to use my information for personalized communications, targeted advertising and campaign effectiveness. See the <privacy>GitHub Privacy Statement</privacy> for more details.",
   "captchaPlaceholder": "CAPTCHA placeholder",
   "submit": "Submit",

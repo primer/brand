@@ -1,6 +1,6 @@
 import React, {useEffect, useId, useRef, useState} from 'react'
 import {Trans, useTranslation} from 'react-i18next'
-import {ArrowDownIcon, CheckIcon, LinkIcon} from '@primer/octicons-react'
+import {ArrowDownIcon, CheckIcon, LinkIcon, StopIcon} from '@primer/octicons-react'
 import {clsx} from 'clsx'
 
 import {
@@ -21,7 +21,6 @@ import {
   Text,
   TextInput,
   Token,
-  useTheme,
 } from '../../../..'
 import {countries, PhoneInput} from '../../shared/PhoneInput/PhoneInput'
 import {ResourceBackLink} from '../../shared/ResourceBackLink/ResourceBackLink'
@@ -39,18 +38,22 @@ type ResourceDetailPageProps = {
 
 export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
   const {t, i18n} = useTranslation(['GitHubResourcesEbookDetail', 'GitHubResources'])
-  const {colorMode} = useTheme()
   const isWhitepaper = resourceType === 'whitepaper'
   const resourceUrl = isWhitepaper
     ? 'https://github.com/resources/whitepapers/ai-assisted-development'
     : 'https://github.com/resources/whitepapers/ai-driven-application-modernization'
+  const formHeading = t(isWhitepaper ? 'getAnalysis' : 'getEbook')
   const formHeadingId = useId()
   const resourcesHeadingId = useId()
   const phoneId = useId()
-  const countryId = useId()
+  const fieldIdPrefix = useId()
+  const getFieldId = (key: string) => `${fieldIdPrefix}-${key}`
+  const countryId = getFieldId('country')
   const countryLabelId = useId()
   const countryValueId = useId()
   const [selectedCountry, setSelectedCountry] = useState('')
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  const errorKeys = Object.keys(errors)
   const [copyStatus, setCopyStatus] = useState<'copied' | 'copyError' | null>(null)
   const formPanelRef = useRef<HTMLDivElement>(null)
   const [formPanelFitsViewport, setFormPanelFitsViewport] = useState(false)
@@ -60,6 +63,31 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
     day: 'numeric',
     timeZone: 'UTC',
   }).format(new Date('2026-02-10T00:00:00Z'))
+  const textFields = [
+    {
+      key: 'firstName',
+      autoComplete: 'given-name',
+    },
+    {
+      key: 'lastName',
+      autoComplete: 'family-name',
+    },
+    {
+      key: 'workEmail',
+      autoComplete: 'email',
+      type: 'email' as const,
+      placeholder: 'your.name@example.com',
+    },
+    {
+      key: 'jobTitle',
+      autoComplete: 'organization-title',
+      placeholder: t('jobTitlePlaceholder'),
+    },
+    {
+      key: 'company',
+      autoComplete: 'organization',
+    },
+  ]
 
   useEffect(() => {
     const formPanel = formPanelRef.current
@@ -95,6 +123,19 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
     } catch {
       setCopyStatus('copyError')
     }
+  }
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const nextErrors: Record<string, string> = {}
+
+    for (const field of textFields) {
+      const input = event.currentTarget.elements.namedItem(field.key) as HTMLInputElement
+      if (!input.validity.valid) nextErrors[field.key] = field.type === 'email' ? 'invalidEmail' : 'fieldRequired'
+    }
+    if (!selectedCountry) nextErrors.country = 'countryRequired'
+
+    setErrors(nextErrors)
   }
 
   return (
@@ -133,7 +174,7 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
               block
               className={styles.jumpToForm}
             >
-              {t('jumpToForm')}
+              {formHeading}
             </Button>
           </Hero.ButtonGroup>
           {!isWhitepaper && (
@@ -278,40 +319,18 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
                 className={clsx(styles.formPanel, formPanelFitsViewport && styles.stickyFormPanel)}
               >
                 <Heading as="h2" size="6" id={formHeadingId} tabIndex={-1} className={styles.formHeading}>
-                  {t(isWhitepaper ? 'getAnalysis' : 'getEbook')}
+                  {formHeading}
                 </Heading>
-                <form
-                  aria-labelledby={formHeadingId}
-                  onSubmit={event => event.preventDefault()}
-                  className={styles.form}
-                >
+                <form aria-labelledby={formHeadingId} noValidate onSubmit={handleSubmit} className={styles.form}>
                   <Stack direction="vertical" gap={16} padding="none">
-                    {[
-                      {
-                        key: 'firstName',
-                        autoComplete: 'given-name',
-                      },
-                      {
-                        key: 'lastName',
-                        autoComplete: 'family-name',
-                      },
-                      {
-                        key: 'workEmail',
-                        autoComplete: 'email',
-                        type: 'email' as const,
-                        placeholder: 'your.name@example.com',
-                      },
-                      {
-                        key: 'jobTitle',
-                        autoComplete: 'organization-title',
-                        placeholder: t('jobTitlePlaceholder'),
-                      },
-                      {
-                        key: 'company',
-                        autoComplete: 'organization',
-                      },
-                    ].map(field => (
-                      <FormControl key={field.key} required fullWidth>
+                    {textFields.map(field => (
+                      <FormControl
+                        key={field.key}
+                        id={getFieldId(field.key)}
+                        required
+                        fullWidth
+                        validationStatus={errors[field.key] ? 'error' : undefined}
+                      >
                         <FormControl.Label className={styles.fieldLabel}>{t(field.key)}</FormControl.Label>
                         <TextInput
                           name={field.key}
@@ -320,15 +339,24 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
                           placeholder={field.placeholder}
                           className={styles.input}
                         />
+                        {errors[field.key] && <FormControl.Validation>{t(errors[field.key])}</FormControl.Validation>}
                       </FormControl>
                     ))}
-                    <FormControl id={countryId} required fullWidth>
+                    <FormControl
+                      id={countryId}
+                      required
+                      fullWidth
+                      validationStatus={errors.country ? 'error' : undefined}
+                    >
                       <FormControl.Label id={countryLabelId} className={styles.fieldLabel}>
                         {t('country')}
                       </FormControl.Label>
                       <SearchableSelector
                         id={countryId}
                         aria-labelledby={`${countryLabelId} ${countryValueId}`}
+                        // FormControl only wires its own inputs, so mirror the id it gives FormControl.Validation.
+                        aria-describedby={errors.country ? `${countryId}-validation` : undefined}
+                        aria-invalid={errors.country ? true : undefined}
                         options={countries}
                         value={selectedCountry}
                         onChange={setSelectedCountry}
@@ -338,6 +366,7 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
                           {countries.find(({value}) => value === selectedCountry)?.label ?? t('chooseCountry')}
                         </span>
                       </SearchableSelector>
+                      {errors.country && <FormControl.Validation>{t(errors.country)}</FormControl.Validation>}
                     </FormControl>
                     <FormControl id={phoneId} fullWidth>
                       <FormControl.Label className={styles.fieldLabel}>{t('phone')}</FormControl.Label>
@@ -373,16 +402,59 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
                     justifyContent="center"
                     gap={12}
                     padding={12}
-                    className={clsx(styles.captcha, colorMode === 'dark' && styles.captchaDark)}
+                    className={styles.captcha}
                   >
                     <CheckIcon size={48} aria-hidden="true" />
                     <Text size="100" variant="muted" align="center">
                       {t('captchaPlaceholder')}
                     </Text>
                   </Stack>
-                  <Button variant="primary" type="submit" block>
-                    {t('submit')}
-                  </Button>
+                  {/* Groups Submit with the live region so the empty region adds no grid gap. */}
+                  <div>
+                    <Button variant="primary" type="submit" block>
+                      {t('submit')}
+                    </Button>
+                    {/* Stays mounted so screen readers announce the summary when it appears. */}
+                    <div role="alert" aria-atomic="true">
+                      {errorKeys.length > 0 && (
+                        <AnimationProvider runOnce>
+                          <Box animate="fade-in" marginBlockStart="normal">
+                            <Stack
+                              direction="horizontal"
+                              alignItems="flex-start"
+                              gap={16}
+                              padding="condensed"
+                              className={styles.errorSummary}
+                            >
+                              <StopIcon size={16} />
+                              <div>
+                                <Text as="p" size="200" weight="semibold">
+                                  {t('errorSummary')}
+                                </Text>
+                                <Text as="p" size="100">
+                                  {errorKeys.map((key, index) => (
+                                    <React.Fragment key={key}>
+                                      {index > 0 && ', '}
+                                      <InlineLink
+                                        href={`#${getFieldId(key)}`}
+                                        // Focuses directly, because Storybook's <base target="_parent"> would send the hash to the manager.
+                                        onClick={event => {
+                                          event.preventDefault()
+                                          document.getElementById(getFieldId(key))?.focus()
+                                        }}
+                                      >
+                                        {t(key)}
+                                      </InlineLink>
+                                    </React.Fragment>
+                                  ))}
+                                </Text>
+                              </div>
+                            </Stack>
+                          </Box>
+                        </AnimationProvider>
+                      )}
+                    </div>
+                  </div>
                 </form>
               </div>
             </Box>
