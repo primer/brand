@@ -176,9 +176,13 @@
 /* This is a copy of banner from github.com/enterprise/contact. Demo only */
 .errorSummary {
   color: var(--brand-color-danger-fg);
-  background-color: var(--brand-color-danger-muted);
+  background-color: var(--brand-color-danger-subtle);
   border: var(--brand-borderWidth-thin) solid var(--brand-color-danger-fg);
   border-radius: var(--brand-borderRadius-medium);
+}
+
+[data-color-mode='dark'] .errorSummary {
+  background-color: var(--base-color-scale-red-9);
 }
 
 .related {
