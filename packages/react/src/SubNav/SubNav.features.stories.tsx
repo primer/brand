@@ -215,6 +215,36 @@ export const CurrentPageNarrow: Story = {
   },
 }
 
+export const LongCurrentPageNarrow: Story = {
+  render: function RenderLongCurrentPageNarrow(args) {
+    const {t: translate} = useTranslation('SubNav')
+
+    return (
+      <SubNav
+        {...args}
+        menuLabels={{
+          menuLabel: translate('menu_label'),
+          closeLabel: translate('close_label'),
+          activeLabel: translate('active_label'),
+          closeActiveLabel: translate('close_active_label'),
+          overflowMenuLabel: translate('overflow_menu_label'),
+          ...args.menuLabels,
+        }}
+      >
+        <SubNav.Heading href="#">{translate('copilot_in_vs_code')}</SubNav.Heading>
+        <SubNav.Link href="#" aria-current="page">
+          {translate('copilot_code_review')}
+        </SubNav.Link>
+        <SubNav.Link href="#">{translate('agents_on_github')}</SubNav.Link>
+        <SubNav.Link href="#">{translate('plans_pricing')}</SubNav.Link>
+      </SubNav>
+    )
+  },
+  globals: {
+    viewport: {value: 'iphone5'},
+  },
+}
+
 const FullWidthTemplate = (args: SubNavProps) => (
   <SubNav {...args} fullWidth>
     <SubNav.Heading href="#">Features</SubNav.Heading>

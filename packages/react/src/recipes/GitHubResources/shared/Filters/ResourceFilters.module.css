@@ -94,7 +94,7 @@
 }
 
 .filterGroup {
-  gap: 0;
+  gap: var(--base-size-2);
 }
 
 .filterLegend {
@@ -104,8 +104,8 @@
 
 .filterOption {
   position: relative;
-  min-block-size: var(--base-size-40);
-  align-items: center;
+  align-items: start;
+  padding-block: var(--base-size-4);
   padding-inline: var(--base-size-12);
   border-radius: var(--brand-borderRadius-medium);
 }
@@ -116,6 +116,8 @@
 
 .filterOption .filterOptionLabel {
   position: static;
+  line-height: var(--brand-text-lineHeight-100);
+  padding-block: var(--base-size-2);
   color: var(--brand-color-text-muted);
   font-weight: var(--base-text-weight-regular);
 }

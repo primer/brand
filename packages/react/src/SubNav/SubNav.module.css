@@ -386,6 +386,7 @@
   }
 
   .SubNav__overlay-toggle-label {
+    position: relative;
     max-inline-size: 100%;
     background-color: var(--brand-SubNav-color-link-bgColor);
     border: none;
@@ -399,6 +400,19 @@
     overflow-wrap: anywhere;
     cursor: pointer;
     font: inherit;
+    overflow: hidden;
+  }
+
+  .SubNav__overlay-toggle-text {
+    inline-size: max-content;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .SubNav__overlay-toggle-text--hidden {
+    /* Keep the intrinsic width measurable so the label can return when space allows. */
+    position: absolute;
+    visibility: hidden;
   }
 
   .SubNav--full-width .SubNav__overlay-toggle {
