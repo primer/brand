@@ -25,6 +25,7 @@ const port = 6006
 const defaultTimeout = 500 // Storybook 7 introduced a small delay in loading stories. This is to migigate the spinner showing up in screenshots.
 
 const storiesWaitingForPlay = new Set([
+  'components-featurecomparisontable-features--expanded-row-description',
   'components-anchornav-features--overflow-menu-open',
   'components-forms-toggleswitch-features--status-label',
   'components-forms-toggleswitch-features--status-label-narrow',
@@ -164,6 +165,7 @@ const waitForTimeoutLookup = {
  * Only add tests here that aren't suitable for visual regression testing
  */
 const skipTestLookup = [
+  'components-featurecomparisontable-features--localized-labels', // localization-only story
   'components-anchornav-features--maximum-links-localized-tablet', // localized stories are checked interactively, not with snapshots
   'components-anchornav-features--regular-view-overflow-menu-localized', // localized stories are checked interactively, not with snapshots
   'components-iconbutton-features--long-delayed-tooltip', // delayed hover timing is covered by the interaction test
