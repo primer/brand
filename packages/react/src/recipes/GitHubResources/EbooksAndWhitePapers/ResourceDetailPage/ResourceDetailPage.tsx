@@ -158,11 +158,7 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
             {t(isWhitepaper ? 'whitepaperHeading' : 'GitHubResources:modernizationHeading')}
           </Hero.Heading>
           <Hero.Description className={styles.metadata}>
-            {!isWhitepaper && (
-              <Token variant="outline" className={styles.token}>
-                {t('GitHubResources:new')}
-              </Token>
-            )}
+            {!isWhitepaper && <Token variant="outline">{t('GitHubResources:new')}</Token>}
             <time dateTime="2026-02-10">{publicationDate}</time>
           </Hero.Description>
           <Hero.ButtonGroup className={styles.jumpToFormGroup}>
@@ -247,7 +243,7 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
                   </Text>
                   <Stack direction="horizontal" flexWrap="wrap" gap={12} padding="none">
                     {['ai', 'devops', 'innersource'].map(topic => (
-                      <Token key={topic} as="a" href="#" className={styles.token}>
+                      <Token key={topic} as="a" href="#">
                         {t(`GitHubResources:${topic}`)}
                       </Token>
                     ))}
@@ -482,7 +478,7 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
                       >
                         <Card.Image src={aiAtScale} alt="" aspectRatio="custom" />
                         <Card.Tokens className={styles.cardTokens}>
-                          <Token className={styles.token}>{t('GitHubResources:ebook')}</Token>
+                          <Token>{t('GitHubResources:ebook')}</Token>
                         </Card.Tokens>
                         <Card.Heading as="h3" textWrap="wrap" className={styles.cardHeading}>
                           {t('GitHubResources:scaleHeading')}
@@ -501,7 +497,7 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
                       >
                         <Card.Image src={applicationModernization} alt="" aspectRatio="custom" />
                         <Card.Tokens className={styles.cardTokens}>
-                          <Token className={styles.token}>{t('GitHubResources:whitepaper')}</Token>
+                          <Token>{t('GitHubResources:whitepaper')}</Token>
                         </Card.Tokens>
                         <Card.Heading as="h3" textWrap="wrap" className={styles.cardHeading}>
                           {t('GitHubResources:astrazenecaHeading')}
@@ -520,7 +516,7 @@ export function ResourceDetailPage({resourceType}: ResourceDetailPageProps) {
                       >
                         <Card.Image src={aiAtScale} alt="" aspectRatio="custom" />
                         <Card.Tokens className={styles.cardTokens}>
-                          <Token className={styles.token}>{t('GitHubResources:ebook')}</Token>
+                          <Token>{t('GitHubResources:ebook')}</Token>
                         </Card.Tokens>
                         <Card.Heading as="h3" textWrap="wrap" className={styles.cardHeading}>
                           {t('GitHubResources:cathayHeading')}

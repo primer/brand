@@ -31,7 +31,6 @@ declare const styles: {
   readonly "related": string;
   readonly "resourcesIntro": string;
   readonly "stickyFormPanel": string;
-  readonly "token": string;
   readonly "whitepaperFigure": string;
   readonly "whitepaperFigureImage": string;
   readonly "whitepaperHero": string;
