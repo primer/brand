@@ -67,13 +67,6 @@
   line-height: 1.625; /* TODO: No shared token matches Figma's 26px body line-height. */
 }
 
-.token > span {
-  overflow: visible;
-  text-box-trim: trim-both;
-  text-box-edge: cap alphabetic;
-  font-weight: var(--base-text-weight-medium);
-}
-
 /* Hero.ButtonGroup's animation wrapper has no className; stretch it so the block button fills the column. */
 .hero div:has(> .jumpToFormGroup) {
   align-self: stretch;
