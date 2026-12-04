@@ -75,7 +75,6 @@ const _Token = forwardRef<HTMLSpanElement | HTMLAnchorElement, TokenProps>(
     const tokenClassName = clsx(
       animationClasses,
       styles.Token,
-      LeadingVisual && styles['Token--hasLeadingVisual'],
       as === 'a' && styles['Token--interactive'],
       styles[`Token--variant-${variant}`],
       className,

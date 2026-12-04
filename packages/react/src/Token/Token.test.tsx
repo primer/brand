@@ -39,7 +39,6 @@ describe('Token', () => {
     const {getByTestId} = render(<Token leadingVisual={<CopilotIcon />}>Token text</Token>)
 
     expect(getByTestId(Token.testIds.leadingVisual).querySelector('svg')).toBeInTheDocument()
-    expect(getByTestId(Token.testIds.root).classList).toContain('Token--hasLeadingVisual')
   })
 
   it('renders a component-type leadingVisual and passes the shared className through', () => {

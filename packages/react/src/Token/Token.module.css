@@ -6,15 +6,9 @@
   gap: var(--base-size-8);
   min-width: 0;
   max-width: 100%;
-  padding-inline: var(--base-size-8);
-  padding-block: var(--base-size-6);
-  padding-block-end: var(--base-size-6);
+  padding-inline: var(--base-size-6);
+  padding-block: var(--base-size-2);
   vertical-align: middle;
-}
-
-.Token--hasLeadingVisual {
-  padding-inline: calc((var(--base-size-4) + var(--base-size-8)) / 2);
-  padding-block: calc((var(--base-size-4) + var(--base-size-8)) / 2);
 }
 
 .Token--interactive {
