@@ -5,8 +5,8 @@ import styles from '../FeatureComparisonTable.module.css'
 import gridlineStyles from '../../component-helpers/shared.module.css'
 import {
   type FeatureComparisonTableBaseProps,
-  TableContext,
-  useTableContext,
+  FeatureComparisonTableContext,
+  useFeatureComparisonTableContext,
   testIds,
 } from '../FeatureComparisonTableContext'
 import {getChildrenOfType, hasItemLabel} from '../FeatureComparisonTableHelpers'
@@ -26,7 +26,7 @@ export type FeatureComparisonTableGroupProps = PropsWithChildren<
 >
 
 export const FeatureComparisonTableGroup = ({children, className}: FeatureComparisonTableGroupProps) => {
-  const context = useTableContext()
+  const context = useFeatureComparisonTableContext()
   const {
     instanceId,
     breakpoint,
@@ -42,9 +42,9 @@ export const FeatureComparisonTableGroup = ({children, className}: FeatureCompar
   const heading = getChildrenOfType(groupChildren, FeatureComparisonTableGroupHeading).at(-1)
   const rows = getChildrenOfType(groupChildren, FeatureComparisonTableRow)
   const rowElements = rows.map(row => (
-    <TableContext.Provider key={row.key} value={{...context, rowIdentity: String(row.key)}}>
+    <FeatureComparisonTableContext.Provider key={row.key} value={{...context, rowIdentity: String(row.key)}}>
       {row}
-    </TableContext.Provider>
+    </FeatureComparisonTableContext.Provider>
   ))
   const registerTableGroupControl = useCallback(
     (element: HTMLButtonElement | null) => {

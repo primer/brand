@@ -1,7 +1,11 @@
 import React, {type PropsWithChildren} from 'react'
 import {clsx} from 'clsx'
 import styles from '../FeatureComparisonTable.module.css'
-import {type FeatureComparisonTableBaseProps, useTableContext, testIds} from '../FeatureComparisonTableContext'
+import {
+  type FeatureComparisonTableBaseProps,
+  useFeatureComparisonTableContext,
+  testIds,
+} from '../FeatureComparisonTableContext'
 import {getChildrenOfType, hasItemLabel} from '../FeatureComparisonTableHelpers'
 import {FeatureComparisonTableLabel} from './FeatureComparisonTableLabel'
 import {FeatureComparisonTableItemHeading} from './FeatureComparisonTableItemHeading'
@@ -13,7 +17,7 @@ import {FeatureComparisonTableSecondaryAction} from './FeatureComparisonTableSec
 export type FeatureComparisonTableItemProps = PropsWithChildren<FeatureComparisonTableBaseProps<HTMLDivElement>>
 
 export const FeatureComparisonTableItem = ({children, className}: FeatureComparisonTableItemProps) => {
-  const {items, itemIndex} = useTableContext()
+  const {items, itemIndex} = useFeatureComparisonTableContext()
   const itemChildren = React.Children.toArray(children)
   const label = getChildrenOfType(itemChildren, FeatureComparisonTableLabel).at(-1)
   const heading = getChildrenOfType(itemChildren, FeatureComparisonTableItemHeading).at(-1)

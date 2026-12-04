@@ -7,7 +7,12 @@ import {useWindowSize} from '../hooks/useWindowSize'
 import useIsomorphicLayoutEffect from '../hooks/useIsomorphicLayoutEffect'
 import {Button} from '../Button'
 import {ChevronDownIcon, ChevronUpIcon} from '@primer/octicons-react'
-import {type BreakpointCategory, type TableContextValue, TableContext, testIds} from './FeatureComparisonTableContext'
+import {
+  type BreakpointCategory,
+  type FeatureComparisonTableContextValue,
+  FeatureComparisonTableContext,
+  testIds,
+} from './FeatureComparisonTableContext'
 import {getChildrenOfType, hasItemLabel} from './FeatureComparisonTableHelpers'
 import {useFeatureComparisonTableStickyHeaders} from './useFeatureComparisonTableStickyHeaders'
 import {
@@ -219,7 +224,7 @@ const FeatureComparisonTableRoot = forwardRef<HTMLDivElement, FeatureComparisonT
       console.warn('FeatureComparisonTable: a root FeatureComparisonTable.Heading child is required.')
     }
 
-    const tableContext: TableContextValue = {
+    const tableContext: FeatureComparisonTableContextValue = {
       instanceId,
       breakpoint,
       items,
@@ -236,7 +241,7 @@ const FeatureComparisonTableRoot = forwardRef<HTMLDivElement, FeatureComparisonT
       descriptionToggleLabels: {show: showDescription, hide: hideDescription},
     }
     const groupElements = groups.map((group, index) => (
-      <TableContext.Provider
+      <FeatureComparisonTableContext.Provider
         value={{
           ...tableContext,
           groupIndex: index,
@@ -249,7 +254,7 @@ const FeatureComparisonTableRoot = forwardRef<HTMLDivElement, FeatureComparisonT
         key={group.key}
       >
         {group}
-      </TableContext.Provider>
+      </FeatureComparisonTableContext.Provider>
     ))
     const toggleAllGroupsButton =
       groups.length > 0 ? (
@@ -270,7 +275,7 @@ const FeatureComparisonTableRoot = forwardRef<HTMLDivElement, FeatureComparisonT
     const columnHeadingId = heading ? headingId : `${instanceId}-feature-column`
 
     return (
-      <TableContext.Provider value={tableContext}>
+      <FeatureComparisonTableContext.Provider value={tableContext}>
         <div
           className={clsx(
             styles.FeatureComparisonTable,
@@ -366,9 +371,9 @@ const FeatureComparisonTableRoot = forwardRef<HTMLDivElement, FeatureComparisonT
                       scope="col"
                       key={item.key}
                     >
-                      <TableContext.Provider value={{...tableContext, itemIndex: index + 1}}>
+                      <FeatureComparisonTableContext.Provider value={{...tableContext, itemIndex: index + 1}}>
                         {item}
-                      </TableContext.Provider>
+                      </FeatureComparisonTableContext.Provider>
                     </th>
                   ))}
                 </tr>
@@ -377,7 +382,7 @@ const FeatureComparisonTableRoot = forwardRef<HTMLDivElement, FeatureComparisonT
             </table>
           )}
         </div>
-      </TableContext.Provider>
+      </FeatureComparisonTableContext.Provider>
     )
   },
 )

@@ -23,7 +23,7 @@ export const testIds = {
 
 export type BreakpointCategory = keyof Exclude<NonNullable<FeatureComparisonTableGroupProps['expanded']>, boolean>
 
-export type TableContextValue = {
+export type FeatureComparisonTableContextValue = {
   instanceId: string
   breakpoint: BreakpointCategory
   items: Array<React.ReactElement<FeatureComparisonTableItemProps>>
@@ -41,10 +41,10 @@ export type TableContextValue = {
   descriptionToggleLabels: {show: string; hide: string}
 }
 
-export const TableContext = createContext<TableContextValue | undefined>(undefined)
+export const FeatureComparisonTableContext = createContext<FeatureComparisonTableContextValue | undefined>(undefined)
 
-export const useTableContext = () => {
-  const context = useContext(TableContext)
+export const useFeatureComparisonTableContext = () => {
+  const context = useContext(FeatureComparisonTableContext)
   if (!context) throw new Error('FeatureComparisonTable subcomponents must be rendered inside FeatureComparisonTable.')
   return context
 }

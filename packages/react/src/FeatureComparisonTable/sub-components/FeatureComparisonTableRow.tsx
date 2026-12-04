@@ -3,7 +3,11 @@ import {clsx} from 'clsx'
 import {Text} from '../../Text'
 import {useId} from '../../hooks/useId'
 import styles from '../FeatureComparisonTable.module.css'
-import {type FeatureComparisonTableBaseProps, useTableContext, testIds} from '../FeatureComparisonTableContext'
+import {
+  type FeatureComparisonTableBaseProps,
+  useFeatureComparisonTableContext,
+  testIds,
+} from '../FeatureComparisonTableContext'
 import {getChildrenOfType, hasItemLabel} from '../FeatureComparisonTableHelpers'
 import {FeatureComparisonTableRowHeading} from './FeatureComparisonTableRowHeading'
 import {FeatureComparisonTableRowDescription} from './FeatureComparisonTableRowDescription'
@@ -23,7 +27,7 @@ export const FeatureComparisonTableRow = ({children, className}: FeatureComparis
     rowControlGroupIdentitiesRef,
     rowDescriptionsOpenRef,
     descriptionToggleLabels,
-  } = useTableContext()
+  } = useFeatureComparisonTableContext()
   const descriptionId = useId()
   const rowKey = `row:${groupIdentity}:${rowIdentity}`
   // Rows remount when the layout changes, so the open state lives on the root to survive the swap.
@@ -42,6 +46,11 @@ export const FeatureComparisonTableRow = ({children, className}: FeatureComparis
     }
   }, [cells.length, items.length])
 
+  const handleDescriptionToggle = () => {
+    rowDescriptionsOpenRef.current[rowKey] = !descriptionOpen
+    setDescriptionOpen(!descriptionOpen)
+  }
+
   const rowHeading =
     heading && description ? (
       <div className={styles.FeatureComparisonTable__rowHeadingContent}>
@@ -49,10 +58,7 @@ export const FeatureComparisonTableRow = ({children, className}: FeatureComparis
           aria-controls={descriptionId}
           aria-expanded={descriptionOpen}
           className={styles.FeatureComparisonTable__descriptionToggle}
-          onClick={() => {
-            rowDescriptionsOpenRef.current[rowKey] = !descriptionOpen
-            setDescriptionOpen(!descriptionOpen)
-          }}
+          onClick={handleDescriptionToggle}
           ref={element => {
             if (element) rowControlGroupIdentitiesRef.current[rowKey] = groupIdentity
             ;(breakpoint === 'wide' ? tableControlsRef : narrowControlsRef).current[rowKey] = element
