@@ -1,6 +1,6 @@
 ---
-'@primer/react-brand': minor
-'@primer/brand-primitives': minor
+'@primer/react-brand': patch
+'@primer/brand-primitives': patch
 ---
 
 Updated `FeatureComparisonTable`:
