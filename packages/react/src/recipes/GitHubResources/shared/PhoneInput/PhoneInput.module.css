@@ -1,0 +1,76 @@
+/**
+ * IMPORTANT: This is a temporary recreation of
+ * https://gh.io/storybook/?path=/story/others-mkt-swp-contentful-contentfulform-phoneinputwithcountrysearch--default
+ * For Demo purposes only
+ * TODO: Consider upstreaming later
+ */
+.field {
+  container-type: inline-size;
+  display: flex;
+  block-size: var(--brand-control-medium-size);
+  background-color: var(--brand-color-canvas-default);
+  border: var(--brand-borderWidth-thin) solid var(--brand-control-color-border-default);
+  border-radius: var(--brand-borderRadius-medium);
+  transition: var(--brand-control-animation-duration) var(--brand-control-animation-easing);
+}
+
+.field:focus-within {
+  border-color: var(--brand-control-color-focus);
+  box-shadow: 0 0 0 1px var(--brand-control-color-focus);
+}
+
+/* Overrides SearchableSelector's field trigger, which loads first. A fixed width fits every sample calling code. */
+.country {
+  position: relative;
+  inline-size: var(--base-size-112);
+  block-size: 100%;
+  background-color: transparent;
+  border: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.country::after {
+  content: '';
+  position: absolute;
+  inset-block: var(--base-size-8);
+  inset-inline-end: 0;
+  inline-size: var(--brand-borderWidth-thin);
+  background-color: var(--brand-color-border-default);
+}
+
+.country:hover,
+.country:focus-visible {
+  background-color: var(--brand-control-color-canvas-disabled);
+  box-shadow: none;
+}
+
+.input {
+  flex: 1;
+  /* A percentage width stops the input's default size from setting the form's minimum width. */
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding-inline: var(--brand-control-medium-paddingInline-condensed);
+  color: var(--brand-control-color-fg-default);
+  background-color: transparent;
+  border: 0;
+  border-start-end-radius: var(--brand-borderRadius-medium);
+  border-end-end-radius: var(--brand-borderRadius-medium);
+  font: inherit;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--brand-color-text-subtle);
+}
+
+.dropdown {
+  inline-size: min(calc(var(--base-size-128) + var(--base-size-128) + var(--base-size-64)), 100cqi);
+}
+
+@media (forced-colors: active) {
+  .field:focus-within {
+    outline: var(--brand-borderWidth-thick) solid Highlight;
+  }
+}

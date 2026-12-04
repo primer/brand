@@ -1,0 +1,28 @@
+.navigation {
+  padding-inline: var(--base-size-16);
+  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+}
+
+.navigationInner {
+  max-inline-size: var(--brand-Section-container-maxWidth);
+  margin-inline: auto;
+}
+
+.backLink {
+  min-block-size: calc(var(--base-size-60) - var(--base-size-2));
+}
+
+@media screen and (min-width: 63.25rem) {
+  .navigation {
+    padding-inline: var(--base-size-40);
+  }
+
+  .navigationInner {
+    padding-inline: var(--base-size-24);
+  }
+
+  .backLink {
+    padding-inline-end: var(--base-size-24);
+    border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  }
+}
