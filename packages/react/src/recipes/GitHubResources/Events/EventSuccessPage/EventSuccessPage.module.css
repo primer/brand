@@ -1,4 +1,4 @@
-/* Keep component-specific dark-mode smoothing from overriding the Resources page treatment. */
+/* !important overrides dark-mode font smoothing set by child components. */
 .page,
 .page * {
   -webkit-font-smoothing: antialiased !important;
@@ -18,7 +18,6 @@
   --brand-Hero-eyebrow-marginBlockEnd: var(--base-size-16);
 }
 
-/* Match the success page's section padding and gridlines. */
 .hero > div {
   padding: calc(var(--base-size-64) - var(--base-size-8)) var(--base-size-20);
   max-inline-size: none;
@@ -37,7 +36,6 @@
   }
 }
 
-/* Event details (date, time, location) separated by dividers. */
 .metadata {
   display: flex;
   flex-wrap: wrap;
@@ -50,7 +48,6 @@
 .metadataItem {
   padding-inline-end: var(--base-size-12);
   border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
-  /* Trims the line box so the dividers match the text height, as in the design. */
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
   white-space: nowrap;
@@ -60,7 +57,6 @@
   border-inline-end: 0;
 }
 
-/* The bolder hero variant. */
 .metadataLarge {
   gap: var(--base-size-16);
 }
@@ -84,8 +80,7 @@
   margin-block-start: var(--base-size-16);
 }
 
-/* Event cards put the title first, then the details and image. The doubled class beats Card's own single-class
-   layout, whatever the stylesheet order. */
+/* Double the class to override Card's layout regardless of stylesheet order. */
 .eventCard.eventCard {
   /* TODO: Replace with a shared ratio when one exists. Asset generator speaker cards and landscapes are 40:21 and
      carry text close to the edges, so the slot matches them instead of the design's 312 / 178. */
@@ -117,7 +112,6 @@
 }
 
 .eventCard .eventCardDescription {
-  /* The design's 16px gap plus the 12px above the link. */
   margin-block-end: calc(var(--base-size-16) + var(--base-size-12));
   /* TODO: The design's 1.6 body line-height is not available in the shared text tokens. */
   line-height: 1.6;

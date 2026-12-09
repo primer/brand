@@ -11,11 +11,7 @@ export type ResourceNoResultsProps = {
   onReset: () => void
 }
 
-/**
- * Empty state for filtered Resources results. Fills the results region and slides in as soon as it renders, because it
- * responds to the visitor's own filter change. Give it a `key` that changes whenever the filters are reapplied so the
- * animation replays.
- */
+// Change the key on filter reapply to replay the entrance animation.
 export function ResourceNoResults({heading, description, resetLabel, onReset}: ResourceNoResultsProps) {
   return (
     <div className={styles.noResults}>

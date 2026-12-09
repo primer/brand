@@ -113,7 +113,6 @@ export const EventsAndWebinars: Story = {
       emea: 'eventLocation',
       apac: 'eventLocationTokyo',
     }
-    // Mixes the asset generator's speaker cards, landscapes and wallpapers, as an events team would publish them.
     const copilotWorkshop = {image: wallpaperCopilot, titleKey: 'copilotWorkshopTitle'} as const
     const inPersonEvents = [
       {image: inPersonParis, titleKey: 'universeParisTitle'},
@@ -134,7 +133,6 @@ export const EventsAndWebinars: Story = {
       {format: 'webinar', region: 'apac', topic: 'devops', availability: 'onDemand'},
       {format: 'inPerson', region: 'emea', topic: 'ai', availability: 'live'},
     ]
-    // Repeat sample content to demonstrate a 15-page collection without a backend.
     const events = Array.from({length: 180}, (_, index) => {
       const sample: SampleEvent = leadingEvents[index] ?? {
         format: index % 2 === 0 ? 'webinar' : 'inPerson',
@@ -151,7 +149,6 @@ export const EventsAndWebinars: Story = {
         id: index,
       }
     })
-    // Universe is a live, in-person conference, so the filters apply to it like any other event.
     const featuredEvent: SampleEvent = {
       format: 'inPerson',
       region: 'amer',
@@ -278,8 +275,7 @@ export const EventsAndWebinars: Story = {
 
         <main>
           <Box borderBlockEndWidth="thick" borderStyle="solid" className={styles.heroFrame}>
-            {/* Storybook reloads the whole frame for the No results story. Visitors reach that state by filtering, so the
-                hero has already animated and shouldn't play again. */}
+            {/* No results simulates filtering an already-loaded page, so skip the hero entrance. */}
             <Hero enableAnimation={!showNoResults} variant="gridline" align="center" className={styles.hero}>
               <Hero.Eyebrow>
                 <Text as="p" className={styles.heroEyebrow}>

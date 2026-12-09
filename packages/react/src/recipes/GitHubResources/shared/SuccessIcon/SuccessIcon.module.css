@@ -3,7 +3,6 @@
 }
 
 .successIconGraphic {
-  /* Avoid extra line-box space below the inline SVG. */
   display: block;
   inline-size: calc(var(--base-size-64) - var(--base-size-8));
   block-size: calc(var(--base-size-64) - var(--base-size-8));
@@ -14,7 +13,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Adapted from primer/octovisuals#28, offset to follow the hero entrance. */
   .successIconGraphic path[stroke] {
     transform-box: fill-box;
     transform-origin: center;

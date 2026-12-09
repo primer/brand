@@ -4,15 +4,10 @@ import {CommunityIcon} from '@primer/octovisuals-react'
 import styles from './AnimatedCommunityIcon.module.css'
 
 type AnimatedCommunityIconProps = {
-  /** Delay before the full sequence starts, in milliseconds. */
   animationDelay?: number
 }
 
-/**
- * Community Octovisual with custom animation. Adapted from primer/octovisuals#28.
- *
- * TODO: Replace this with import from Octovisual when it's ready.
- */
+// TODO: Use the Community Octovisual animation from primer/octovisuals#28 once available.
 export function AnimatedCommunityIcon({animationDelay = 1200}: AnimatedCommunityIconProps) {
   const maskId = useId()
   const animationBegin = `${animationDelay}ms`
@@ -56,7 +51,6 @@ export function AnimatedCommunityIcon({animationDelay = 1200}: AnimatedCommunity
         </defs>
 
         <g className={styles.globe}>
-          {/* Right longitude. Starts as the left outline, then spins across the globe. */}
           <path d={globePaths.rightLongitude} stroke="#96A199" strokeWidth="4" strokeLinecap="round">
             <animate
               attributeName="d"
@@ -70,7 +64,6 @@ export function AnimatedCommunityIcon({animationDelay = 1200}: AnimatedCommunity
             />
           </path>
 
-          {/* Left longitude. Enters from the left outline, then trims to its lower half. */}
           <path
             d={globePaths.leftLongitude}
             pathLength="1"
@@ -92,7 +85,6 @@ export function AnimatedCommunityIcon({animationDelay = 1200}: AnimatedCommunity
             />
           </path>
 
-          {/* Longitude that sweeps from the left to the right outline, then disappears. */}
           <path d={globePaths.leftLongitude} visibility="hidden" stroke="#96A199" strokeWidth="4" strokeLinecap="round">
             <set attributeName="visibility" to="visible" begin={animationBegin} dur="1.2s" />
             <animate
@@ -106,7 +98,6 @@ export function AnimatedCommunityIcon({animationDelay = 1200}: AnimatedCommunity
             />
           </path>
 
-          {/* Longitude that sweeps into the right outline and disappears first. */}
           <path
             d={globePaths.rightLongitude}
             visibility="hidden"

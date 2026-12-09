@@ -6,17 +6,11 @@ import {IconButton, Stack, Text, Token} from '../../../..'
 import styles from './ResourceTagsAndShare.module.css'
 
 export type ResourceTagsAndShareProps = {
-  /** Localized topic names. */
   tags: string[]
-  /** Absolute URL of the page being shared. */
   url: string
   className?: string
 }
 
-/**
- * Topic tags and share actions shown at the end of GitHub Resources articles and detail pages.
- * Copy comes from the `GitHubResourcesEbookDetail` namespace.
- */
 export function ResourceTagsAndShare({tags, url, className}: ResourceTagsAndShareProps) {
   const {t} = useTranslation('GitHubResourcesEbookDetail')
   const [copyStatus, setCopyStatus] = useState<'copied' | 'copyError' | null>(null)

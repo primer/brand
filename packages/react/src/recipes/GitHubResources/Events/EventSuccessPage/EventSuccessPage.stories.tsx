@@ -23,7 +23,6 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-// Adapt the example copy, links, and related events for the event or webinar the visitor registered for.
 export const Default: Story = {
   render: function EventSuccessPage() {
     const {t} = useTranslation(['GitHubResourcesEventSuccess', 'GitHubResourcesEvents', 'GitHubResources'])

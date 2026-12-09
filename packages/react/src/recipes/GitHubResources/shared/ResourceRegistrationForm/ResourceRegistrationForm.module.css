@@ -18,7 +18,6 @@
   min-block-size: var(--base-size-20);
 }
 
-/* The design's 48px controls use the large text size with medium control height. */
 .input {
   font-size: var(--brand-text-size-200);
 }
@@ -40,7 +39,6 @@
   margin-block-end: var(--base-size-4);
 }
 
-/* This is a copy of banner from github.com/enterprise/contact. Demo only */
 .errorSummary {
   color: var(--brand-color-danger-fg);
   background-color: var(--brand-color-danger-subtle);

@@ -27,7 +27,6 @@ import styles from './ResourceDetailPage.module.css'
 
 type ResourceDetailPageProps = {
   resourceType: 'ebook' | 'whitepaper'
-  /** Plays the hero entrance animation, including the label typing effect. */
   enableAnimation?: boolean
 }
 

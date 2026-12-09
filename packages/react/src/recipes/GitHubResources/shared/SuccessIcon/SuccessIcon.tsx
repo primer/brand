@@ -4,9 +4,6 @@ import {CheckCircleIcon} from '@primer/octovisuals-react'
 import {Stack, Text} from '../../../..'
 import styles from './SuccessIcon.module.css'
 
-/**
- * Animated check-circle Octovisual for the `Hero.Eyebrow` of GitHub Resources confirmation pages.
- */
 export function SuccessIcon() {
   const checkMaskId = useId()
 

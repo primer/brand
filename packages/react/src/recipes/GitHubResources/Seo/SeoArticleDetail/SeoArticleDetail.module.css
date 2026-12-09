@@ -1,4 +1,4 @@
-/* Keep component-specific dark-mode smoothing from overriding the Resources page treatment. */
+/* !important overrides dark-mode font smoothing set by child components. */
 .page,
 .page * {
   -webkit-font-smoothing: antialiased !important;
@@ -25,12 +25,10 @@
   pointer-events: none;
 }
 
-/* Long localized words must wrap on narrow screens. */
 .heroHeading {
   overflow-wrap: anywhere;
 }
 
-/* Stacked art sits directly below the copy padding instead of Hero's 40px row gap, and the columns meet at the midline. */
 .hero > div {
   --brand-Grid-spacing-row: 0;
   --brand-Grid-spacing-column-gap: 0;
@@ -41,7 +39,6 @@
   letter-spacing: var(--brand-text-letterSpacing-200);
 }
 
-/* Centered hero: no artwork, the title and date sit in the middle of the gridlines. */
 .centeredHero > div {
   padding: var(--base-size-40) var(--base-size-20);
 }
@@ -55,7 +52,6 @@
   max-inline-size: 640px;
 }
 
-/* Image hero: the title and date sit beside the artwork, which runs to the edges of the gridlines. */
 .imageHero > div > div:first-child > div {
   padding: var(--base-size-36) var(--base-size-20) var(--base-size-40);
 }
@@ -90,7 +86,6 @@
   padding: var(--base-size-48) var(--base-size-20) var(--base-size-60);
 }
 
-/* Keep a readable measure without shifting the copy away from the image hero's start edge. */
 .article {
   /* TODO: No token matches the design's 660px article measure. */
   inline-size: min(100%, 41.25rem);
@@ -122,7 +117,6 @@
   border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
-/* Blank gridline cells above and below the banner, closed by a full-bleed rule. */
 .cta {
   padding-block: var(--base-size-40);
   border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
@@ -141,7 +135,6 @@
   overflow-wrap: anywhere;
 }
 
-/* The gridline FAQ has no surface or top padding of its own, and its list is narrower than the default. */
 .page .faq {
   --brand-FAQ-maxWidth-list: 776px;
   --brand-FAQ-heading-marginBottom: var(--base-size-40);
@@ -166,7 +159,6 @@
   }
 }
 
-/* Inset columns get gridline borders; narrow screens stay flush and unbordered. */
 @media screen and (min-width: 48rem) {
   .container,
   .hero > div,

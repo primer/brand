@@ -39,7 +39,6 @@ function QuestionBubbleIcon({size = 32, ...rest}: QuestionBubbleIconProps) {
   )
 }
 
-// Adapt the example copy and links for the contact form the visitor submitted.
 export const Default: Story = {
   render: function ContactThankYou() {
     const {t} = useTranslation('GitHubResourcesContactThankYou')

@@ -1,4 +1,4 @@
-/* Keep component-specific dark-mode smoothing from overriding the Resources page treatment. */
+/* !important overrides dark-mode font smoothing set by child components. */
 .page,
 .page * {
   -webkit-font-smoothing: antialiased !important;
@@ -34,18 +34,15 @@
   line-height: 1;
 }
 
-/* Long localized words must wrap on narrow screens. */
 .heroHeading {
   overflow-wrap: anywhere;
 }
 
-/* Stacked art sits directly below the copy padding instead of Hero's 40px row gap, and the columns meet at the midline. */
 .hero > div {
   --brand-Grid-spacing-row: 0;
   --brand-Grid-spacing-column-gap: 0;
 }
 
-/* Event details (date, time, location) separated by dividers. */
 .metadata {
   display: flex;
   flex-wrap: wrap;
@@ -58,7 +55,6 @@
 .metadataItem {
   padding-inline-end: var(--base-size-12);
   border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
-  /* Trims the line box so the dividers match the text height, as in the design. */
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
   white-space: nowrap;
@@ -68,7 +64,6 @@
   border-inline-end: 0;
 }
 
-/* The bolder hero variant. */
 .metadataLarge {
   gap: var(--base-size-16);
 }
@@ -82,7 +77,6 @@
   padding-inline-end: var(--base-size-12);
 }
 
-/* The design steps the details down to 16px with tighter dividers on narrow screens. */
 .hero .metadata {
   margin-block-start: var(--base-size-16);
   gap: var(--base-size-12);
@@ -101,7 +95,6 @@
   align-self: stretch;
 }
 
-/* ButtonGroup is inline-flex, so it needs a width for the block button to fill. */
 .jumpToFormGroup {
   inline-size: 100%;
 }
@@ -114,7 +107,6 @@
   min-block-size: var(--base-size-48);
 }
 
-/* Centered hero: no artwork, the title sits in the middle of the gridlines. */
 .centeredHero > div {
   padding: var(--base-size-40) var(--base-size-20);
 }
@@ -127,7 +119,6 @@
   justify-content: center;
 }
 
-/* Image hero: the title and details sit beside the artwork, which keeps the design's inset from the gridlines. */
 .imageHero > div > div:first-child > div {
   padding: var(--base-size-36) var(--base-size-20) var(--base-size-20);
 }
@@ -202,8 +193,7 @@
   border-block: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
-/* Event cards put the title first, then the details and image. The doubled class beats Card's own single-class
-   layout, whatever the stylesheet order. */
+/* Double the class to override Card's layout regardless of stylesheet order. */
 .eventCard.eventCard {
   /* TODO: Replace with a shared ratio when one exists. Asset generator speaker cards and landscapes are 40:21 and
      carry text close to the edges, so the slot matches them instead of the design's 312 / 178. */
@@ -235,7 +225,6 @@
 }
 
 .eventCard .eventCardDescription {
-  /* The design's 16px gap plus the 12px above the link. */
   margin-block-end: calc(var(--base-size-16) + var(--base-size-12));
   /* TODO: The design's 1.6 body line-height is not available in the shared text tokens. */
   line-height: 1.6;
@@ -248,7 +237,6 @@
   }
 }
 
-/* Inset columns get gridline borders; narrow screens stay flush and unbordered. */
 @media screen and (min-width: 48rem) {
   .container,
   .hero > div {

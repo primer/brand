@@ -22,7 +22,6 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-// Adapt the example copy, links, and recommendations for the resource or event.
 export const Light: Story = {
   name: 'Default',
   render: function ThankYouPage() {

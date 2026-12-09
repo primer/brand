@@ -17,16 +17,10 @@ import {TableOfContents} from './TableOfContents'
 import styles from './SeoArticleDetail.module.css'
 
 export type SeoArticleDetailProps = {
-  /** Shows the article artwork beside the title. Otherwise the title and date are centered with no artwork. */
   hasHero?: boolean
-  /** Opens the table of contents drop-down that narrow screens collapse behind a toggle. */
   initiallyOpenToc?: boolean
 }
 
-/**
- * Detail page for an SEO article. It has a hero, the article with a table of contents and a featured link,
- * a call to action, related articles and frequently asked questions. Adapt the copy and artwork for the article.
- */
 export function SeoArticleDetail({hasHero = true, initiallyOpenToc = false}: SeoArticleDetailProps) {
   const {t} = useTranslation([
     'GitHubResourcesArticleDetail',
@@ -71,7 +65,6 @@ export function SeoArticleDetail({hasHero = true, initiallyOpenToc = false}: Seo
     {id: 'goal', label: t('Prose:devops_goal_heading')},
     {id: 'further-reading', label: t('tocFurtherReading')},
   ]
-  // Narrow screens only pin the table of contents once the reader has scrolled past the article header.
   useEffect(() => {
     const hero = heroRef.current
     if (!hero || typeof IntersectionObserver === 'undefined') return

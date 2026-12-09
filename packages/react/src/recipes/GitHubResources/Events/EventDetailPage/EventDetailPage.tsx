@@ -16,17 +16,11 @@ import {useSampleRelatedEvents} from '../sampleRelatedEvents'
 import styles from './EventDetailPage.module.css'
 
 export type EventDetailPageProps = {
-  /** Webinars add a speaker list and drop the location from the event details. */
   eventType: 'in-person' | 'webinar'
-  /** Shows the event image beside the title. Otherwise the title is centered with no image. */
   hasHero?: boolean
-  /** Plays the hero entrance animation, including the label typing effect. */
   enableAnimation?: boolean
 }
 
-/**
- * Detail page with a registration form for an event or webinar, with optional hero artwork.
- */
 export function EventDetailPage({eventType, hasHero = false, enableAnimation = true}: EventDetailPageProps) {
   const {t} = useTranslation(['GitHubResourcesEventDetail', 'GitHubResourcesEvents', 'GitHubResources'])
   const relatedEvents = useSampleRelatedEvents()

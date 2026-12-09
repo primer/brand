@@ -14,18 +14,12 @@ export type TableOfContentsProps = {
   heading: string
   items: TableOfContentsItem[]
   articleRef: React.RefObject<HTMLDivElement | null>
-  /** Narrow screens collapse the list behind a toggle in the bar. */
   isOpen: boolean
-  /** Narrow screens only show the bar once the reader has scrolled past the article header. */
   isBarVisible: boolean
   onOpenChange: (isOpen: boolean) => void
   className?: string
 }
 
-/**
- * Table of contents for long articles. It sits beside the article on wide screens and becomes a sticky
- * bar with a drop-down list on narrow screens.
- */
 export function TableOfContents({
   heading,
   items,

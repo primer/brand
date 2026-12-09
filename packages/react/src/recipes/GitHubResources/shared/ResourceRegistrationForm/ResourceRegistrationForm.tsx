@@ -22,15 +22,10 @@ import styles from './ResourceRegistrationForm.module.css'
 
 export type ResourceRegistrationFormProps = {
   heading: string
-  /** Id for the heading, so a hero action can jump to the form. */
   headingId: string
   submitLabel: string
 }
 
-/**
- * Lead capture panel shared by GitHub Resources detail pages. Field labels and validation copy
- * come from the `GitHubResourcesEbookDetail` namespace. The panel becomes sticky when it fits the viewport.
- */
 export function ResourceRegistrationForm({heading, headingId, submitLabel}: ResourceRegistrationFormProps) {
   const {t} = useTranslation('GitHubResourcesEbookDetail')
   const {ref, fitsViewport} = useStickySidebar<HTMLDivElement>()
@@ -171,7 +166,6 @@ export function ResourceRegistrationForm({heading, headingId, submitLabel}: Reso
               {t('captchaPlaceholder')}
             </Text>
           </Stack>
-          {/* Groups Submit with the live region so the empty region adds no grid gap. */}
           <div>
             <Button variant="primary" type="submit" block>
               {submitLabel}

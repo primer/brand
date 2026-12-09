@@ -40,7 +40,6 @@ export const Light: Story = {
     const [resultsRevision, setResultsRevision] = useState(0)
     const [showEmptyState, setShowEmptyState] = useState(showNoResults)
     const resultsRef = useRef<HTMLDivElement>(null)
-    // Match Events; keep CSS and SMIL on the same timeline.
     const iconAnimationDelay = 1200
     const iconAnimationStyle: React.CSSProperties & {'--document-animation-delay': string} = {
       '--document-animation-delay': `${iconAnimationDelay}ms`,
@@ -76,7 +75,6 @@ export const Light: Story = {
         image: wallpaperTwo,
       },
     ]
-    // Repeat the design's sample content to demonstrate its 15-page collection without a backend.
     const articles = Array.from({length: 180}, (_, index) => ({
       ...sampleArticles[index % sampleArticles.length],
       id: index,
@@ -170,8 +168,7 @@ export const Light: Story = {
 
         <main>
           <Box borderBlockEndWidth="thick" borderStyle="solid" className={styles.heroFrame}>
-            {/* Storybook reloads the whole frame for the No results story. Visitors reach that state by filtering, so the
-                hero has already animated and shouldn't play again. */}
+            {/* No results simulates filtering an already-loaded page, so skip the hero entrance. */}
             <Hero enableAnimation={!showNoResults} variant="gridline" align="center" className={styles.hero}>
               <Hero.Eyebrow className={styles.heroEyebrow}>
                 <Text as="p">

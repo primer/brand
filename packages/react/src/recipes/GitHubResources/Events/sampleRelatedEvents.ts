@@ -7,13 +7,11 @@ import wallpaperCopilot from '../fixtures/wallpaper-copilot.png'
 export type RelatedEvent = {
   title: string
   href: string
-  /** Localized segments such as date, time and location or format. */
   metadata: string[]
   description: string
   image: string
 }
 
-/** Example "Explore other events" cards. Replace them with the events related to the current page. */
 export function useSampleRelatedEvents(): RelatedEvent[] {
   const {t} = useTranslation('GitHubResourcesEvents')
   const base = {

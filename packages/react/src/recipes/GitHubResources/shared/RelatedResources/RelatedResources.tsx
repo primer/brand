@@ -5,14 +5,9 @@ import styles from './RelatedResources.module.css'
 
 export type RelatedResourcesProps = {
   heading: string
-  /** One `GridlineGroup.Item` per resource. */
   children: React.ReactNode
 }
 
-/**
- * "Explore other resources" section with a centered heading and a gridline of cards.
- * The caller decides how many cards fit per row through each item's span.
- */
 export function RelatedResources({heading, children}: RelatedResourcesProps) {
   const headingId = useId()
 

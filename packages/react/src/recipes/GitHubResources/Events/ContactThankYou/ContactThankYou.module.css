@@ -1,4 +1,4 @@
-/* Keep component-specific dark-mode smoothing from overriding the Resources page treatment. */
+/* !important overrides dark-mode font smoothing set by child components. */
 .page,
 .page * {
   -webkit-font-smoothing: antialiased !important;
@@ -18,7 +18,6 @@
   --brand-Hero-eyebrow-marginBlockEnd: var(--base-size-16);
 }
 
-/* Match the page's section padding and gridlines. */
 .hero > div {
   padding: var(--base-size-40) var(--base-size-20);
   max-inline-size: none;

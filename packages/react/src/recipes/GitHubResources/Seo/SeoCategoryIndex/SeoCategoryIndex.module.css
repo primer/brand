@@ -1,4 +1,4 @@
-/* Keep component-specific dark-mode smoothing from overriding the Resources page treatment. */
+/* !important overrides dark-mode font smoothing set by child components. */
 .page,
 .page * {
   -webkit-font-smoothing: antialiased !important;
@@ -169,17 +169,13 @@
   scroll-margin-block-start: var(--base-size-24);
 }
 
-/*
- * With outerBorder="none", the closing bottom line comes from the surrounding layout at the end of the (often taller)
- * filters column. Stretch the group so a sparse last row still reaches that line.
- */
+/* Stretch GridlineGroup and its inner grid so sparse results meet the page's bottom rule. */
 .resultsGroup {
   display: flex;
   flex: 1;
   flex-direction: column;
 }
 
-/* GridlineGroup doesn't expose its inner grid, so stretch it here. */
 .resultsGroup > * {
   flex: 1;
 }

@@ -1,4 +1,4 @@
-/* Keep component-specific dark-mode smoothing from overriding the Resources page treatment. */
+/* !important overrides dark-mode font smoothing set by child components. */
 .page,
 .page * {
   -webkit-font-smoothing: antialiased !important;
@@ -22,7 +22,6 @@
 }
 
 .hero {
-  /* The eyebrow paragraph's line box adds space below the inline icon; this keeps the design's 14px icon-to-heading gap. */
   --brand-Hero-eyebrow-marginBlockEnd: var(--base-size-8);
 }
 
@@ -44,22 +43,17 @@
   scroll-margin-block-start: var(--base-size-24);
 }
 
-/*
- * With outerBorder="none", the closing bottom line comes from the surrounding layout at the end of the (often taller)
- * filters column. Stretch the group so a sparse last row still reaches that line.
- */
+/* Stretch GridlineGroup and its inner grid so sparse results meet the page's bottom rule. */
 .resultsGroup {
   display: flex;
   flex: 1;
   flex-direction: column;
 }
 
-/* GridlineGroup doesn't expose its inner grid, so stretch it here. */
 .resultsGroup > * {
   flex: 1;
 }
 
-/* Event details (date, time, location) separated by dividers. */
 .metadata {
   display: flex;
   flex-wrap: wrap;
@@ -72,7 +66,6 @@
 .metadataItem {
   padding-inline-end: var(--base-size-12);
   border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
-  /* Trims the line box so the dividers match the text height, as in the design. */
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
   white-space: nowrap;
@@ -121,8 +114,7 @@
   --brand-image-aspectRatio: 40 / 21;
 }
 
-/* Event cards put the title first, then the details and image. The doubled class beats Card's own single-class
-   layout, whatever the stylesheet order. */
+/* Double the class to override Card's layout regardless of stylesheet order. */
 .eventCard.eventCard {
   /* TODO: Replace with a shared ratio when one exists. Asset generator speaker cards and landscapes are 40:21 and
      carry text close to the edges, so the slot matches them instead of the design's 312 / 178. */
@@ -154,7 +146,6 @@
 }
 
 .eventCard .eventCardDescription {
-  /* The design's 16px gap plus the 12px above the link. */
   margin-block-end: calc(var(--base-size-16) + var(--base-size-12));
   /* TODO: The design's 1.6 body line-height is not available in the shared text tokens. */
   line-height: 1.6;
