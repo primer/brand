@@ -1,0 +1,354 @@
+/* Keep component-specific dark-mode smoothing from overriding the Resources page treatment. */
+.page,
+.page * {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+.container {
+  max-inline-size: var(--brand-Section-container-maxWidth);
+  margin-inline: auto;
+}
+
+/* Two classes are needed to replace the gridline Hero's own border. */
+.page .hero {
+  position: relative;
+  border-block-end: 0;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  border-block-end: var(--brand-borderWidth-thick) solid var(--base-color-scale-green-6);
+  pointer-events: none;
+}
+
+.heroLabel {
+  block-size: var(--base-size-12);
+  margin-block-end: var(--base-size-16);
+}
+
+.heroLabel > span {
+  line-height: 1;
+}
+
+/* Long localized words must wrap on narrow screens. */
+.heroHeading {
+  overflow-wrap: anywhere;
+}
+
+/* Stacked art sits directly below the copy padding instead of Hero's 40px row gap, and the columns meet at the midline. */
+.hero > div {
+  --brand-Grid-spacing-row: 0;
+  --brand-Grid-spacing-column-gap: 0;
+}
+
+/* Event details (date, time, location) separated by dividers. */
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--base-size-12);
+  margin: 0;
+  padding: var(--base-size-12) 0;
+  list-style: none;
+}
+
+.metadataItem {
+  padding-inline-end: var(--base-size-12);
+  border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  /* Trims the line box so the dividers match the text height, as in the design. */
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  white-space: nowrap;
+}
+
+.metadataItem:last-child {
+  border-inline-end: 0;
+}
+
+/* The bolder hero variant. */
+.metadataLarge {
+  gap: var(--base-size-16);
+}
+
+.metadataLarge .metadataItem {
+  padding-inline-end: var(--base-size-16);
+  border-inline-end-color: var(--brand-color-border-default);
+}
+
+.metadataLarge .metadataItem:last-child {
+  padding-inline-end: var(--base-size-12);
+}
+
+/* The design steps the details down to 16px with tighter dividers on narrow screens. */
+.hero .metadata {
+  margin-block-start: var(--base-size-16);
+  gap: var(--base-size-12);
+}
+
+.hero .metadataItem {
+  padding-inline-end: var(--base-size-12);
+}
+
+.hero .metadataText {
+  font-size: var(--brand-text-size-200);
+}
+
+/* Hero.ButtonGroup's animation wrapper has no className; stretch it so the block button fills the column. */
+.hero div:has(> .jumpToFormGroup) {
+  align-self: stretch;
+}
+
+/* ButtonGroup is inline-flex, so it needs a width for the block button to fill. */
+.jumpToFormGroup {
+  inline-size: 100%;
+}
+
+.centeredHero .webinarFormGroup {
+  margin-block-start: var(--base-size-24);
+}
+
+.heroButton {
+  min-block-size: var(--base-size-48);
+}
+
+/* Centered hero: no artwork, the title sits in the middle of the gridlines. */
+.centeredHero > div {
+  padding: var(--base-size-40) var(--base-size-20);
+}
+
+.centeredHero > div > div:first-child > div {
+  padding: 0;
+}
+
+.centeredHero .metadata {
+  justify-content: center;
+}
+
+/* Image hero: the title and details sit beside the artwork, which keeps the design's inset from the gridlines. */
+.imageHero > div > div:first-child > div {
+  padding: var(--base-size-36) var(--base-size-20) var(--base-size-20);
+}
+
+.imageHero > div > div:last-child {
+  align-items: center;
+  min-block-size: 0;
+  padding: 0 var(--base-size-20) var(--base-size-36);
+}
+
+.page .imageHero .heroImage {
+  align-self: center;
+  aspect-ratio: 40 / 21;
+  block-size: auto;
+  border-radius: var(--brand-borderRadius-medium);
+  object-fit: cover;
+}
+
+.body {
+  min-inline-size: 0;
+  padding: var(--base-size-48) var(--base-size-20) var(--base-size-60);
+}
+
+.lead {
+  font-weight: var(--brand-heading-weight-600);
+}
+
+.prose > :last-child {
+  margin-block-end: 0;
+}
+
+.speakers {
+  padding: var(--base-size-40) var(--base-size-20) var(--base-size-48);
+  border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-size-24);
+}
+
+.speakerList {
+  display: grid;
+  gap: var(--base-size-28);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.speaker {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--base-size-12);
+}
+
+.speakerDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-size-4);
+  min-inline-size: 0;
+}
+
+.speakerDetails > p {
+  margin: 0;
+}
+
+/* TODO: No shared token matches the design's tighter line-height for the speaker's role. */
+.speakerDetails > p:last-child {
+  line-height: 1;
+}
+
+.footer {
+  padding: var(--base-size-40) var(--base-size-20);
+  border-block: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+}
+
+/* Event cards put the title first, then the details and image. The doubled class beats Card's own single-class
+   layout, whatever the stylesheet order. */
+.eventCard.eventCard {
+  /* TODO: Replace with a shared ratio when one exists. Asset generator speaker cards and landscapes are 40:21 and
+     carry text close to the edges, so the slot matches them instead of the design's 312 / 178. */
+  --brand-image-aspectRatio: 40 / 21;
+  --Card-grid-template-rows: auto auto auto 1fr auto;
+
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'heading'
+    'tokens'
+    'image'
+    'description'
+    'action';
+  padding: var(--base-size-32) var(--base-size-20) calc(var(--base-size-32) + var(--base-size-4));
+}
+
+.eventCard .eventCardHeading {
+  margin-block-end: var(--base-size-16);
+}
+
+.eventCard .eventCardTokens {
+  margin-block-end: var(--base-size-16);
+}
+
+/* The wrapper is Card.Image's first-child grid item. */
+.eventCard > :first-child {
+  margin-block-end: var(--base-size-16);
+  padding-block: var(--base-size-12);
+}
+
+.eventCard .eventCardDescription {
+  /* The design's 16px gap plus the 12px above the link. */
+  margin-block-end: calc(var(--base-size-16) + var(--base-size-12));
+  /* TODO: The design's 1.6 body line-height is not available in the shared text tokens. */
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Hero's inline transition timings remain after its animation classes are removed. */
+  .hero * {
+    transition-property: none;
+  }
+}
+
+/* Inset columns get gridline borders; narrow screens stay flush and unbordered. */
+@media screen and (min-width: 48rem) {
+  .container,
+  .hero > div {
+    inline-size: calc(100% - var(--base-size-80));
+  }
+
+  .hero > div {
+    border-inline: 0;
+  }
+
+  .hero > div,
+  .content,
+  .formColumn {
+    box-shadow: inset var(--brand-borderWidth-thin) 0 var(--brand-color-border-muted),
+      inset calc(-1 * var(--brand-borderWidth-thin)) 0 var(--brand-color-border-muted);
+  }
+
+  .hero .metadata {
+    gap: var(--base-size-16);
+  }
+
+  .hero .metadataItem {
+    padding-inline-end: var(--base-size-16);
+  }
+
+  .hero .metadataText {
+    font-size: var(--brand-text-size-300);
+  }
+
+  .speakerList {
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
+  }
+}
+
+@media screen and (min-width: 63.25rem) {
+  .centeredHero > div {
+    padding: var(--base-size-64) var(--base-size-60);
+  }
+
+  .imageHero > div > div:first-child > div {
+    padding: var(--base-size-64) var(--base-size-60);
+  }
+
+  .imageHero > div > div:last-child {
+    padding: var(--base-size-64) var(--base-size-64) var(--base-size-64) 0;
+  }
+
+  .imageHero .metadata {
+    margin-block-start: auto;
+  }
+
+  .jumpToFormGroup {
+    display: none;
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 35fr) minmax(0, 19fr);
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .body {
+    grid-column: 1;
+    grid-row: 1;
+    padding: calc(var(--base-size-64) - var(--base-size-8) - var(--base-size-2)) var(--base-size-60) var(--base-size-60);
+  }
+
+  .speakers {
+    grid-column: 1;
+    grid-row: 2;
+    padding: calc(var(--base-size-48) + var(--base-size-2)) var(--base-size-60) var(--base-size-60);
+  }
+
+  .formColumn {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+
+  .footer {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+    padding: var(--base-size-40) var(--base-size-60);
+    border-block-end: 0;
+  }
+
+  .eventCard.eventCard {
+    padding: calc(var(--base-size-64) - var(--base-size-8)) var(--base-size-40)
+      calc(var(--base-size-64) - var(--base-size-8) + var(--base-size-4));
+  }
+}
+
+@media screen and (min-width: 80rem) {
+  .body {
+    padding-inline-end: var(--base-size-80);
+  }
+
+  .eventCard.eventCard {
+    padding-inline: var(--base-size-60);
+  }
+}

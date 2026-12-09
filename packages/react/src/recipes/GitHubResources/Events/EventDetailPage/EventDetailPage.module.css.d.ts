@@ -1,0 +1,33 @@
+declare const styles: {
+  readonly "body": string;
+  readonly "centeredHero": string;
+  readonly "container": string;
+  readonly "content": string;
+  readonly "eventCard": string;
+  readonly "eventCardDescription": string;
+  readonly "eventCardHeading": string;
+  readonly "eventCardTokens": string;
+  readonly "footer": string;
+  readonly "formColumn": string;
+  readonly "hero": string;
+  readonly "heroButton": string;
+  readonly "heroHeading": string;
+  readonly "heroImage": string;
+  readonly "heroLabel": string;
+  readonly "imageHero": string;
+  readonly "jumpToFormGroup": string;
+  readonly "lead": string;
+  readonly "metadata": string;
+  readonly "metadataItem": string;
+  readonly "metadataLarge": string;
+  readonly "metadataText": string;
+  readonly "page": string;
+  readonly "prose": string;
+  readonly "speaker": string;
+  readonly "speakerDetails": string;
+  readonly "speakerList": string;
+  readonly "speakers": string;
+  readonly "webinarFormGroup": string;
+};
+export = styles;
+

@@ -36,9 +36,18 @@
 }
 
 .GridlineGroup__item {
+  /* Square, flush Card focus outlines that follow the gridlines. */
+  --brand-Card-focus-borderRadius: 0;
+  --brand-Card-minimal-focus-offset: 0;
+
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* Keeps a focused item's outline above neighbouring gridlines. */
+.GridlineGroup__item:focus-within {
+  z-index: 1;
 }
 
 .GridlineGroup__content {

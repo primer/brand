@@ -144,7 +144,7 @@
   }
 }
 
-@media screen and (min-width: 64rem) {
+@media screen and (min-width: 63.25rem) {
   .filterBar {
     display: none;
   }
@@ -155,10 +155,11 @@
   }
 
   .filterForm {
-    position: sticky;
     inset-block-start: var(--base-size-24);
-    max-block-size: calc(100dvh - var(--base-size-48));
-    overflow-y: auto;
+  }
+
+  .stickyFilterForm {
+    position: sticky;
   }
 }
 

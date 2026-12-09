@@ -32,7 +32,11 @@ describe('ResourceFilters', () => {
   })
 
   beforeEach(() => {
-    jest.mocked(useWindowSize).mockReturnValue({width: 390})
+    jest.mocked(useWindowSize).mockReturnValue({isLarge: false})
+  })
+
+  afterEach(() => {
+    jest.restoreAllMocks()
   })
 
   afterAll(() => {
@@ -95,7 +99,7 @@ describe('ResourceFilters', () => {
       appliedFilters: {types: ['ebook'], topics: ['ai']},
     },
   ])('preserves $name drafts across unrelated wide-screen renders', ({groups, appliedFilters}) => {
-    jest.mocked(useWindowSize).mockReturnValue({width: 1280})
+    jest.mocked(useWindowSize).mockReturnValue({isLarge: true})
     const onApply = jest.fn()
     const props = {groups, appliedFilters, labels, onApply}
     const {getByRole, rerender} = render(<ResourceFilters {...props} />)
@@ -114,7 +118,7 @@ describe('ResourceFilters', () => {
   })
 
   it('does not discard a wide-screen draft when applied selections are reordered', () => {
-    jest.mocked(useWindowSize).mockReturnValue({width: 1280})
+    jest.mocked(useWindowSize).mockReturnValue({isLarge: true})
     const props = {
       groups: [topicGroup],
       appliedFilters: {topics: ['ai', 'cloud']},
@@ -134,12 +138,38 @@ describe('ResourceFilters', () => {
     const {dialog, getByRole, props, rerender} = renderFilters()
     fireEvent.click(within(dialog).getByRole('checkbox', {name: 'Cloud'}))
 
-    jest.mocked(useWindowSize).mockReturnValue({width: 1280})
+    jest.mocked(useWindowSize).mockReturnValue({isLarge: true})
     await act(async () => rerender(<ResourceFilters {...props} />))
 
     const panel = getByRole('complementary', {name: 'Filters'})
     expect(within(panel).getByRole('checkbox', {name: 'AI'})).toBeChecked()
     expect(within(panel).getByRole('checkbox', {name: 'Cloud'})).not.toBeChecked()
+  })
+
+  it('resyncs a narrow-screen draft when the applied selections change outside the form', () => {
+    const {dialog, props, rerender} = renderFilters()
+    expect(within(dialog).getByRole('checkbox', {name: 'AI'})).toBeChecked()
+
+    rerender(<ResourceFilters {...props} appliedFilters={{topics: []}} />)
+
+    expect(within(dialog).getByRole('checkbox', {name: 'AI'})).not.toBeChecked()
+  })
+
+  it.each([
+    ['fits', 800, true],
+    ['does not fit', 500, false],
+  ])('only sticks the wide-screen form when it %s the viewport', async (_name, viewportHeight, isSticky) => {
+    jest.mocked(useWindowSize).mockReturnValue({isLarge: true})
+    jest.spyOn(document.documentElement, 'clientHeight', 'get').mockReturnValue(viewportHeight)
+    jest.spyOn(HTMLFormElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 300, 600))
+
+    const {container} = render(
+      <ResourceFilters groups={[topicGroup]} appliedFilters={{topics: ['ai']}} labels={labels} onApply={jest.fn()} />,
+    )
+
+    await act(async () => {})
+    const form = container.querySelector('form')
+    expect(form?.classList.contains('stickyFilterForm')).toBe(isSticky)
   })
 
   it.each<ResourceFilterValues>([{}, {types: ['ebook']}])(
@@ -156,7 +186,7 @@ describe('ResourceFilters', () => {
       expect(within(dialog).getByRole('checkbox', {name: 'Cloud'})).not.toBeChecked()
       expect(within(dialog).getByRole('checkbox', {name: 'Ebook'})).toHaveProperty('checked', 'types' in appliedFilters)
       fireEvent.click(within(dialog).getByRole('checkbox', {name: 'AI'}))
-      jest.mocked(useWindowSize).mockReturnValue({width: 1280})
+      jest.mocked(useWindowSize).mockReturnValue({isLarge: true})
       await act(async () => rerender(<ResourceFilters {...props} />))
 
       const panel = getByRole('complementary', {name: 'Filters'})
@@ -228,6 +258,33 @@ describe('ResourceFilters', () => {
     expect(dialog).not.toHaveAttribute('open')
     expect(toggle).toHaveFocus()
   })
+
+  it.each(['animation ends', 'viewport widens'])(
+    'applies once the modal stops blocking the results (%s)',
+    async reason => {
+      const {dialog, onApply, props, rerender} = renderFilters()
+      let finishAnimation: () => void = () => {}
+      const finished = new Promise<void>(resolve => {
+        finishAnimation = resolve
+      })
+      dialog.getAnimations = jest.fn().mockReturnValue([{finished}])
+
+      fireEvent.click(within(dialog).getByRole('checkbox', {name: 'Cloud'}))
+      fireEvent.click(within(dialog).getByRole('button', {name: 'Apply'}))
+      expect(dialog).toHaveAttribute('open')
+      expect(onApply).not.toHaveBeenCalled()
+
+      if (reason === 'viewport widens') {
+        jest.mocked(useWindowSize).mockReturnValue({isLarge: true})
+        rerender(<ResourceFilters {...props} />)
+      }
+      await act(async () => finishAnimation())
+
+      expect(dialog).not.toHaveAttribute('open')
+      expect(onApply).toHaveBeenCalledTimes(1)
+      expect(onApply).toHaveBeenCalledWith({topics: ['ai', 'cloud']})
+    },
+  )
 
   it('discards a native-cancelled draft after the closing animation', async () => {
     const {dialog, toggle, onApply} = renderFilters()

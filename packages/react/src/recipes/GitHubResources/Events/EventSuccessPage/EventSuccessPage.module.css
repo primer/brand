@@ -1,0 +1,152 @@
+/* Keep component-specific dark-mode smoothing from overriding the Resources page treatment. */
+.page,
+.page * {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+.page {
+  font-family: var(--brand-body-fontFamily);
+}
+
+.heroSurface {
+  max-inline-size: var(--brand-Section-container-maxWidth);
+  margin-inline: auto;
+}
+
+.hero {
+  --brand-Hero-eyebrow-marginBlockEnd: var(--base-size-16);
+}
+
+/* Match the success page's section padding and gridlines. */
+.hero > div {
+  padding: calc(var(--base-size-64) - var(--base-size-8)) var(--base-size-20);
+  max-inline-size: none;
+  border-inline: 0;
+}
+
+.hero h1 {
+  /* TODO: Hero has no token for the design's content width. */
+  max-inline-size: 640px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Hero's inline transition timings remain after its animation classes are removed. */
+  .hero * {
+    transition-property: none;
+  }
+}
+
+/* Event details (date, time, location) separated by dividers. */
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--base-size-12);
+  margin: 0;
+  padding: var(--base-size-12) 0;
+  list-style: none;
+}
+
+.metadataItem {
+  padding-inline-end: var(--base-size-12);
+  border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  /* Trims the line box so the dividers match the text height, as in the design. */
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  white-space: nowrap;
+}
+
+.metadataItem:last-child {
+  border-inline-end: 0;
+}
+
+/* The bolder hero variant. */
+.metadataLarge {
+  gap: var(--base-size-16);
+}
+
+.metadataLarge .metadataItem {
+  padding-inline-end: var(--base-size-16);
+  border-inline-end-color: var(--brand-color-border-default);
+}
+
+.metadataLarge .metadataItem:last-child {
+  padding-inline-end: var(--base-size-12);
+}
+
+.hero .metadata {
+  justify-content: center;
+  margin-block-start: var(--base-size-16);
+}
+
+.hero .heroActions {
+  padding-block-start: var(--base-size-12);
+  margin-block-start: var(--base-size-16);
+}
+
+/* Event cards put the title first, then the details and image. The doubled class beats Card's own single-class
+   layout, whatever the stylesheet order. */
+.eventCard.eventCard {
+  /* TODO: Replace with a shared ratio when one exists. Asset generator speaker cards and landscapes are 40:21 and
+     carry text close to the edges, so the slot matches them instead of the design's 312 / 178. */
+  --brand-image-aspectRatio: 40 / 21;
+  --Card-grid-template-rows: auto auto auto 1fr auto;
+
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'heading'
+    'tokens'
+    'image'
+    'description'
+    'action';
+  padding: var(--base-size-32) var(--base-size-20) calc(var(--base-size-32) + var(--base-size-4));
+}
+
+.eventCard .eventCardHeading {
+  margin-block-end: var(--base-size-16);
+}
+
+.eventCard .eventCardTokens {
+  margin-block-end: var(--base-size-16);
+}
+
+/* The wrapper is Card.Image's first-child grid item. */
+.eventCard > :first-child {
+  margin-block-end: var(--base-size-16);
+  padding-block: var(--base-size-12);
+}
+
+.eventCard .eventCardDescription {
+  /* The design's 16px gap plus the 12px above the link. */
+  margin-block-end: calc(var(--base-size-16) + var(--base-size-12));
+  /* TODO: The design's 1.6 body line-height is not available in the shared text tokens. */
+  line-height: 1.6;
+}
+
+@media screen and (min-width: 63.25rem) {
+  .heroSurface {
+    inline-size: calc(100% - var(--base-size-80));
+  }
+
+  .hero > div {
+    /* The wrapper's bottom rule is inside the design frame, so the frame loses 1px of padding. */
+    padding-block: var(--base-size-88) calc(var(--base-size-88) - var(--brand-borderWidth-thin));
+    padding-inline: var(--base-size-60);
+    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  }
+
+  .eventCard.eventCard {
+    padding: calc(var(--base-size-64) - var(--base-size-8)) var(--base-size-40)
+      calc(var(--base-size-64) - var(--base-size-8) + var(--base-size-4));
+  }
+}
+
+@media screen and (min-width: 80rem) {
+  .heroSurface {
+    inline-size: 100%;
+  }
+
+  .eventCard.eventCard {
+    padding-inline: var(--base-size-60);
+  }
+}

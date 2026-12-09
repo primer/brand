@@ -7,43 +7,54 @@ import {test, expect} from '@playwright/test'
 
 // eslint-disable-next-line i18n-text/no-en
 test.describe('Visual Comparison: SeoCategoryIndex', () => {
-  test('SeoCategoryIndex / Light', async ({page}) => {
+  test('SeoCategoryIndex / Default', async ({page}) => {
     await page.goto(
       'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-seo-category-index--light&viewMode=story',
       {waitUntil: 'networkidle'},
     )
     await page.locator('body.sb-show-main').waitFor({state: 'visible'})
 
-    await page.waitForTimeout(3200)
+    await page.waitForTimeout(500)
+    await expect(page).toHaveScreenshot({fullPage: true})
+  })
+
+  test('SeoCategoryIndex / No results', async ({page}) => {
+    await page.goto(
+      'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-seo-category-index--no-results&viewMode=story',
+      {waitUntil: 'networkidle'},
+    )
+    await page.locator('body.sb-show-main').waitFor({state: 'visible'})
+
+    await page.waitForTimeout(500)
     await expect(page).toHaveScreenshot({fullPage: true})
   })
 
   // eslint-disable-next-line i18n-text/no-en
-  test.describe('Mobile viewport test for Narrow Light', () => {
+  test.describe('Mobile viewport test for Narrow', () => {
     test.use({viewport: {width: 360, height: 800}})
-    test('SeoCategoryIndex / Narrow Light', async ({page}) => {
+    test('SeoCategoryIndex / Narrow', async ({page}) => {
       await page.goto(
         'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-seo-category-index--narrow-light&viewMode=story',
         {waitUntil: 'networkidle'},
       )
       await page.locator('body.sb-show-main').waitFor({state: 'visible'})
 
-      await page.waitForTimeout(3200)
+      await page.waitForTimeout(500)
       await expect(page).toHaveScreenshot({fullPage: true})
     })
   })
 
   // eslint-disable-next-line i18n-text/no-en
-  test.describe('Mobile viewport test for Narrow Filters Open', () => {
+  test.describe('Mobile viewport test for Narrow with filters open', () => {
     test.use({viewport: {width: 360, height: 800}})
-    test('SeoCategoryIndex / Narrow Filters Open', async ({page}) => {
+    test('SeoCategoryIndex / Narrow with filters open', async ({page}) => {
       await page.goto(
         'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-seo-category-index--narrow-filters-open&viewMode=story',
         {waitUntil: 'networkidle'},
       )
       await page.locator('body.sb-show-main').waitFor({state: 'visible'})
 
-      await page.waitForTimeout(3200)
+      await page.waitForTimeout(500)
       await expect(page).toHaveScreenshot({fullPage: true})
     })
   })
@@ -58,22 +69,22 @@ test.describe('Visual Comparison: SeoCategoryIndex', () => {
       )
       await page.locator('body.sb-show-main').waitFor({state: 'visible'})
 
-      await page.waitForTimeout(3200)
+      await page.waitForTimeout(500)
       await expect(page).toHaveScreenshot({fullPage: true})
     })
   })
 
   // eslint-disable-next-line i18n-text/no-en
-  test.describe('Tablet viewport test for Tablet Filters Open', () => {
+  test.describe('Tablet viewport test for Tablet with filters open', () => {
     test.use({viewport: {width: 834, height: 1112}})
-    test('SeoCategoryIndex / Tablet Filters Open', async ({page}) => {
+    test('SeoCategoryIndex / Tablet with filters open', async ({page}) => {
       await page.goto(
         'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-seo-category-index--tablet-filters-open&viewMode=story',
         {waitUntil: 'networkidle'},
       )
       await page.locator('body.sb-show-main').waitFor({state: 'visible'})
 
-      await page.waitForTimeout(3200)
+      await page.waitForTimeout(500)
       await expect(page).toHaveScreenshot({fullPage: true})
     })
   })

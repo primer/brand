@@ -1,0 +1,37 @@
+.noResults {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* AnimationProvider's wrapper has no className, so it stretches and centres the animated content here. Keeping the
+   animated element content-sized stops its slide-in offset from overflowing the region. */
+.noResults > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--base-size-64) var(--base-size-24);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--base-size-32);
+  text-align: center;
+}
+
+.icon {
+  display: block;
+  flex-shrink: 0;
+  color: var(--brand-color-text-default);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-size-12);
+  max-inline-size: 30rem;
+}

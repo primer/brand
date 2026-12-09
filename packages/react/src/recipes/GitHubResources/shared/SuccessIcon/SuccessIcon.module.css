@@ -1,0 +1,77 @@
+.successIcon {
+  padding-block-end: var(--base-size-8);
+}
+
+.successIconGraphic {
+  /* Avoid extra line-box space below the inline SVG. */
+  display: block;
+  inline-size: calc(var(--base-size-64) - var(--base-size-8));
+  block-size: calc(var(--base-size-64) - var(--base-size-8));
+}
+
+.maskDefinitions {
+  position: absolute;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Adapted from primer/octovisuals#28, offset to follow the hero entrance. */
+  .successIconGraphic path[stroke] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: successRingScale 800ms cubic-bezier(0.16, 1, 0.3, 1) 1000ms backwards;
+  }
+
+  .checkMaskStroke {
+    stroke-dasharray: 1;
+    animation: successCheckDraw 800ms cubic-bezier(0.16, 1, 0.3, 1) 1240ms both;
+  }
+
+  .successIconGraphic path:not([stroke]) {
+    /* The Octovisual's filled check is revealed by the stroke mask. */
+    mask: var(--success-check-mask);
+    animation: successCheckUnmask 1ms linear 2040ms forwards;
+  }
+}
+
+@keyframes successRingScale {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes successCheckDraw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes successCheckUnmask {
+  to {
+    mask-image: none;
+  }
+}
+
+@media screen and (min-width: 63.25rem) {
+  .successIcon {
+    padding-block-end: var(--base-size-4);
+  }
+
+  .successIconGraphic {
+    inline-size: var(--base-size-64);
+    block-size: var(--base-size-64);
+  }
+}

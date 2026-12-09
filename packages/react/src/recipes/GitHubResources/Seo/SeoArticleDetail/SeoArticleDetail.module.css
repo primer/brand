@@ -1,0 +1,298 @@
+/* Keep component-specific dark-mode smoothing from overriding the Resources page treatment. */
+.page,
+.page * {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+.container {
+  max-inline-size: var(--brand-Section-container-maxWidth);
+  margin-inline: auto;
+}
+
+/* Two classes are needed to replace the gridline Hero's own border. */
+.page .hero {
+  position: relative;
+  border-block-end: 0;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  border-block-end: var(--brand-borderWidth-thick) solid var(--base-color-scale-green-6);
+  pointer-events: none;
+}
+
+/* Long localized words must wrap on narrow screens. */
+.heroHeading {
+  overflow-wrap: anywhere;
+}
+
+/* Stacked art sits directly below the copy padding instead of Hero's 40px row gap, and the columns meet at the midline. */
+.hero > div {
+  --brand-Grid-spacing-row: 0;
+  --brand-Grid-spacing-column-gap: 0;
+}
+
+.date {
+  margin-block-start: var(--base-size-16);
+  letter-spacing: var(--brand-text-letterSpacing-200);
+}
+
+/* Centered hero: no artwork, the title and date sit in the middle of the gridlines. */
+.centeredHero > div {
+  padding: var(--base-size-40) var(--base-size-20);
+}
+
+.centeredHero > div > div:first-child > div {
+  padding: 0;
+}
+
+.centeredHero .heroHeading {
+  /* TODO: Hero has no token for the design's title width; this reproduces its line break before "as a". */
+  max-inline-size: 640px;
+}
+
+/* Image hero: the title and date sit beside the artwork, which runs to the edges of the gridlines. */
+.imageHero > div > div:first-child > div {
+  padding: var(--base-size-36) var(--base-size-20) var(--base-size-40);
+}
+
+.imageHero > div > div:last-child {
+  min-block-size: 0;
+  padding: 0;
+  border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+}
+
+.page .imageHero .heroImage {
+  aspect-ratio: 390 / 220;
+  block-size: auto;
+  inline-size: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  block-size: 0;
+}
+
+.featured {
+  display: none;
+}
+
+.body {
+  min-inline-size: 0;
+  padding: var(--base-size-48) var(--base-size-20) var(--base-size-60);
+}
+
+/* Keep a readable measure without shifting the copy away from the image hero's start edge. */
+.article {
+  /* TODO: No token matches the design's 660px article measure. */
+  inline-size: min(100%, 41.25rem);
+}
+
+.centeredArticle {
+  margin-inline: auto;
+}
+
+.lead {
+  font-weight: var(--brand-heading-weight-600);
+}
+
+.prose > :last-child {
+  margin-block-end: 0;
+}
+
+.prose table {
+  overflow-wrap: anywhere;
+}
+
+/* Keeps linked headings clear of the pinned table of contents bar. */
+.prose :is(h2, h3)[id] {
+  scroll-margin-block-start: var(--base-size-80);
+}
+
+.footer {
+  padding: var(--base-size-40) var(--base-size-20);
+  border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+}
+
+/* Blank gridline cells above and below the banner, closed by a full-bleed rule. */
+.cta {
+  padding-block: var(--base-size-40);
+  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+}
+
+.ctaDescription {
+  /* TODO: CTABanner has no token for the design's 576px description width. */
+  max-inline-size: 576px;
+}
+
+.card {
+  /* TODO: Replace with a shared ratio when one exists. Matches the 40:21 asset generator landscapes. */
+  --brand-image-aspectRatio: 40 / 21;
+
+  padding: var(--base-size-32) var(--base-size-20);
+  overflow-wrap: anywhere;
+}
+
+/* The gridline FAQ has no surface or top padding of its own, and its list is narrower than the default. */
+.page .faq {
+  --brand-FAQ-maxWidth-list: 776px;
+  --brand-FAQ-heading-marginBottom: var(--base-size-40);
+
+  padding-block: var(--base-size-40);
+  background-color: var(--brand-color-canvas-muted);
+}
+
+/* The design left-aligns the heading on narrow screens; the component only offers one alignment per instance. */
+@media screen and (width < 48rem) {
+  .page .faqHeading {
+    max-inline-size: none;
+    margin-inline: 0;
+    text-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Hero's inline transition timings remain after its animation classes are removed. */
+  .hero * {
+    transition-property: none;
+  }
+}
+
+/* Inset columns get gridline borders; narrow screens stay flush and unbordered. */
+@media screen and (min-width: 48rem) {
+  .container,
+  .hero > div,
+  .ctaBanner {
+    inline-size: calc(100% - var(--base-size-80));
+  }
+
+  .hero > div {
+    border-inline: 0;
+  }
+
+  .hero > div,
+  .content {
+    box-shadow: inset var(--brand-borderWidth-thin) 0 var(--brand-color-border-muted),
+      inset calc(-1 * var(--brand-borderWidth-thin)) 0 var(--brand-color-border-muted);
+  }
+
+  .ctaBanner > div {
+    /* CTABanner's gridline box is capped at 534px below the large breakpoint. */
+    max-inline-size: none;
+  }
+
+  .page .faq {
+    padding-block: var(--base-size-64) var(--base-size-48);
+  }
+}
+
+/* Tablet: the pinned bar spans the viewport rather than the inset column. */
+@media screen and (min-width: 48rem) and (width < 63.25rem) {
+  .sidebar .toc {
+    inset-inline: calc(-1 * var(--base-size-40));
+  }
+}
+
+@media screen and (min-width: 63.25rem) {
+  .centeredHero > div {
+    padding: var(--base-size-64) var(--base-size-60);
+  }
+
+  .imageHero > div > div:first-child > div {
+    padding: var(--base-size-60);
+  }
+
+  .imageHero > div > div:last-child {
+    border-block-start: 0;
+  }
+
+  .imageHero .date {
+    margin-block-start: auto;
+  }
+
+  .page .imageHero .heroImage {
+    aspect-ratio: 646 / 438;
+  }
+
+  .content {
+    display: grid;
+    /* TODO: Replace the design's sidebar proportion when a shared page-layout token exists. */
+    grid-template-columns: minmax(0, 827fr) minmax(0, 469fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .sidebar {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    block-size: auto;
+    padding: var(--base-size-60);
+  }
+
+  .sidebarContent {
+    inset-block-start: var(--base-size-24);
+  }
+
+  .stickySidebar {
+    position: sticky;
+  }
+
+  .featured {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--base-size-16);
+    margin-block-start: var(--base-size-40);
+    padding-block-start: var(--base-size-40);
+    border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  }
+
+  .featuredLabel {
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .body {
+    grid-column: 1;
+    grid-row: 1;
+    padding: var(--base-size-60);
+  }
+
+  .footer {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: var(--base-size-40) var(--base-size-60);
+  }
+
+  .cta {
+    padding-block: var(--base-size-88);
+  }
+
+  .card {
+    padding: calc(var(--base-size-64) - var(--base-size-8)) var(--base-size-40);
+  }
+
+  .page .faq {
+    --brand-FAQ-heading-marginBottom: var(--base-size-60);
+
+    padding-block: var(--base-size-88) var(--base-size-80);
+  }
+}
+
+@media screen and (min-width: 80rem) {
+  .ctaBanner {
+    inline-size: 100%;
+  }
+
+  .card {
+    padding-inline: var(--base-size-60);
+  }
+}

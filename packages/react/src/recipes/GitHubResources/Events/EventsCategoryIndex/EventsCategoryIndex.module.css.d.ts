@@ -1,0 +1,31 @@
+declare const styles: {
+  readonly "collection": string;
+  readonly "container": string;
+  readonly "eventCard": string;
+  readonly "eventCardDescription": string;
+  readonly "eventCardHeading": string;
+  readonly "eventCardTokens": string;
+  readonly "featured": string;
+  readonly "featuredContent": string;
+  readonly "featuredDescription": string;
+  readonly "featuredHeading": string;
+  readonly "featuredImage": string;
+  readonly "featuredLink": string;
+  readonly "featuredMetadata": string;
+  readonly "featuredText": string;
+  readonly "hero": string;
+  readonly "heroDescription": string;
+  readonly "heroEyebrow": string;
+  readonly "heroFrame": string;
+  readonly "heroHeading": string;
+  readonly "metadata": string;
+  readonly "metadataItem": string;
+  readonly "navigation": string;
+  readonly "navigationInner": string;
+  readonly "page": string;
+  readonly "results": string;
+  readonly "resultsGroup": string;
+  readonly "topicsMenu": string;
+};
+export = styles;
+

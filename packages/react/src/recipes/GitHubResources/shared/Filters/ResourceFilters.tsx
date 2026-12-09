@@ -3,6 +3,7 @@ import {FilterIcon, TriangleDownIcon, TriangleUpIcon} from '@primer/octicons-rea
 import {clsx} from 'clsx'
 
 import {Button, Checkbox, CheckboxGroup, FormControl, Heading, Stack, Text, useWindowSize} from '../../../..'
+import {useStickySidebar} from '../useStickySidebar'
 import styles from './ResourceFilters.module.css'
 
 export type ResourceFilterValues = Record<string, string[]>
@@ -56,6 +57,7 @@ export function ResourceFilters({
     ...appliedFilters,
     ...initialDraftFilters,
   }))
+  const [pendingFilters, setPendingFilters] = useState<ResourceFilterValues | null>(null)
   const filtersHeadingId = useId()
   const filtersDialogRef = useRef<HTMLDialogElement>(null)
   const filtersBarRef = useRef<HTMLDivElement>(null)
@@ -64,8 +66,8 @@ export function ResourceFilters({
   const closingRef = useRef<symbol | null>(null)
   const previousAppliedFiltersRef = useRef(appliedFilters)
   const wasWideRef = useRef(false)
-  const {width} = useWindowSize()
-  const isWide = width !== undefined && width >= 1024
+  const {isLarge: isWide = false} = useWindowSize()
+  const {ref: filterFormRef, fitsViewport: filterFormFitsViewport} = useStickySidebar<HTMLFormElement>(isWide)
 
   useEffect(() => {
     const previousAppliedFilters = previousAppliedFiltersRef.current
@@ -80,9 +82,12 @@ export function ResourceFilters({
         )
       })
 
+    // Applied filters can also change outside the form (e.g. a "no results" reset), so keep the draft in sync.
+    if (appliedFiltersChanged || (isWide && !wasWideRef.current)) {
+      setDraftFilters({...emptyFilters, ...appliedFilters})
+    }
     if (isWide && (!wasWideRef.current || appliedFiltersChanged)) {
       setIsFiltersOpen(false)
-      setDraftFilters({...emptyFilters, ...appliedFilters})
     }
     previousAppliedFiltersRef.current = appliedFilters
     wasWideRef.current = isWide
@@ -113,6 +118,14 @@ export function ResourceFilters({
       document.body.style.paddingInlineEnd = previousPadding
     }
   }, [isFiltersOpen, isWide])
+
+  useEffect(() => {
+    // The results live region is inert while the modal is open.
+    if (pendingFilters && (!isFiltersOpen || isWide)) {
+      setPendingFilters(null)
+      onApply(pendingFilters)
+    }
+  }, [isFiltersOpen, isWide, onApply, pendingFilters])
 
   const handleFilterChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (closingRef.current) return
@@ -153,9 +166,11 @@ export function ResourceFilters({
   const handleApply = (event: React.FormEvent) => {
     event.preventDefault()
     if (closingRef.current) return
-    onApply(draftFilters)
-    if (isFiltersOpen) {
+    if (filtersDialogRef.current?.open) {
+      setPendingFilters(draftFilters)
       closeFilters()
+    } else {
+      onApply(draftFilters)
     }
   }
 
@@ -211,7 +226,11 @@ export function ResourceFilters({
   }
 
   const filterForm = (
-    <form className={styles.filterForm} onSubmit={handleApply}>
+    <form
+      ref={filterFormRef}
+      className={clsx(styles.filterForm, filterFormFitsViewport && styles.stickyFilterForm)}
+      onSubmit={handleApply}
+    >
       <Stack gap={32} padding="none">
         {groups.map(group => (
           <CheckboxGroup key={group.key} className={styles.filterGroup}>

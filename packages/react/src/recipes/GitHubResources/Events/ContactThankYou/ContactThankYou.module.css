@@ -1,0 +1,159 @@
+/* Keep component-specific dark-mode smoothing from overriding the Resources page treatment. */
+.page,
+.page * {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+.page {
+  font-family: var(--brand-body-fontFamily);
+}
+
+.heroSurface {
+  max-inline-size: var(--brand-Section-container-maxWidth);
+  margin-inline: auto;
+}
+
+.hero {
+  --brand-Hero-eyebrow-marginBlockEnd: var(--base-size-16);
+}
+
+/* Match the page's section padding and gridlines. */
+.hero > div {
+  padding: var(--base-size-40) var(--base-size-20);
+  max-inline-size: none;
+  border-inline: 0;
+}
+
+.hero h1 {
+  /* TODO: Hero has no token for the design's 776px content width. */
+  max-inline-size: 776px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Hero's inline transition timings remain after its animation classes are removed. */
+  .hero * {
+    transition-property: none;
+  }
+}
+
+.hero .confirmation {
+  /* TODO: Hero has no token for the design's 576px description width. */
+  max-inline-size: 576px;
+  padding-block-start: var(--base-size-2);
+  margin-block: var(--base-size-16) 0;
+  /* TODO: Figma rounds 16px body copy's 1.6 line-height to 26px; Text currently uses 24px. */
+  line-height: 1.625;
+}
+
+/* Inset shadows mirror Figma's inside strokes, so gridlines don't shift the card content. */
+.pillarsFrame {
+  box-shadow: inset 0 var(--brand-borderWidth-thin) 0 var(--brand-color-border-muted),
+    inset 0 calc(var(--brand-borderWidth-thin) * -1) 0 var(--brand-color-border-muted);
+  margin-block-end: var(--base-size-40);
+}
+
+.pillarsContainer {
+  inline-size: calc(100% - var(--base-size-40));
+  max-inline-size: var(--brand-Section-container-maxWidth);
+  margin-inline: auto;
+}
+
+.pillar.pillar {
+  padding: var(--base-size-32) var(--base-size-20);
+}
+
+.pillar .pillarIcon {
+  /* TODO: The design's narrow tile uses a 28px glyph, which Pillar.Icon's fixed 32px size can't express. */
+  inline-size: var(--base-size-28);
+  block-size: var(--base-size-28);
+  margin-block-end: var(--base-size-32);
+}
+
+.pillar .pillarHeading {
+  /* TODO: Pillar.Heading has no 22px size; the design's title uses 22px medium. */
+  margin-block-end: var(--base-size-12);
+  max-inline-size: 360px;
+}
+
+/* Pillar.Description's bottom margin selector is :not()-based, so the repeated classes match its specificity. */
+.pillar.pillar .pillarDescription.pillarDescription {
+  max-inline-size: 360px;
+  margin-block-end: 0;
+  /* TODO: The design's 1.6 body line-height is not available in the shared text tokens. */
+  line-height: 1.6;
+}
+
+.cta {
+  margin-block-end: var(--base-size-40);
+}
+
+.ctaDescription {
+  /* TODO: CTABanner has no token for the design's 576px description width. */
+  max-inline-size: 576px;
+}
+
+@media screen and (min-width: 48rem) {
+  .hero > div {
+    padding-block: var(--base-size-64);
+  }
+
+  .ctaBanner {
+    inline-size: calc(100% - var(--base-size-80));
+  }
+
+  .ctaBanner > div {
+    /* CTABanner's gridline box is capped at 534px below the large breakpoint. */
+    max-inline-size: none;
+  }
+
+  .pillar .pillarIcon {
+    inline-size: var(--base-size-32);
+    block-size: var(--base-size-32);
+  }
+
+  .pillarsContainer {
+    inline-size: calc(100% - var(--base-size-80));
+  }
+}
+
+@media screen and (min-width: 63.25rem) {
+  .heroSurface {
+    inline-size: calc(100% - var(--base-size-80));
+  }
+
+  .hero > div {
+    /* The pillars frame's top rule is inside the design frame, so the hero loses 1px of padding. */
+    padding-block: var(--base-size-64) calc(var(--base-size-64) - var(--brand-borderWidth-thin));
+    padding-inline: var(--base-size-60);
+    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  }
+
+  .pillarsFrame {
+    margin-block-end: var(--base-size-80);
+  }
+
+  .pillar.pillar {
+    padding: calc(var(--base-size-64) - var(--base-size-8)) var(--base-size-40);
+  }
+
+  .pillar .pillarIcon {
+    margin-block-end: var(--base-size-48);
+  }
+
+  .cta {
+    margin-block-end: var(--base-size-96);
+  }
+}
+
+@media screen and (min-width: 80rem) {
+  .heroSurface,
+  .pillarsContainer,
+  .ctaBanner {
+    inline-size: 100%;
+  }
+
+  .pillar.pillar {
+    padding-inline: var(--base-size-60);
+  }
+}
