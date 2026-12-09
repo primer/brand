@@ -323,10 +323,13 @@ export const EventsAndWebinars: Story = {
                 className={styles.results}
               >
                 <div role="status" className="visually-hidden">
-                  {resultsRevision > 0 &&
-                    (resultCount
-                      ? t('GitHubResources:resultsCount', {count: resultCount})
-                      : t('GitHubResources:noResultsHeading'))}
+                  {resultsRevision > 0 && (
+                    <span key={resultsRevision}>
+                      {resultCount
+                        ? t('GitHubResources:resultsCount', {count: resultCount})
+                        : t('GitHubResources:noResultsHeading')}
+                    </span>
+                  )}
                 </div>
                 {showEmptyState || (visibleEvents.length === 0 && !isFeaturedEventVisible) ? (
                   <ResourceNoResults

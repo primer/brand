@@ -262,10 +262,13 @@ export const Light: Story = {
                 className={styles.results}
               >
                 <div role="status" className="visually-hidden">
-                  {resultsRevision > 0 &&
-                    (filteredArticles.length
-                      ? t('GitHubResources:resultsCount', {count: filteredArticles.length})
-                      : t('GitHubResources:noResultsHeading'))}
+                  {resultsRevision > 0 && (
+                    <span key={resultsRevision}>
+                      {filteredArticles.length
+                        ? t('GitHubResources:resultsCount', {count: filteredArticles.length})
+                        : t('GitHubResources:noResultsHeading')}
+                    </span>
+                  )}
                 </div>
                 {showEmptyState || visibleArticles.length === 0 ? (
                   <ResourceNoResults

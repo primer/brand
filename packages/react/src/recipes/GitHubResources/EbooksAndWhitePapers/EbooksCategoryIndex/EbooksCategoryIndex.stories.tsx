@@ -223,10 +223,13 @@ export const EbooksAndWhitepapers: Story = {
               />
               <div ref={resultsRef} tabIndex={-1} role="region" aria-label={t('results')} className={styles.results}>
                 <div role="status" className="visually-hidden">
-                  {resultsRevision > 0 &&
-                    (filteredResources.length
-                      ? t('resultsCount', {count: filteredResources.length})
-                      : t('noResultsHeading'))}
+                  {resultsRevision > 0 && (
+                    <span key={resultsRevision}>
+                      {filteredResources.length
+                        ? t('resultsCount', {count: filteredResources.length})
+                        : t('noResultsHeading')}
+                    </span>
+                  )}
                 </div>
                 {showEmptyState || visibleResources.length === 0 ? (
                   <ResourceNoResults
