@@ -73,7 +73,7 @@
   margin-block-end: var(--base-size-16);
   padding-inline: var(--brand-pricing-options-item-padding-inline, 0px);
   padding-block-end: var(--base-size-16);
-  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
 @media (min-width: 63.25rem) {
@@ -105,7 +105,7 @@
   .PricingOptions--layout-default .PricingOptions__label-cell {
     margin-inline: calc(var(--brand-PricingOptions-item-gap) / 2 * -1);
     padding-inline: calc(var(--brand-PricingOptions-item-gap) / 2);
-    border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 
   .PricingOptions--layout-default .PricingOptions__item:first-child .PricingOptions__label-cell {
@@ -123,14 +123,14 @@
   .PricingOptions--layout-default.PricingOptions--has-gridlines
     .PricingOptions__item:first-child
     .PricingOptions__label-cell {
-    border-inline-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-inline-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 
   .PricingOptions--layout-default .PricingOptions__item--has-label:last-child .PricingOptions__label-cell,
   .PricingOptions--layout-default.PricingOptions--has-gridlines
     .PricingOptions__item:last-child
     .PricingOptions__label-cell {
-    border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 
   /* Keep empty cells in the label row without highlighting their item */
@@ -147,7 +147,7 @@
     inset-block: 0;
     inset-inline-start: 0;
     width: var(--brand-borderWidth-thin);
-    background-color: var(--brand-color-border-subtle);
+    background-color: var(--brand-color-border-muted);
   }
 
   /* ---- Cards layout labels ---- */
@@ -155,11 +155,11 @@
   .PricingOptions--layout-cards .PricingOptions__label-cell {
     margin-inline: calc(var(--brand-pricing-options-item-padding-inline) * -1);
     padding-inline: var(--base-size-28);
-    border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 
   .PricingOptions--layout-cards.PricingOptions--appearance-gradient .PricingOptions__label-cell {
-    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 
   .PricingOptions--layout-cards .PricingOptions__label-cell--empty {
@@ -182,7 +182,7 @@
 }
 
 .PricingOptions--layout-default.PricingOptions--appearance-solid {
-  border: solid 1px var(--brand-color-border-subtle);
+  border: solid 1px var(--brand-color-border-muted);
   border-block-start: 0;
   background-color: transparent;
 }
@@ -202,7 +202,7 @@
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  border: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  border: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
 .PricingOptions--layout-cards.PricingOptions--appearance-gradient .PricingOptions__item::before {
@@ -235,15 +235,15 @@
     inset-inline: calc(var(--brand-pricing-options-container-padding-inline) * -1);
     pointer-events: none;
     border: 0;
-    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
-    border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+    border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
     z-index: 2;
   }
 
   .PricingOptions--layout-default:not(.PricingOptions--has-labels)::before {
     grid-row-start: 1;
     inset-block-start: 0;
-    border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 }
 
@@ -269,7 +269,7 @@
 
   .PricingOptions--layout-default.PricingOptions--appearance-solid .PricingOptions__item {
     background-color: transparent;
-    border: solid var(--brand-borderWidth-thin) var(--brand-color-border-subtle);
+    border: solid var(--brand-borderWidth-thin) var(--brand-color-border-muted);
   }
 
   .PricingOptions--layout-default.PricingOptions--appearance-solid .PricingOptions__item--has-label {
@@ -293,7 +293,7 @@
     content: '';
     inset: 0;
     pointer-events: none;
-    border: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 }
 
@@ -348,7 +348,7 @@
     inset-inline: 0;
     inset-block: 0;
     width: var(--brand-borderWidth-thin);
-    background-color: var(--brand-color-border-subtle);
+    background-color: var(--brand-color-border-muted);
     margin-inline-start: calc(var(--brand-PricingOptions-item-gap) / 2 * -1);
   }
 
@@ -382,7 +382,7 @@
 
 .PricingOptions--layout-cards.PricingOptions--appearance-solid .PricingOptions__item {
   background-color: var(--brand-PricingOptions-item-bgColor-solid);
-  border: solid var(--brand-borderWidth-thin) var(--brand-color-border-subtle);
+  border: solid var(--brand-borderWidth-thin) var(--brand-color-border-muted);
 }
 
 /* ---------------------------------------------------------- */
@@ -717,7 +717,7 @@
   inset-inline-start: calc(var(--brand-pricing-options-item-padding-inline, 0px) * -1);
   inset-inline-end: calc(var(--brand-pricing-options-item-padding-inline, 0px) * -1);
   height: var(--brand-borderWidth-thin);
-  background-color: var(--brand-color-border-subtle);
+  background-color: var(--brand-color-border-muted);
 }
 
 /* Default layout: extend dividers into column gap */

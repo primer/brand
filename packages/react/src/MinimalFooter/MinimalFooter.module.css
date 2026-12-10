@@ -52,7 +52,7 @@
 .MinimalFooter__top {
   padding-top: var(--base-size-48);
   padding-bottom: var(--base-size-32);
-  border-bottom: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  border-bottom: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
 .MinimalFooter__top-row {
@@ -138,7 +138,7 @@
 }
 
 .MinimalFooter__section--center + .MinimalFooter__section--bottom {
-  border-top: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  border-top: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
 /**
