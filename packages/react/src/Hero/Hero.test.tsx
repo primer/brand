@@ -54,6 +54,18 @@ describe('Hero', () => {
     expect(secondaryActionElement).toBeInTheDocument()
   })
 
+  it('keeps the default heading class when a custom className is passed', () => {
+    const {getByRole} = render(
+      <Hero>
+        <Hero.Heading className="custom-class">{mockHeading}</Hero.Heading>
+      </Hero>,
+    )
+    const heading = getByRole('heading', {level: 1})
+
+    expect(heading).toHaveClass('Hero-heading')
+    expect(heading).toHaveClass('custom-class')
+  })
+
   it('renders without secondary action', () => {
     const {queryAllByRole} = render(
       <Hero>

@@ -64,7 +64,7 @@ import {FeatureComparisonTable} from '@primer/react-brand'
 
 ### Row descriptions
 
-Use `FeatureComparisonTable.RowDescription` to add context beneath a feature name. Descriptions can include links and emphasis.
+Use `FeatureComparisonTable.RowDescription` to add context beneath a feature name. Descriptions are collapsed by default. Descriptions can include links and emphasis.
 
 ```jsx live
 <FeatureComparisonTable>
@@ -93,9 +93,20 @@ Use `FeatureComparisonTable.RowDescription` to add context beneath a feature nam
 
 ### FeatureComparisonTable <Label>Required</Label>
 
-| Name       | Type                                                                                        | Default | required | Description                            |
-| :--------- | :------------------------------------------------------------------------------------------ | :-----: | :------: | :------------------------------------- |
-| `children` | `FeatureComparisonTable.Heading, FeatureComparisonTable.Item, FeatureComparisonTable.Group` |         |  `true`  | Table title, plans, and feature groups |
+| Name       | Type                                                                                        | Default | required | Description                                        |
+| :--------- | :------------------------------------------------------------------------------------------ | :-----: | :------: | :------------------------------------------------- |
+| `children` | `FeatureComparisonTable.Heading, FeatureComparisonTable.Item, FeatureComparisonTable.Group` |         |  `true`  | Table title, plans, and feature groups             |
+| `labels`   | `FeatureComparisonTableProps['labels']`                                                     |  `{}`   | `false`  | Override generated labels. See the `labels` table. |
+
+### `labels`
+
+| Name                | Type     | Default                   | Description                                              |
+| :------------------ | :------- | :------------------------ | :------------------------------------------------------- |
+| `collapseAllGroups` | `string` | `'Collapse all features'` | Label for the control that collapses all feature groups. |
+| `expandAllGroups`   | `string` | `'Expand all features'`   | Label for the control that expands all feature groups.   |
+| `featureColumn`     | `string` | `'Feature'`               | Heading for the feature column.                          |
+| `showDescription`   | `string` | `'Show description'`      | Accessible label for a collapsed row description.        |
+| `hideDescription`   | `string` | `'Hide description'`      | Accessible label for an expanded row description.        |
 
 ### FeatureComparisonTable.Item <Label>Required</Label>
 

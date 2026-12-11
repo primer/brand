@@ -2,16 +2,6 @@
   font-family: var(--brand-body-fontFamily);
 }
 
-.navigationInner {
-  margin-inline: auto;
-  inline-size: calc(100% - var(--base-size-32));
-  max-inline-size: var(--brand-Section-container-maxWidth);
-}
-
-.backLink {
-  min-block-size: calc(var(--base-size-60) - var(--base-size-2));
-}
-
 .heroSurface {
   max-inline-size: var(--brand-Section-container-maxWidth);
   margin-inline: auto;
@@ -183,16 +173,6 @@
 @media screen and (min-width: 63.25rem) {
   .heroSurface {
     inline-size: calc(100% - var(--base-size-80));
-  }
-
-  .navigationInner {
-    inline-size: calc(100% - var(--base-size-80));
-    padding-inline: var(--base-size-24);
-  }
-
-  .backLink {
-    padding-inline-end: var(--base-size-24);
-    border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 
   .hero > div {

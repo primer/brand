@@ -10,7 +10,7 @@ export type HeroHeadingProps = Omit<HeadingProps, 'as'> & {
 }
 
 export const HeroHeading = forwardRef<HTMLHeadingElement, HeroHeadingProps>(
-  ({children, fullWidth = false, size = '1', ...rest}: PropsWithChildren<HeroHeadingProps>, ref) => {
+  ({children, className, fullWidth = false, size = '1', ...rest}: PropsWithChildren<HeroHeadingProps>, ref) => {
     const {hasInlineMedia, variant: heroVariant, enableAnimation} = useHeroContext()
     const isGridlineVariant = heroVariant === 'gridline' || heroVariant === 'gridline-expressive'
 
@@ -26,7 +26,7 @@ export const HeroHeading = forwardRef<HTMLHeadingElement, HeroHeadingProps>(
             : undefined
         }
         id="hero-section-brand-heading"
-        className={clsx(styles['Hero-heading'], fullWidth && styles['Hero-heading--fullWidth'])}
+        className={clsx(styles['Hero-heading'], fullWidth && styles['Hero-heading--fullWidth'], className)}
         as="h1"
         size={hasInlineMedia ? '2' : size}
         ref={ref}

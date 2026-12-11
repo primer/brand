@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" height="754" viewBox="0 0 690 754" fill="none">
+  <rect width="690" height="754" fill="#fff" />
+  <text x="34" y="38" fill="#1f2328" font-family="Arial, sans-serif" font-size="16" font-weight="600">
+    Illustrative software development landscape
+  </text>
+  <rect x="54" y="72" width="582" height="582" fill="#f6f8fa" stroke="#1f2328" stroke-width="2" />
+  <path d="M345 73v580M55 363h580" stroke="#d1d9e0" stroke-width="2" />
+  <path d="M54 654h582M54 72v582" stroke="#57606a" stroke-width="2" />
+  <g fill="#0969da">
+    <circle cx="192" cy="248" r="7" />
+    <circle cx="225" cy="216" r="7" />
+    <circle cx="269" cy="278" r="7" />
+    <circle cx="306" cy="188" r="7" />
+    <circle cx="365" cy="229" r="7" />
+    <circle cx="397" cy="174" r="7" />
+    <circle cx="428" cy="287" r="7" />
+    <circle cx="466" cy="201" r="7" />
+    <circle cx="508" cy="246" r="7" />
+    <circle cx="537" cy="164" r="7" />
+    <circle cx="244" cy="429" r="7" />
+    <circle cx="295" cy="478" r="7" />
+    <circle cx="354" cy="402" r="7" />
+    <circle cx="413" cy="464" r="7" />
+    <circle cx="486" cy="421" r="7" />
+    <circle cx="552" cy="500" r="7" />
+  </g>
+  <g fill="#57606a" font-family="Arial, sans-serif" font-size="14">
+    <text x="345" y="698" text-anchor="middle">Workflow adoption</text>
+    <text x="23" y="363" text-anchor="middle" transform="rotate(-90 23 363)">Team impact</text>
+    <text x="54" y="724">Illustrative data for demonstration</text>
+  </g>
+</svg>

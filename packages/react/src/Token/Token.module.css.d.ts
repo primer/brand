@@ -1,6 +1,5 @@
 declare const styles: {
   readonly "Token": string;
-  readonly "Token--hasLeadingVisual": string;
   readonly "Token--interactive": string;
   readonly "Token--variant-accent": string;
   readonly "Token--variant-default": string;

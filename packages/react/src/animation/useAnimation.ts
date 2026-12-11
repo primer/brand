@@ -34,15 +34,15 @@ export const useAnimation = (animateProps?: AnimateProps): {classes: string; sty
   }, [animateProps, disableAnimations])
 
   const animationStyles = useMemo(() => {
-    if (!animateProps) {
+    if (!animateProps || disableAnimations) {
       return {}
     }
 
     const newStyles: CSSProperties = {}
     const delay = typeof animateProps === 'object' ? animateProps.delay : undefined
 
-    if (typeof delay === 'number' || (!disableAnimations && initialDelay !== 0)) {
-      newStyles.transitionDelay = `${(delay ?? 0) + (disableAnimations ? 0 : initialDelay)}ms`
+    if (typeof delay === 'number' || initialDelay !== 0) {
+      newStyles.transitionDelay = `${(delay ?? 0) + initialDelay}ms`
     }
 
     if (typeof animateProps === 'object') {

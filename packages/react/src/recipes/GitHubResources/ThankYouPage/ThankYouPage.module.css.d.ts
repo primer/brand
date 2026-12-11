@@ -1,5 +1,4 @@
 declare const styles: {
-  readonly "backLink": string;
   readonly "card": string;
   readonly "cardContainer": string;
   readonly "cardDescription": string;
@@ -12,7 +11,6 @@ declare const styles: {
   readonly "heroActions": string;
   readonly "heroSurface": string;
   readonly "maskDefinitions": string;
-  readonly "navigationInner": string;
   readonly "page": string;
   readonly "resourceToken": string;
   readonly "resourcesIntro": string;

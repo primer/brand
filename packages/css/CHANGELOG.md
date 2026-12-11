@@ -1,5 +1,90 @@
 # @primer/brand-css
 
+## 0.83.0
+
+### Minor Changes
+
+- [#1538](https://github.com/primer/brand/pull/1538) [`9bf6b7b`](https://github.com/primer/brand/commit/9bf6b7b0111c32fae04cc7975673288af4267e3a) Thanks [@rezrah](https://github.com/rezrah)! - Updated `AnchorNav` visual design and improved support for longer content.
+
+  Additional changes:
+
+  - Links are now centered and use a green underline that slides to the active section.
+  - `AnchorNav` always has a solid background and no longer shows a shadow when stuck.
+  - `AnchorNav` now spans the full page like `SubNav`.
+  - Supports up to nine `AnchorNav.Link` components.
+  - On narrow viewports, `AnchorNav.Action` stays beside the menu button and moves into the open menu only when it doesn't fit.
+  - `AnchorNav.Action` always uses the small button size.
+  - Added a `brand-AnchorNav-height` design token.
+  - New `menuLabels` prop to localize the generated labels, including the navigation landmark name. `AnchorNavMenuLabels` is exported from `@primer/react-brand`.
+  - Fixed `AnchorNav` not becoming sticky when it starts at the very top of the page.
+
+  ```jsx
+  <AnchorNav
+    menuLabels={{
+      activeLabel: 'Menú de navegación de anclaje. Seleccionado actualmente:',
+      navigationLabel: 'Navegación de anclaje',
+      overflowMenuLabel: 'Más',
+    }}
+  >
+    <AnchorNav.Link href="#overview">Descripción general</AnchorNav.Link>
+    <AnchorNav.Link href="#pricing">Precios</AnchorNav.Link>
+    <AnchorNav.Action href="#">Registrarse</AnchorNav.Action>
+  </AnchorNav>
+  ```
+
+  ⚠️ This is a visual and API breaking change. Please manually verify the following updates on your pages.
+
+  - Removed `AnchorNav.SecondaryAction`. Only the first `AnchorNav.Action` is now rendered.
+  - Removed the `alignment` and `isActive` props. The active link is now set automatically as sections scroll into view.
+  - Removed `enableDefaultBgColor` from `AnchorNav`. A default background color is always applied.
+  - Removed `size` from `AnchorNav.Action`. `small` is the new default.
+
+- [#1545](https://github.com/primer/brand/pull/1545) [`5635923`](https://github.com/primer/brand/commit/563592329f8479afe9693242aae7f25e8dcc1c5f) Thanks [@rezrah](https://github.com/rezrah)! - Added a new `GridlineGroup` component, which separates items in a grid with continuous lines and a hover effect.
+
+  ```jsx
+  <GridlineGroup>
+    <GridlineGroup.Item span={{xsmall: 12, large: 4}}>
+      <Card href="/">...</Card>
+    </GridlineGroup.Item>
+  </GridlineGroup>
+  ```
+
+  See the [documentation](https://primer.style/brand/components/GridlineGroup) for usage examples.
+
+- [#1543](https://github.com/primer/brand/pull/1543) [`cc24769`](https://github.com/primer/brand/commit/cc24769d68040ffbf4992b81e7870c6ec949449c) Thanks [@rezrah](https://github.com/rezrah)! - - Visual refresh to `Prose`. Applies broad design changes from typography and spacing to code blocks, images and tables. Existing props and supported HTML elements remain unchanged.
+
+  - ⚠️ Breaking change: Editorial width now defaults to `62ch` and uses `--brand-Prose-editorial-lineLength` instead of `--brand-Prose-lineLength`, which still controls the default variant.
+
+  - ⚠️ Breaking change: Removed `--brand-Prose-code-bgColor` and `--brand-Prose-unorderedList-imageUrl`. Code backgrounds use `--brand-color-canvas-subtle` and Lists now use disc markers.
+
+  - `--brand-Prose-blockquote-spacing` still controls default blockquotes, but not editorial blockquotes.
+
+### Patch Changes
+
+- [#1548](https://github.com/primer/brand/pull/1548) [`0ac4d18`](https://github.com/primer/brand/commit/0ac4d184cf693a4cf29f8453cc06deb1cf798404) Thanks [@rezrah](https://github.com/rezrah)! - Reduced inline height of `Token`.
+
+- [#1545](https://github.com/primer/brand/pull/1545) [`5635923`](https://github.com/primer/brand/commit/563592329f8479afe9693242aae7f25e8dcc1c5f) Thanks [@rezrah](https://github.com/rezrah)! - Replaced the breakpoint-named `Hero` padding tokens with one responsive token, and added a token for `Hero.Eyebrow` spacing.
+
+  ```diff
+   .customHero {
+  -  --brand-Hero-narrow-padding: 48px 0;
+  -  --brand-Hero-regular-padding: 64px 0;
+  +  --brand-Hero-padding: 48px 0;
+  +}
+  +
+  +@media (min-width: 34rem) {
+  +  .customHero {
+  +    --brand-Hero-padding: 64px 0;
+  +  }
+  }
+  ```
+
+- [#1545](https://github.com/primer/brand/pull/1545) [`5635923`](https://github.com/primer/brand/commit/563592329f8479afe9693242aae7f25e8dcc1c5f) Thanks [@rezrah](https://github.com/rezrah)! - `SubNav` now automatically shows the current page's label in the narrow menu toggle, including when there is no subheading. Labels that wrap are hidden however, leaving an arrow-only toggle.
+
+  Desktop dropdown menus now inherit the surrounding color mode instead of always using light mode.
+
+- [#1538](https://github.com/primer/brand/pull/1538) [`9bf6b7b`](https://github.com/primer/brand/commit/9bf6b7b0111c32fae04cc7975673288af4267e3a) Thanks [@rezrah](https://github.com/rezrah)! - Updated the active underline in the `Tabs` underline variant to green to match changes in `AnchorNav`.
+
 ## 0.82.0
 
 ### Minor Changes
