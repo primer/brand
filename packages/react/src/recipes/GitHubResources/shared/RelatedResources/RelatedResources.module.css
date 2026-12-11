@@ -1,0 +1,41 @@
+.intro {
+  padding-block: var(--base-size-48);
+  text-align: center;
+}
+
+@media screen and (width < 63.25rem) {
+  .intro h2 {
+    /* TODO: Use a Heading weight prop when it supports the design's 450 weight. */
+    font-weight: 450;
+  }
+}
+
+/* Inset shadows mirror Figma's inside strokes, so gridlines don't shift the card content. */
+.frame {
+  box-shadow: inset 0 var(--brand-borderWidth-thin) 0 var(--brand-color-border-muted),
+    inset 0 calc(var(--brand-borderWidth-thin) * -1) 0 var(--brand-color-border-muted);
+}
+
+.container {
+  inline-size: calc(100% - var(--base-size-40));
+  max-inline-size: var(--brand-Section-container-maxWidth);
+  margin-inline: auto;
+}
+
+@media screen and (min-width: 48rem) {
+  .container {
+    inline-size: calc(100% - var(--base-size-80));
+  }
+}
+
+@media screen and (min-width: 63.25rem) {
+  .intro {
+    padding-block: var(--base-size-88);
+  }
+}
+
+@media screen and (min-width: 80rem) {
+  .container {
+    inline-size: 100%;
+  }
+}

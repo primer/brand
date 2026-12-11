@@ -1,3 +1,10 @@
+/* !important overrides dark-mode font smoothing set by child components. */
+.page,
+.page * {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
 .page {
   min-block-size: 100dvh;
   font-family: var(--brand-body-fontFamily);
@@ -45,17 +52,17 @@
     inset-block-start: 0;
     inset-inline-start: 0;
     display: block;
-    animation: documentPaperOverlay 800ms steps(1, end) forwards;
+    animation: documentPaperOverlay 800ms steps(1, end) var(--document-animation-delay) both;
   }
 
   .documentPaper > g {
     transform-box: view-box;
     transform-origin: center;
-    animation: documentScale 700ms cubic-bezier(0.165, 0.84, 0.44, 1) backwards;
+    animation: documentScale 700ms cubic-bezier(0.165, 0.84, 0.44, 1) var(--document-animation-delay) backwards;
   }
 
   .documentGraphic > path[stroke] {
-    animation: documentPaperOriginal 800ms steps(1, end) backwards;
+    animation: documentPaperOriginal 800ms steps(1, end) var(--document-animation-delay) backwards;
   }
 
   .documentGraphic > path:nth-child(2),
@@ -66,11 +73,11 @@
   }
 
   .documentGraphic > path:nth-child(2) {
-    animation-delay: 400ms;
+    animation-delay: calc(var(--document-animation-delay) + 400ms);
   }
 
   .documentGraphic > path:nth-child(3) {
-    animation-delay: 550ms;
+    animation-delay: calc(var(--document-animation-delay) + 550ms);
   }
 }
 
@@ -155,9 +162,22 @@
 }
 
 .results {
+  display: flex;
+  flex-direction: column;
   min-inline-size: 0;
   border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   scroll-margin-block-start: var(--base-size-24);
+}
+
+/* Stretch GridlineGroup and its inner grid so sparse results meet the page's bottom rule. */
+.resultsGroup {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.resultsGroup > * {
+  flex: 1;
 }
 
 .results .card {
@@ -189,9 +209,7 @@
     inset-inline-start: auto;
     inset-inline-end: 0;
   }
-}
 
-@media screen and (min-width: 64rem) {
   .hero {
     padding-block: 0;
   }

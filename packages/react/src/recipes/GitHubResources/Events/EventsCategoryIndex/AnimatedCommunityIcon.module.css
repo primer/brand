@@ -1,0 +1,97 @@
+.static {
+  display: inline;
+}
+
+.animated {
+  display: none;
+  --community-ease-out: cubic-bezier(0.258, 1, 0.488, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .static {
+    display: none;
+  }
+
+  .animated {
+    display: inline;
+  }
+
+  .globe {
+    transform-box: view-box;
+    transform-origin: 48px 48px;
+    animation: globeScale 500ms var(--community-ease-out) var(--community-animation-delay) backwards;
+  }
+
+  .leftLongitude {
+    stroke-dasharray: 0.5 0.5;
+    animation: leftLongitudeTrim 800ms var(--community-ease-out) calc(var(--community-animation-delay) + 600ms)
+      backwards;
+  }
+
+  .outline {
+    stroke-dasharray: 0.75 0.25;
+    animation: outlineOpen 1100ms var(--community-ease-out) calc(var(--community-animation-delay) + 600ms) backwards;
+  }
+
+  .avatar {
+    transform-box: view-box;
+    transform-origin: 22px 21px;
+    animation: avatarScale 1200ms var(--community-ease-out) calc(var(--community-animation-delay) + 600ms) backwards;
+  }
+
+  .person {
+    animation: personRise 800ms var(--community-ease-out) calc(var(--community-animation-delay) + 800ms) backwards;
+  }
+}
+
+@keyframes globeScale {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes leftLongitudeTrim {
+  from {
+    stroke-dasharray: 1 0;
+  }
+
+  to {
+    stroke-dasharray: 0.5 0.5;
+  }
+}
+
+@keyframes outlineOpen {
+  from {
+    stroke-dasharray: 1 0;
+    stroke-dashoffset: 0.125;
+  }
+
+  to {
+    stroke-dasharray: 0.75 0.25;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes avatarScale {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes personRise {
+  from {
+    transform: translateY(32px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}

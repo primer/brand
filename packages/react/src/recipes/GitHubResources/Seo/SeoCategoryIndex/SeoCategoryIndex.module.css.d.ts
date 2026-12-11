@@ -18,6 +18,7 @@ declare const styles: {
   readonly "navigationInner": string;
   readonly "page": string;
   readonly "results": string;
+  readonly "resultsGroup": string;
   readonly "topicsMenu": string;
 };
 export = styles;

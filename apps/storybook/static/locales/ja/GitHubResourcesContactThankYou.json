@@ -1,0 +1,13 @@
+{
+  "heading": "メッセージありがとうございます！",
+  "description": "GitHubでのビジネスの立ち上げを支援するため、近日中にご連絡いたします。",
+  "replyHeading": "返信を見逃さないために",
+  "replyDescription": "<email>enterprise@github.com</email> を連絡先に追加して、更新情報が受信トレイに届くようにしてください。",
+  "supportHeading": "技術的なご質問は？",
+  "supportDescription": "ほとんどの技術的な質問への回答は<support>サポートページ</support>でご確認いただけます。",
+  "storiesHeading": "お客様事例を見る",
+  "storiesDescription": "<postmates>Postmates</postmates>、<spotify>Spotify</spotify>、<threeM>3M</threeM>がGitHubでビジネスを変革している方法をご覧ください。",
+  "ctaHeading": "GitHub Enterpriseを30日間無料でお試しください",
+  "ctaDescription": "自動のセキュリティおよびバージョン更新、SAMLシングルサインオン、高度な監査をご利用いただけます。",
+  "ctaAction": "無料トライアルを開始"
+}

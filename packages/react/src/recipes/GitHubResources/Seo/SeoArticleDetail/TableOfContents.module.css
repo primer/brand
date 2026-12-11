@@ -1,0 +1,134 @@
+.toc {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 1;
+  background-color: var(--brand-color-canvas-default);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Focus reveals the bar so keyboard users never land on an invisible control. */
+.toc.barVisible,
+.toc.open,
+.toc:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: var(--base-size-60);
+  padding-inline: var(--base-size-20);
+}
+
+.heading {
+  text-transform: uppercase;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--base-size-36);
+  block-size: var(--base-size-24);
+  padding: 0;
+  color: var(--brand-color-text-default);
+  background-color: var(--brand-color-border-subtle);
+  border: 0;
+  border-radius: var(--brand-borderRadius-full);
+  cursor: pointer;
+}
+
+.toggle:focus-visible,
+.link:focus-visible {
+  outline: var(--brand-borderWidth-thick) solid var(--brand-color-focus);
+  outline-offset: var(--base-size-2);
+}
+
+.list {
+  display: none;
+  gap: var(--base-size-8);
+  margin: 0;
+  padding: var(--base-size-28) var(--base-size-20) calc(var(--base-size-28) - var(--brand-borderWidth-thin));
+  list-style: none;
+}
+
+.open .list {
+  display: grid;
+}
+
+.link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  column-gap: calc(var(--base-size-8) + var(--base-size-2));
+  /* TODO: No base-size token matches the design's 29px row height. */
+  min-block-size: 29px;
+  color: var(--brand-color-text-muted);
+  font-family: var(--brand-body-fontFamily);
+  font-size: var(--brand-text-size-100);
+  line-height: var(--brand-text-lineHeight-100);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--brand-color-text-default);
+  text-decoration: underline;
+}
+
+.link[aria-current='location'] {
+  color: var(--brand-color-text-default);
+}
+
+.marker {
+  inline-size: var(--base-size-8);
+  block-size: var(--base-size-12);
+  margin-block-start: calc((1lh - var(--base-size-12)) / 2);
+  background-color: var(--brand-color-border-default);
+}
+
+.link[aria-current='location'] .marker {
+  background-color: var(--brand-color-accent-primary);
+}
+
+@media screen and (width < 63.25rem) {
+  .toc {
+    max-block-size: 100dvh;
+    overflow-y: auto;
+  }
+
+  .header,
+  .list {
+    border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  }
+}
+
+@media screen and (min-width: 63.25rem) {
+  .toc,
+  .toc.barVisible,
+  .toc.open {
+    position: static;
+    background-color: transparent;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .header {
+    block-size: auto;
+    margin-block-end: var(--base-size-16);
+    padding-inline: 0;
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  .list,
+  .open .list {
+    display: grid;
+    padding: 0;
+  }
+}

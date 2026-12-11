@@ -14,7 +14,7 @@
   align-items: center;
   gap: var(--base-size-8);
   inline-size: 100%;
-  block-size: var(--brand-control-medium-size);
+  min-block-size: var(--brand-control-medium-size);
   padding-inline: var(--brand-control-medium-paddingInline-condensed) var(--base-size-6);
   color: var(--brand-control-color-fg-default);
   background-color: var(--brand-color-canvas-default);
@@ -23,7 +23,7 @@
   font: inherit;
   line-height: var(--brand-text-lineHeight-200);
   text-align: start;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: var(--brand-control-animation-duration) var(--brand-control-animation-easing);
 }
@@ -41,8 +41,6 @@
 
 .value {
   flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .indicator {
