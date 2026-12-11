@@ -163,15 +163,20 @@ export function ResourceFilters({
     }
   }
 
-  const handleApply = (event: React.FormEvent) => {
-    event.preventDefault()
+  const applyFilters = (filters: ResourceFilterValues) => {
     if (closingRef.current) return
+    setDraftFilters(filters)
     if (filtersDialogRef.current?.open) {
-      setPendingFilters(draftFilters)
+      setPendingFilters(filters)
       closeFilters()
     } else {
-      onApply(draftFilters)
+      onApply(filters)
     }
+  }
+
+  const handleApply = (event: React.FormEvent) => {
+    event.preventDefault()
+    applyFilters(draftFilters)
   }
 
   const handleCloseFilters = () => {
@@ -217,14 +222,6 @@ export function ResourceFilters({
     filtersToggleRef.current?.focus({preventScroll: true})
   }
 
-  const handleClearAll = () => {
-    if (closingRef.current) return
-    setDraftFilters(emptyFilters)
-    if (isWide) {
-      onApply(emptyFilters)
-    }
-  }
-
   const filterForm = (
     <form
       ref={filterFormRef}
@@ -259,7 +256,7 @@ export function ResourceFilters({
           </CheckboxGroup>
         ))}
         <Stack direction="horizontal" justifyContent="space-between" gap={16} padding="none">
-          <Button type="button" variant="subtle" size="small" onClick={handleClearAll}>
+          <Button type="button" variant="subtle" size="small" onClick={() => applyFilters(emptyFilters)}>
             {labels.clearAll}
           </Button>
           <Button type="submit" variant="secondary" size="small">

@@ -70,9 +70,12 @@
   padding-inline-end: var(--base-size-12);
 }
 
+.hero .heroMetadata {
+  margin-block-start: var(--base-size-16);
+}
+
 .hero .metadata {
   justify-content: center;
-  margin-block-start: var(--base-size-16);
 }
 
 .hero .heroActions {
@@ -80,18 +83,16 @@
   margin-block-start: var(--base-size-16);
 }
 
-/* Double the class to override Card's layout regardless of stylesheet order. */
+/* We override Card's layout because there is a custom layout here. */
 .eventCard.eventCard {
-  /* TODO: Replace with a shared ratio when one exists. Asset generator speaker cards and landscapes are 40:21 and
-     carry text close to the edges, so the slot matches them instead of the design's 312 / 178. */
   --brand-image-aspectRatio: 40 / 21;
   --Card-grid-template-rows: auto auto auto 1fr auto;
 
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
+    'image'
     'heading'
     'tokens'
-    'image'
     'description'
     'action';
   padding: var(--base-size-32) var(--base-size-20) calc(var(--base-size-32) + var(--base-size-4));
@@ -108,13 +109,6 @@
 /* The wrapper is Card.Image's first-child grid item. */
 .eventCard > :first-child {
   margin-block-end: var(--base-size-16);
-  padding-block: var(--base-size-12);
-}
-
-.eventCard .eventCardDescription {
-  margin-block-end: calc(var(--base-size-16) + var(--base-size-12));
-  /* TODO: The design's 1.6 body line-height is not available in the shared text tokens. */
-  line-height: 1.6;
 }
 
 @media screen and (min-width: 63.25rem) {

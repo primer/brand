@@ -44,7 +44,7 @@ export const Default: Story = {
                   <SuccessIcon />
                 </Hero.Eyebrow>
                 <Hero.Heading size="2">{t('heading')}</Hero.Heading>
-                <Hero.Description>
+                <Hero.Description className={styles.heroMetadata}>
                   <span className={clsx(styles.metadata, styles.metadataLarge)}>
                     {[t('date'), t('time'), t('GitHubResourcesEvents:webinar')].map((item, index) => (
                       <React.Fragment key={item}>
@@ -78,6 +78,7 @@ export const Default: Story = {
                   className={styles.eventCard}
                 >
                   <Card.Image src={event.image} alt="" aspectRatio="custom" />
+                  {/* TODO: Card has no metadata slot, so Card.Tokens holds event metadata and the CSS moves it below the heading. */}
                   <Card.Tokens className={styles.eventCardTokens}>
                     <ul className={styles.metadata}>
                       {event.metadata.map(item => (
@@ -92,7 +93,7 @@ export const Default: Story = {
                   <Card.Heading as="h3" textWrap="wrap" className={styles.eventCardHeading}>
                     {event.title}
                   </Card.Heading>
-                  <Card.Description className={styles.eventCardDescription}>{event.description}</Card.Description>
+                  <Card.Description>{event.description}</Card.Description>
                 </Card>
               </GridlineGroup.Item>
             ))}

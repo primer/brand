@@ -58,7 +58,7 @@ export function EventDetailPage({eventType, hasHero = false, enableAnimation = t
           <Hero.Heading size="2" textWrap="wrap" className={styles.heroHeading}>
             {title}
           </Hero.Heading>
-          <Hero.Description>
+          <Hero.Description className={styles.heroMetadata}>
             <span className={clsx(styles.metadata, styles.metadataLarge)}>
               {metadata.map((item, index) => (
                 <React.Fragment key={item}>
@@ -158,6 +158,7 @@ export function EventDetailPage({eventType, hasHero = false, enableAnimation = t
                 className={styles.eventCard}
               >
                 <Card.Image src={event.image} alt="" aspectRatio="custom" />
+                {/* TODO: Card has no metadata slot, so Card.Tokens holds event metadata and the CSS moves it below the heading. */}
                 <Card.Tokens className={styles.eventCardTokens}>
                   <ul className={styles.metadata}>
                     {event.metadata.map(item => (

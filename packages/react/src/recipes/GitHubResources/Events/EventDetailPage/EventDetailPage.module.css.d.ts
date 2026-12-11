@@ -14,6 +14,7 @@ declare const styles: {
   readonly "heroHeading": string;
   readonly "heroImage": string;
   readonly "heroLabel": string;
+  readonly "heroMetadata": string;
   readonly "imageHero": string;
   readonly "jumpToFormGroup": string;
   readonly "lead": string;

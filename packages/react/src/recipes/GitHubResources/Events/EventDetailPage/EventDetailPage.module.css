@@ -77,8 +77,12 @@
   padding-inline-end: var(--base-size-12);
 }
 
-.hero .metadata {
+.hero .heroMetadata {
   margin-block-start: var(--base-size-16);
+  padding-block-start: 0;
+}
+
+.hero .metadata {
   gap: var(--base-size-12);
 }
 
@@ -202,9 +206,9 @@
 
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
+    'image'
     'heading'
     'tokens'
-    'image'
     'description'
     'action';
   padding: var(--base-size-32) var(--base-size-20) calc(var(--base-size-32) + var(--base-size-4));
@@ -221,7 +225,6 @@
 /* The wrapper is Card.Image's first-child grid item. */
 .eventCard > :first-child {
   margin-block-end: var(--base-size-16);
-  padding-block: var(--base-size-12);
 }
 
 .eventCard .eventCardDescription {
@@ -284,10 +287,6 @@
 
   .imageHero > div > div:last-child {
     padding: var(--base-size-64) var(--base-size-64) var(--base-size-64) 0;
-  }
-
-  .imageHero .metadata {
-    margin-block-start: auto;
   }
 
   .jumpToFormGroup {

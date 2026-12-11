@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useRef, useState} from 'react'
+import React, {useEffect, useId, useMemo, useRef, useState} from 'react'
 import {useTranslation} from 'react-i18next'
 import {ChevronRightIcon} from '@primer/octicons-react'
 import {clsx} from 'clsx'
@@ -29,6 +29,8 @@ export function SeoArticleDetail({hasHero = true, initiallyOpenToc = false}: Seo
     'Prose',
     'FAQ',
   ])
+  const articleId = useId()
+  const heroHeadingId = `${articleId}-hero-heading`
   const heroRef = useRef<HTMLElement>(null)
   const proseRef = useRef<HTMLDivElement>(null)
   const {ref: sidebarRef, fitsViewport: sidebarFitsViewport} = useStickySidebar<HTMLDivElement>()
@@ -60,10 +62,10 @@ export function SeoArticleDetail({hasHero = true, initiallyOpenToc = false}: Seo
     },
   ] as const
   const tocItems = [
-    {id: 'methodology', label: t('Prose:devops_methodology_heading')},
-    {id: 'framework', label: t('Prose:devops_framework_heading')},
-    {id: 'goal', label: t('Prose:devops_goal_heading')},
-    {id: 'further-reading', label: t('tocFurtherReading')},
+    {id: `${articleId}-methodology`, label: t('Prose:devops_methodology_heading')},
+    {id: `${articleId}-framework`, label: t('Prose:devops_framework_heading')},
+    {id: `${articleId}-goal`, label: t('Prose:devops_goal_heading')},
+    {id: `${articleId}-further-reading`, label: t('tocFurtherReading')},
   ]
   useEffect(() => {
     const hero = heroRef.current
@@ -207,12 +209,13 @@ if (Array.isArray(myVariable)) {
       <main>
         <Hero
           ref={heroRef}
+          aria-labelledby={heroHeadingId}
           variant="gridline"
           align={hasHero ? 'start' : 'center'}
           className={clsx(styles.hero, hasHero ? styles.imageHero : styles.centeredHero)}
           enableAnimation
         >
-          <Hero.Heading size="2" textWrap="wrap" className={styles.heroHeading}>
+          <Hero.Heading id={heroHeadingId} size="2" textWrap="wrap" className={styles.heroHeading}>
             {t('title')}
           </Hero.Heading>
           <Text as="p" size="200" variant="muted" className={styles.date}>

@@ -61,9 +61,10 @@
 }
 
 .link {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--base-size-8) + var(--base-size-2));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  column-gap: calc(var(--base-size-8) + var(--base-size-2));
   /* TODO: No base-size token matches the design's 29px row height. */
   min-block-size: 29px;
   color: var(--brand-color-text-muted);
@@ -83,9 +84,9 @@
 }
 
 .marker {
-  flex: none;
   inline-size: var(--base-size-8);
   block-size: var(--base-size-12);
+  margin-block-start: calc((1lh - var(--base-size-12)) / 2);
   background-color: var(--brand-color-border-default);
 }
 

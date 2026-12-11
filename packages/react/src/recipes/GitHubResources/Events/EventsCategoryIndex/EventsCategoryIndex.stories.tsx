@@ -382,6 +382,7 @@ export const EventsAndWebinars: Story = {
                           className={styles.eventCard}
                         >
                           <Card.Image src={event.image} alt="" aspectRatio="custom" />
+                          {/* TODO: Card has no metadata slot, so Card.Tokens holds event metadata and the CSS moves it below the heading. */}
                           <Card.Tokens className={styles.eventCardTokens}>
                             <ul className={styles.metadata}>
                               {[

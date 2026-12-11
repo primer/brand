@@ -259,10 +259,17 @@ describe('ResourceFilters', () => {
     expect(toggle).toHaveFocus()
   })
 
-  it.each(['animation ends', 'viewport widens'])(
-    'applies once the modal stops blocking the results (%s)',
-    async reason => {
-      const {dialog, onApply, props, rerender} = renderFilters()
+  it.each([
+    {action: 'Apply', reason: 'animation ends', expectedFilters: {types: ['ebook'], topics: ['ai', 'cloud']}},
+    {action: 'Apply', reason: 'viewport widens', expectedFilters: {types: ['ebook'], topics: ['ai', 'cloud']}},
+    {action: 'Clear all', reason: 'animation ends', expectedFilters: {types: [], topics: []}},
+  ])(
+    '$action updates results once the modal stops blocking them ($reason)',
+    async ({action, reason, expectedFilters}) => {
+      const {dialog, toggle, onApply, props, rerender} = renderFilters(undefined, {types: ['ebook'], topics: ['ai']}, [
+        typeGroup,
+        topicGroup,
+      ])
       let finishAnimation: () => void = () => {}
       const finished = new Promise<void>(resolve => {
         finishAnimation = resolve
@@ -270,7 +277,7 @@ describe('ResourceFilters', () => {
       dialog.getAnimations = jest.fn().mockReturnValue([{finished}])
 
       fireEvent.click(within(dialog).getByRole('checkbox', {name: 'Cloud'}))
-      fireEvent.click(within(dialog).getByRole('button', {name: 'Apply'}))
+      fireEvent.click(within(dialog).getByRole('button', {name: action}))
       expect(dialog).toHaveAttribute('open')
       expect(onApply).not.toHaveBeenCalled()
 
@@ -282,7 +289,8 @@ describe('ResourceFilters', () => {
 
       expect(dialog).not.toHaveAttribute('open')
       expect(onApply).toHaveBeenCalledTimes(1)
-      expect(onApply).toHaveBeenCalledWith({topics: ['ai', 'cloud']})
+      expect(onApply).toHaveBeenCalledWith(expectedFilters)
+      if (reason === 'animation ends') expect(toggle).toHaveFocus()
     },
   )
 
