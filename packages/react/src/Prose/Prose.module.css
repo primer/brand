@@ -366,7 +366,7 @@
   margin-block-start: var(--spacing, 1em);
   margin-block-end: var(--spacing, 1em);
   border: 0;
-  border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
 .Prose--editorial hr {
@@ -433,7 +433,7 @@
   padding-inline: 0 var(--base-size-16);
   text-align: start;
   vertical-align: top;
-  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
 .Prose table th {
@@ -467,7 +467,7 @@
 
 @media screen and (min-width: 48rem) {
   .Prose table tbody tr:last-child td {
-    border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
   }
 }
 
