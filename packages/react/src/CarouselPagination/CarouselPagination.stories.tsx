@@ -35,18 +35,17 @@ export const Default: Story = {
   },
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)
-    const navigation = canvas.getByRole('group', {name: 'Choose item'})
     const indicators = canvas.getAllByRole('button', {name: /^Go to item /})
-    const navigationBounds = navigation.getBoundingClientRect()
-    await expect(navigationBounds.width).toBe(155)
-    await expect(navigationBounds.height).toBe(42)
 
     for (const [index, indicator] of indicators.entries()) {
       const bounds = indicator.getBoundingClientRect()
-      await expect(bounds.width).toBe(indicator.getAttribute('aria-current') === 'true' ? 15 : 6)
-      await expect(bounds.height).toBe(6)
+      const dotStyles = getComputedStyle(indicator, '::before')
+      await expect(bounds.width).toBe(24)
+      await expect(bounds.height).toBe(24)
+      await expect(dotStyles.width).toBe(indicator.getAttribute('aria-current') === 'true' ? '15px' : '6px')
+      await expect(dotStyles.height).toBe('6px')
       if (index > 0) {
-        await expect(bounds.left - indicators[index - 1].getBoundingClientRect().right).toBeCloseTo(6)
+        await expect(bounds.left).toBeCloseTo(indicators[index - 1].getBoundingClientRect().right)
       }
     }
   },

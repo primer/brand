@@ -45,49 +45,53 @@
 }
 
 .CarouselPagination__indicators {
+  /* TODO: Use a shared minimum pointer target token when available. */
+  --carousel-pagination-target-size: max(24px, var(--base-size-24));
   display: flex;
   align-items: center;
-  gap: var(--base-size-6);
-  width: calc(var(--base-size-6) * (var(--carousel-pagination-item-count) * 2 + 0.5));
-  min-width: 0;
-  height: calc(var(--base-size-28) + var(--base-size-2));
+  inline-size: max-content;
+  min-inline-size: 0;
+  block-size: max(var(--carousel-pagination-target-size), var(--base-size-28) + var(--base-size-2));
   overflow-x: auto;
   scroll-behavior: smooth;
   scrollbar-width: none;
 }
 
 .CarouselPagination__indicator {
-  position: relative;
+  display: grid;
+  place-items: center;
   flex: none;
-  width: var(--base-size-6);
-  height: var(--base-size-6);
+  inline-size: var(--carousel-pagination-target-size);
+  block-size: var(--carousel-pagination-target-size);
   padding: 0;
   border: 0;
-  border-radius: var(--brand-borderRadius-full);
-  background: var(--brand-CarouselPagination-indicator-bgColor);
+  border-radius: 0;
+  background: transparent;
   cursor: pointer;
-  transition: width var(--brand-animation-duration-fast) cubic-bezier(0.4, 0, 0.2, 1),
-    background-color var(--brand-animation-duration-fast) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .CarouselPagination__indicator::before {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: calc(100% + var(--base-size-6));
-  height: calc(var(--base-size-28) + var(--base-size-2));
+  inline-size: var(--base-size-6);
+  block-size: var(--base-size-6);
+  border-radius: var(--brand-borderRadius-full);
+  background: var(--brand-CarouselPagination-indicator-bgColor);
   content: '';
-  transform: translate(-50%, -50%);
+  transition: inline-size var(--brand-animation-duration-fast) cubic-bezier(0.4, 0, 0.2, 1),
+    background-color var(--brand-animation-duration-fast) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.CarouselPagination__indicator--active {
-  width: calc(var(--base-size-6) * 2.5);
+.CarouselPagination__indicator--active::before {
+  inline-size: calc(var(--base-size-6) * 2.5);
   background: var(--brand-CarouselPagination-indicator-active-bgColor);
 }
 
 .CarouselPagination__indicator:focus-visible {
+  outline: none;
+}
+
+.CarouselPagination__indicator:focus-visible::before {
   outline: var(--brand-borderWidth-thick) solid var(--brand-color-focus);
-  outline-offset: var(--base-size-4);
+  outline-offset: var(--base-size-2);
 }
 
 .CarouselPagination__arrowButton:focus-visible {
@@ -100,18 +104,22 @@
     scroll-behavior: auto;
   }
 
-  .CarouselPagination__indicator {
+  .CarouselPagination__indicator::before {
     transition: none;
   }
 }
 
 @media (forced-colors: active) {
-  .CarouselPagination__indicator {
+  .CarouselPagination__indicator::before {
     background: ButtonText;
   }
 
-  .CarouselPagination__indicator--active {
+  .CarouselPagination__indicator--active::before {
     background: Highlight;
     forced-color-adjust: none;
+  }
+
+  .CarouselPagination__indicator:focus-visible::before {
+    outline-color: Highlight;
   }
 }
