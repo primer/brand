@@ -143,11 +143,6 @@
   padding-block: var(--base-size-6);
 }
 
-/* The wrapper is Card.Image's first-child grid item. */
-.eventCard > :first-child {
-  margin-block-end: var(--base-size-20);
-}
-
 .eventCard .eventCardDescription {
   margin-block-end: calc(var(--base-size-16) + var(--base-size-12));
   /* TODO: The design's 1.6 body line-height is not available in the shared text tokens. */

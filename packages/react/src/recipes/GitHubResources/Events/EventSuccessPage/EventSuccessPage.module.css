@@ -110,11 +110,6 @@
   padding-block: var(--base-size-6);
 }
 
-/* The wrapper is Card.Image's first-child grid item. */
-.eventCard > :first-child {
-  margin-block-end: var(--base-size-20);
-}
-
 @media screen and (min-width: 63.25rem) {
   .heroSurface {
     inline-size: calc(100% - var(--base-size-80));
