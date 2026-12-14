@@ -64,7 +64,7 @@ export function EventDetailPage({eventType, hasHero = false, enableAnimation = t
                 <React.Fragment key={item}>
                   {index > 0 && ' '}
                   <span className={styles.metadataItem}>
-                    <Text as="span" size="300" weight="medium" variant="muted" className={styles.metadataText}>
+                    <Text as="span" size="300" variant="muted" className={styles.metadataText}>
                       {item}
                     </Text>
                   </span>

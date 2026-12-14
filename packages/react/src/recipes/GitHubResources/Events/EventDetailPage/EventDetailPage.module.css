@@ -222,9 +222,13 @@
   margin-block-end: var(--base-size-16);
 }
 
+.eventCardTokens .metadata {
+  padding-block: var(--base-size-6);
+}
+
 /* The wrapper is Card.Image's first-child grid item. */
 .eventCard > :first-child {
-  margin-block-end: var(--base-size-16);
+  margin-block-end: var(--base-size-20);
 }
 
 .eventCard .eventCardDescription {
@@ -287,6 +291,10 @@
 
   .imageHero > div > div:last-child {
     padding: var(--base-size-64) var(--base-size-64) var(--base-size-64) 0;
+  }
+
+  .imageHero .heroMetadata {
+    margin-block-start: auto;
   }
 
   .jumpToFormGroup {

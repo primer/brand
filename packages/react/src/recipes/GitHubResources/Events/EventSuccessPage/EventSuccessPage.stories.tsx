@@ -50,7 +50,7 @@ export const Default: Story = {
                       <React.Fragment key={item}>
                         {index > 0 && ' '}
                         <span className={styles.metadataItem}>
-                          <Text as="span" size="300" weight="medium" variant="muted">
+                          <Text as="span" size="300" variant="muted">
                             {item}
                           </Text>
                         </span>
