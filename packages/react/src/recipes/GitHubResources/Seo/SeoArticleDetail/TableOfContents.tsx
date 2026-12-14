@@ -90,6 +90,10 @@ export function TableOfContents({
       ref={rootRef}
       aria-labelledby={headingId}
       className={clsx(styles.toc, isBarVisible && styles.barVisible, isOpen && styles.open, className)}
+      onBlur={event => {
+        const next = event.relatedTarget
+        if (isOpen && next instanceof Node && !event.currentTarget.contains(next)) onOpenChange(false)
+      }}
     >
       <div className={styles.header}>
         <Text as="div" id={headingId} size="100" font="monospace" variant="muted" className={styles.heading}>

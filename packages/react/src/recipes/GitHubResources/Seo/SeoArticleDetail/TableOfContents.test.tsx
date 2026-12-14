@@ -49,4 +49,35 @@ describe('TableOfContents', () => {
     expectCurrentAt(715, 'Overview')
     expectCurrentAt(720, 'Framework')
   })
+
+  it('closes when focus moves outside the navigation, but not when it moves within it or to nothing', () => {
+    const onOpenChange = jest.fn()
+    const {getByRole} = render(
+      <>
+        <TableOfContents
+          heading="In this article"
+          items={[
+            {id: 'overview', label: 'Overview'},
+            {id: 'framework', label: 'Framework'},
+          ]}
+          articleRef={createRef<HTMLDivElement>()}
+          isOpen
+          isBarVisible
+          onOpenChange={onOpenChange}
+        />
+        <a href="#article-link">Article link</a>
+      </>,
+    )
+    const lastLink = getByRole('link', {name: 'Framework'})
+    const articleLink = getByRole('link', {name: 'Article link'})
+
+    getByRole('link', {name: 'Overview'}).focus()
+    lastLink.focus()
+    fireEvent.focusOut(lastLink, {relatedTarget: null})
+    expect(onOpenChange).not.toHaveBeenCalled()
+
+    articleLink.focus()
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+    expect(articleLink).toHaveFocus()
+  })
 })
