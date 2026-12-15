@@ -280,10 +280,6 @@
 }
 
 @media screen and (min-width: 80rem) {
-  .ctaBanner {
-    inline-size: 100%;
-  }
-
   .card {
     padding-inline: var(--base-size-60);
   }

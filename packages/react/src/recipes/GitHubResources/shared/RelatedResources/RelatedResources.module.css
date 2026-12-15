@@ -33,9 +33,3 @@
     padding-block: var(--base-size-88);
   }
 }
-
-@media screen and (min-width: 80rem) {
-  .container {
-    inline-size: 100%;
-  }
-}
