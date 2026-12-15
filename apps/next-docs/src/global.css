@@ -1,3 +1,12 @@
+:is(h2, h3, h4, h5, h6) > a[href^='#'] {
+  overflow-wrap: break-word;
+}
+
+/* Doctocat renders heading code as inline-block, which otherwise sizes to its longest word */
+:is(h2, h3, h4, h5, h6) > a[href^='#'] code {
+  max-width: 100%;
+}
+
 .bg-red-lines {
   display: inline-block;
   border: var(--brand-borderWidth-thin) solid var(--base-color-scale-red-2);
