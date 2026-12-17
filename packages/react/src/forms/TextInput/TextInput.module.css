@@ -6,7 +6,8 @@
   color: var(--brand-control-color-fg-default);
   background-color: var(--brand-color-canvas-default);
   border: none;
-  border-radius: var(--brand-borderRadius-medium);
+  /* Sits inside the wrapper border, so its corners must be smaller to meet that border without a gap. */
+  border-radius: calc(var(--brand-borderRadius-medium) - var(--brand-borderWidth-thin));
   line-height: var(--brand-text-lineHeight-100);
   transition: var(--brand-control-animation-duration) var(--brand-control-animation-easing);
   transition-property: color, background-color, box-shadow;
