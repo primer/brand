@@ -3,18 +3,26 @@ module.exports = {
     color: {
       border: {
         default: {
-          value: 'var(--base-color-scale-gray-4)',
-          dark: 'var(--base-color-scale-gray-4)',
+          value: 'var(--brand-color-border-default)',
+          dark: 'var(--brand-color-border-default)',
+        },
+        hover: {
+          value: 'var(--base-color-scale-gray-7)',
+          dark: 'var(--base-color-scale-gray-2)',
         },
         disabled: {
-          value: 'var(--base-color-scale-gray-2)',
-          dark: 'var(--base-color-scale-gray-5)',
+          value: 'var(--brand-color-border-default)',
+          dark: 'var(--brand-color-border-default)',
         },
       },
       canvas: {
         disabled: {
-          value: 'var(--base-color-scale-gray-1)',
-          dark: 'var(--base-color-scale-gray-8)',
+          value: 'var(--brand-color-canvas-subtle)',
+          dark: 'var(--base-color-scale-gray-7)',
+        },
+        error: {
+          value: 'color-mix(in srgb, #cf222e 7.84%, var(--brand-color-canvas-default))',
+          dark: 'color-mix(in srgb, #cf222e 7.84%, var(--brand-color-canvas-default))',
         },
       },
       fg: {
@@ -24,7 +32,7 @@ module.exports = {
         },
         disabled: {
           value: 'var(--base-color-scale-gray-4)',
-          dark: 'var(--base-color-scale-gray-5)',
+          dark: 'var(--base-color-scale-gray-2)',
         },
       },
       focus: {

@@ -151,6 +151,9 @@ const waitForTimeoutLookup = {
   'recipes-github-resources-thank-you-page--light': 3200,
   'recipes-github-resources-thank-you-page--narrow-light': 3200,
   'recipes-github-resources-thank-you-page--tablet': 3200,
+  'recipes-contact-form--default': 3200,
+  'recipes-contact-form--narrow': 3200,
+  'recipes-contact-form--tablet': 3200,
   'components-textcursoranimation-features--animated-with-long-delay': 4000, // for the animation
   'components-textcursoranimation-features--with-initial-text': 4000, // for the animation
 }

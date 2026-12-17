@@ -1,0 +1,13 @@
+---
+'@primer/brand-primitives': patch
+'@primer/react-brand': patch
+'@primer/brand-css': patch
+---
+
+Updated form control states in `TextInput`, `Select` and `Textarea` to match the latest designs.
+
+- Default borders now use `--brand-color-border-default`, so they're less prominent in dark mode.
+- Added a hover border colour, using the new `--brand-control-color-border-hover` token.
+- Added a subtle error background, using the new `--brand-control-color-canvas-error` token.
+- Updated the disabled border, background and text colours. The text colour changes in dark mode only.
+- Fixed `TextInput` and `Textarea` ignoring `--brand-control-color-border-disabled`.

@@ -28,6 +28,10 @@
   transition: var(--brand-control-animation-duration) var(--brand-control-animation-easing);
 }
 
+.trigger:hover {
+  border-color: var(--brand-control-color-border-hover);
+}
+
 .trigger:focus-visible {
   border-color: var(--brand-control-color-focus);
   outline: none;

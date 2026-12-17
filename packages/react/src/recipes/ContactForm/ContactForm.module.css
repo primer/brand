@@ -1,0 +1,246 @@
+.layout {
+  --contact-form-frame: calc(100% - var(--base-size-40));
+  --contact-form-inset: var(--base-size-20);
+  --contact-form-row-padding: var(--base-size-44);
+  --contact-form-rule: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+}
+
+/* Overrides subdomain nav bars default green accent border */
+.nav {
+  --brand-SubdomainNavBar-border-nav-default: var(--brand-color-border-muted);
+}
+
+.layout .title {
+  inline-size: var(--contact-form-frame);
+  margin-inline: auto;
+  padding-block: var(--base-size-40);
+}
+
+/* The title row already provides the Hero's grid padding. */
+.hero > div {
+  padding: 0;
+}
+
+.jump {
+  align-self: flex-start;
+}
+
+.benefits,
+.support {
+  border-block-start: var(--contact-form-rule);
+}
+
+.benefitContent,
+.support {
+  padding: var(--contact-form-row-padding) var(--contact-form-inset);
+}
+
+.benefitContent {
+  display: flex;
+  align-items: center;
+  gap: var(--base-size-16);
+}
+
+.benefitContent .benefitIcon {
+  flex-shrink: 0;
+  padding: var(--base-size-16);
+}
+
+.form {
+  border-block-start: var(--contact-form-rule);
+  display: grid;
+  gap: var(--base-size-20);
+  min-inline-size: 0;
+  padding: var(--base-size-44) var(--contact-form-inset) var(--base-size-64);
+  background-color: var(--brand-color-canvas-subtle);
+}
+
+.required {
+  margin: 0 0 var(--base-size-12);
+}
+
+.errorSummary {
+  color: var(--brand-color-danger-fg);
+  background-color: var(--brand-color-danger-subtle);
+  border: var(--brand-borderWidth-thin) solid var(--brand-color-danger-fg);
+  border-radius: var(--brand-borderRadius-medium);
+}
+
+.asterisk {
+  color: var(--brand-color-text-error);
+}
+
+.fields,
+.interestOptions {
+  display: grid;
+}
+
+.fields {
+  gap: var(--base-size-20) var(--base-size-12);
+}
+
+.interestOptions {
+  gap: var(--base-size-12);
+}
+
+.interests {
+  min-inline-size: 0;
+  margin: var(--base-size-12) 0;
+  padding: 0;
+  border: 0;
+}
+
+.interests legend {
+  margin-block-end: var(--base-size-16);
+  padding: 0;
+}
+
+.verification {
+  display: grid;
+  place-items: center;
+  min-block-size: calc(var(--base-size-128) + var(--base-size-80));
+  border-radius: var(--brand-borderRadius-large);
+  background-color: var(--brand-color-border-muted);
+}
+
+.submit {
+  margin-block-start: var(--base-size-16);
+}
+
+.divider {
+  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-success-emphasis);
+}
+
+.divider img {
+  display: block;
+  inline-size: 100%;
+  min-block-size: var(--base-size-112);
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+@media screen and (min-width: 48rem) {
+  .layout {
+    /* TODO: The design's tablet column is 618px wide; no matching container token exists. */
+    --contact-form-frame: min(calc(100% - var(--base-size-80)), 38.625rem);
+    --contact-form-inset: var(--base-size-36);
+  }
+
+  .layout .title {
+    inline-size: auto;
+    padding: var(--base-size-48) calc((100% - var(--contact-form-frame)) / 2);
+    border-block-end: var(--contact-form-rule);
+  }
+
+  .intro {
+    border-block-end: var(--contact-form-rule);
+  }
+
+  .benefits {
+    border-block-start: 0;
+  }
+
+  .benefits,
+  .support {
+    inline-size: var(--contact-form-frame);
+    margin-inline: auto;
+    border-inline: var(--contact-form-rule);
+  }
+
+  .benefitContent {
+    gap: var(--base-size-20);
+  }
+
+  .form {
+    gap: var(--base-size-24);
+    padding: var(--base-size-60) calc((100% - var(--contact-form-frame)) / 2) var(--base-size-80);
+  }
+
+  .required {
+    margin-block-end: var(--base-size-8);
+  }
+
+  .fields,
+  .interestOptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fields {
+    row-gap: var(--base-size-24);
+  }
+
+  .interestOptions {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+  }
+
+  .submit {
+    margin-block-start: var(--base-size-36);
+  }
+}
+
+@media screen and (min-width: 80rem) {
+  .layout {
+    --contact-form-inset: var(--base-size-60);
+    --contact-form-row-padding: var(--base-size-60);
+    --contact-form-gutter: max(var(--base-size-40), (100% - var(--brand-Section-container-maxWidth)) / 2);
+
+    display: grid;
+    grid-template-columns: var(--contact-form-gutter) minmax(0, 5fr) minmax(0, 7fr) var(--contact-form-gutter);
+  }
+
+  .intro {
+    grid-area: 1 / 2;
+    border-inline: var(--contact-form-rule);
+    border-block-end: 0;
+  }
+
+  .stickyIntroPanel {
+    position: sticky;
+    inset-block-start: 0;
+  }
+
+  .benefits {
+    border-block-start: var(--contact-form-rule);
+  }
+
+  .benefits,
+  .support {
+    inline-size: auto;
+    border-inline: 0;
+  }
+
+  .layout .title {
+    padding: var(--contact-form-row-padding) var(--contact-form-inset);
+    border-block-end: 0;
+  }
+
+  .heading {
+    max-inline-size: 11ch;
+  }
+
+  .jump {
+    display: none;
+  }
+
+  .benefitContent {
+    gap: var(--base-size-32);
+  }
+
+  .support {
+    border-block-end: var(--contact-form-rule);
+  }
+
+  .form {
+    grid-area: 1 / 3;
+    border-block-start: 0;
+    padding-inline: var(--contact-form-inset);
+  }
+
+  .layout .partners {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+    padding-inline: var(--contact-form-gutter);
+    border-block-start: var(--contact-form-rule);
+  }
+}

@@ -14,6 +14,10 @@
   transition: var(--brand-control-animation-duration) var(--brand-control-animation-easing);
 }
 
+.field:hover {
+  border-color: var(--brand-control-color-border-hover);
+}
+
 .field:focus-within {
   border-color: var(--brand-control-color-focus);
   box-shadow: 0 0 0 1px var(--brand-control-color-focus);
