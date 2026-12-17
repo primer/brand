@@ -1,0 +1,77 @@
+.formPanel {
+  padding: var(--base-size-48) var(--base-size-20) var(--base-size-60);
+}
+
+.formHeading {
+  margin-block-end: var(--base-size-40);
+  text-align: start;
+  scroll-margin-block-start: var(--base-size-24);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--base-size-32);
+}
+
+.fieldLabel {
+  min-block-size: var(--base-size-20);
+}
+
+.input {
+  font-size: var(--brand-text-size-200);
+}
+
+.consent {
+  line-height: 1.625; /* TODO: No shared token matches Figma's 26px body line-height. */
+}
+
+.consentControl {
+  column-gap: var(--base-size-12);
+  margin-block-end: calc(-1 * var(--base-size-8));
+}
+
+.captcha {
+  min-block-size: calc(var(--base-size-128) + var(--base-size-80));
+  border-radius: var(--brand-borderRadius-large);
+  background-color: var(--brand-color-border-muted);
+  color: var(--brand-color-accent-primary);
+  margin-block-end: var(--base-size-4);
+}
+
+.errorSummary {
+  color: var(--brand-color-danger-fg);
+  background-color: var(--brand-color-danger-subtle);
+  border: var(--brand-borderWidth-thin) solid var(--brand-color-danger-fg);
+  border-radius: var(--brand-borderRadius-medium);
+}
+
+@media screen and (min-width: 63.25rem) {
+  .formPanel {
+    display: grid;
+    min-block-size: 100%;
+    padding: 0 var(--base-size-40);
+  }
+
+  .panel {
+    align-self: start;
+    padding-block-start: var(--base-size-64);
+    margin-block-end: var(--base-size-80);
+  }
+
+  .formPanel:has(> .sticky) {
+    /* Leave room to scroll even when the form is taller than the article beside it. */
+    grid-template-rows: 1fr var(--base-size-80);
+  }
+
+  .sticky {
+    position: sticky;
+    inset-block-start: 0;
+  }
+}
+
+@media screen and (min-width: 80rem) {
+  .formPanel {
+    padding-inline: var(--base-size-60);
+  }
+}
