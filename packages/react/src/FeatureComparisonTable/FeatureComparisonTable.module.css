@@ -255,7 +255,7 @@
 
 .FeatureComparisonTable__itemContent--hasLabel {
   grid-row: 2 / span 4;
-  border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
 }
 
 .FeatureComparisonTable__labelCell {
@@ -271,7 +271,7 @@
 .FeatureComparisonTable__labelCell::before {
   position: absolute;
   inset: 0;
-  border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
+  border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
   content: '';
   pointer-events: none;
 }

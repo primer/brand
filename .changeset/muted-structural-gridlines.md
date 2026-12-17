@@ -3,4 +3,4 @@
 '@primer/brand-css': patch
 ---
 
-Use muted borders for structural gridlines and separators in `PricingOptions`, `FeatureComparisonTable`, `MinimalFooter`, `AnchorNav`, and `Prose`.
+Use muted borders for internal `PricingOptions` dividers on default backgrounds and for `AnchorNav` and `Prose` separators.
