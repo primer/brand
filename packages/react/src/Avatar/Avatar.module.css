@@ -1,5 +1,6 @@
 .Avatar {
   display: inline-block;
+  flex-shrink: 0;
   overflow: hidden;
   width: var(--base-size-40);
   height: var(--base-size-40);

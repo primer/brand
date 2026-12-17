@@ -19,6 +19,18 @@
       "easing": {
         "value": "cubic-bezier(0.01, 0.73, 0.08, 0.93)"
       }
+    },
+    "focus": {
+      "borderRadius": {
+        "value": "var(--brand-borderRadius-medium)"
+      }
+    },
+    "minimal": {
+      "focus": {
+        "offset": {
+          "value": "var(--base-size-12)"
+        }
+      }
     }
   }
 }

@@ -12,6 +12,7 @@ declare const styles: {
   readonly "filterPanel": string;
   readonly "filtersToggle": string;
   readonly "filtersToggleActive": string;
+  readonly "stickyFilterForm": string;
 };
 export = styles;
 

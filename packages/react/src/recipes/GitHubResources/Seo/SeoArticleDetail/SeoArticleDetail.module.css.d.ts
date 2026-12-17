@@ -1,0 +1,31 @@
+declare const styles: {
+  readonly "article": string;
+  readonly "body": string;
+  readonly "card": string;
+  readonly "centeredArticle": string;
+  readonly "centeredHero": string;
+  readonly "container": string;
+  readonly "content": string;
+  readonly "cta": string;
+  readonly "ctaBanner": string;
+  readonly "ctaDescription": string;
+  readonly "date": string;
+  readonly "faq": string;
+  readonly "faqHeading": string;
+  readonly "featured": string;
+  readonly "featuredLabel": string;
+  readonly "footer": string;
+  readonly "hero": string;
+  readonly "heroHeading": string;
+  readonly "heroImage": string;
+  readonly "imageHero": string;
+  readonly "lead": string;
+  readonly "page": string;
+  readonly "prose": string;
+  readonly "sidebar": string;
+  readonly "sidebarContent": string;
+  readonly "stickySidebar": string;
+  readonly "toc": string;
+};
+export = styles;
+

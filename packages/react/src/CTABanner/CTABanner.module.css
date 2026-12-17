@@ -75,7 +75,8 @@
 }
 
 .CTABanner-container {
-  padding: var(--base-size-64) var(--base-size-20);
+  padding-block: calc(var(--base-size-64) - var(--base-size-8));
+  padding-inline: var(--base-size-20);
   z-index: 1;
   width: 100%;
   box-sizing: border-box;
@@ -149,7 +150,8 @@
 /* Medium breakpoint and up */
 @media screen and (min-width: 48rem) {
   .CTABanner-container {
-    padding: var(--base-size-80) var(--base-size-36);
+    padding-block: calc(var(--base-size-80) - var(--base-size-8));
+    padding-inline: var(--base-size-36);
   }
 
   .CTABanner--variant-balanced .CTABanner-container {
@@ -179,7 +181,8 @@
     --CTABanner-content-gap: var(--base-size-32);
   }
   .CTABanner-container {
-    padding: var(--base-size-96) var(--base-size-64);
+    padding-block: var(--base-size-88);
+    padding-inline: var(--base-size-60);
     max-width: 100%;
   }
 

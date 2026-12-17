@@ -7,73 +7,84 @@ import {test, expect} from '@playwright/test'
 
 // eslint-disable-next-line i18n-text/no-en
 test.describe('Visual Comparison: EbooksCategoryIndex', () => {
-  test('EbooksCategoryIndex / Ebooks & whitepapers', async ({page}) => {
+  test('EbooksCategoryIndex / Default', async ({page}) => {
     await page.goto(
       'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-category-index--ebooks-and-whitepapers&viewMode=story',
       {waitUntil: 'networkidle'},
     )
     await page.locator('body.sb-show-main').waitFor({state: 'visible'})
 
-    await page.waitForTimeout(3200)
+    await page.waitForTimeout(500)
+    await expect(page).toHaveScreenshot({fullPage: true})
+  })
+
+  test('EbooksCategoryIndex / No results', async ({page}) => {
+    await page.goto(
+      'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-category-index--no-results&viewMode=story',
+      {waitUntil: 'networkidle'},
+    )
+    await page.locator('body.sb-show-main').waitFor({state: 'visible'})
+
+    await page.waitForTimeout(500)
     await expect(page).toHaveScreenshot({fullPage: true})
   })
 
   // eslint-disable-next-line i18n-text/no-en
-  test.describe('Tablet viewport test for Ebooks & whitepapers tablet', () => {
-    test.use({viewport: {width: 834, height: 1112}})
-    test('EbooksCategoryIndex / Ebooks & whitepapers tablet', async ({page}) => {
-      await page.goto(
-        'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-category-index--ebooks-and-whitepapers-tablet&viewMode=story',
-        {waitUntil: 'networkidle'},
-      )
-      await page.locator('body.sb-show-main').waitFor({state: 'visible'})
-
-      await page.waitForTimeout(3200)
-      await expect(page).toHaveScreenshot({fullPage: true})
-    })
-  })
-
-  // eslint-disable-next-line i18n-text/no-en
-  test.describe('Mobile viewport test for Ebooks & whitepapers narrow', () => {
+  test.describe('Mobile viewport test for Narrow', () => {
     test.use({viewport: {width: 360, height: 800}})
-    test('EbooksCategoryIndex / Ebooks & whitepapers narrow', async ({page}) => {
+    test('EbooksCategoryIndex / Narrow', async ({page}) => {
       await page.goto(
         'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-category-index--ebooks-and-whitepapers-narrow&viewMode=story',
         {waitUntil: 'networkidle'},
       )
       await page.locator('body.sb-show-main').waitFor({state: 'visible'})
 
-      await page.waitForTimeout(3200)
+      await page.waitForTimeout(500)
       await expect(page).toHaveScreenshot({fullPage: true})
     })
   })
 
   // eslint-disable-next-line i18n-text/no-en
-  test.describe('Mobile viewport test for Ebooks & whitepapers narrow filters open', () => {
+  test.describe('Mobile viewport test for Narrow with filters open', () => {
     test.use({viewport: {width: 360, height: 800}})
-    test('EbooksCategoryIndex / Ebooks & whitepapers narrow filters open', async ({page}) => {
+    test('EbooksCategoryIndex / Narrow with filters open', async ({page}) => {
       await page.goto(
         'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-category-index--ebooks-and-whitepapers-narrow-filters-open&viewMode=story',
         {waitUntil: 'networkidle'},
       )
       await page.locator('body.sb-show-main').waitFor({state: 'visible'})
 
-      await page.waitForTimeout(3200)
+      await page.waitForTimeout(500)
       await expect(page).toHaveScreenshot({fullPage: true})
     })
   })
 
   // eslint-disable-next-line i18n-text/no-en
-  test.describe('Tablet viewport test for Ebooks & whitepapers tablet filters open', () => {
+  test.describe('Tablet viewport test for Tablet', () => {
     test.use({viewport: {width: 834, height: 1112}})
-    test('EbooksCategoryIndex / Ebooks & whitepapers tablet filters open', async ({page}) => {
+    test('EbooksCategoryIndex / Tablet', async ({page}) => {
+      await page.goto(
+        'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-category-index--ebooks-and-whitepapers-tablet&viewMode=story',
+        {waitUntil: 'networkidle'},
+      )
+      await page.locator('body.sb-show-main').waitFor({state: 'visible'})
+
+      await page.waitForTimeout(500)
+      await expect(page).toHaveScreenshot({fullPage: true})
+    })
+  })
+
+  // eslint-disable-next-line i18n-text/no-en
+  test.describe('Tablet viewport test for Tablet with filters open', () => {
+    test.use({viewport: {width: 834, height: 1112}})
+    test('EbooksCategoryIndex / Tablet with filters open', async ({page}) => {
       await page.goto(
         'http://localhost:6006/iframe.html?args=&id=recipes-github-resources-category-index--ebooks-and-whitepapers-tablet-filters-open&viewMode=story',
         {waitUntil: 'networkidle'},
       )
       await page.locator('body.sb-show-main').waitFor({state: 'visible'})
 
-      await page.waitForTimeout(3200)
+      await page.waitForTimeout(500)
       await expect(page).toHaveScreenshot({fullPage: true})
     })
   })
