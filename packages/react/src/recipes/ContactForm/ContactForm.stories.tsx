@@ -94,7 +94,17 @@ export const Default: StoryObj = {
 
     return (
       <Box backgroundColor="default">
-        <SubdomainNavBar title="" variant="featured" fixed={false} className={styles.nav}>
+        <SubdomainNavBar
+          title=""
+          variant="featured"
+          fixed={false}
+          className={styles.nav}
+          menuLabels={{
+            menuLabel: t('menuLabel'),
+            closeLabel: t('closeLabel'),
+            overflowMenuLabel: t('overflowMenuLabel'),
+          }}
+        >
           <SubdomainNavBar.Link href="https://github.com/why-github">{t('whyGitHub')}</SubdomainNavBar.Link>
           <SubdomainNavBar.Link href="https://github.com/features">{t('products')}</SubdomainNavBar.Link>
           <SubdomainNavBar.Link href="https://github.com/solutions">{t('solutions')}</SubdomainNavBar.Link>
@@ -128,6 +138,7 @@ export const Default: StoryObj = {
                 <Button
                   as="a"
                   href={`#${formId}`}
+                  target="_self"
                   variant="secondary"
                   trailingVisual={<ArrowDownIcon />}
                   className={styles.jump}

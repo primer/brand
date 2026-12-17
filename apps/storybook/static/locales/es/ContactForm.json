@@ -43,5 +43,8 @@
   "search": "Buscar",
   "fieldRequired": "Este campo es obligatorio.",
   "invalidEmail": "Introduce una dirección de correo electrónico del trabajo válida.",
-  "errorSummary": "Los siguientes campos contienen errores:"
+  "errorSummary": "Los siguientes campos contienen errores:",
+  "menuLabel": "Menú",
+  "closeLabel": "Cerrar",
+  "overflowMenuLabel": "Más"
 }

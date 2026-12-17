@@ -4,7 +4,7 @@ module.exports = {
       border: {
         default: {
           value: 'var(--brand-color-border-default)',
-          dark: 'var(--brand-color-border-default)',
+          dark: 'var(--base-color-scale-gray-3)',
         },
         hover: {
           value: 'var(--base-color-scale-gray-7)',

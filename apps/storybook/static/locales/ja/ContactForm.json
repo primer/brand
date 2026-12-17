@@ -43,5 +43,8 @@
   "search": "検索",
   "fieldRequired": "この項目は必須です。",
   "invalidEmail": "有効な勤務先のメールアドレスを入力してください。",
-  "errorSummary": "次の項目にエラーがあります："
+  "errorSummary": "次の項目にエラーがあります：",
+  "menuLabel": "メニュー",
+  "closeLabel": "閉じる",
+  "overflowMenuLabel": "その他"
 }

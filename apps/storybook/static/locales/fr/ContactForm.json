@@ -43,5 +43,8 @@
   "search": "Rechercher",
   "fieldRequired": "Ce champ est obligatoire.",
   "invalidEmail": "Veuillez saisir une adresse e-mail professionnelle valide.",
-  "errorSummary": "Les champs suivants contiennent des erreurs :"
+  "errorSummary": "Les champs suivants contiennent des erreurs :",
+  "menuLabel": "Menu",
+  "closeLabel": "Fermer",
+  "overflowMenuLabel": "Plus"
 }

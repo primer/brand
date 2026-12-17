@@ -43,5 +43,8 @@
   "search": "Search",
   "fieldRequired": "This field is required.",
   "invalidEmail": "Please enter a valid work email address.",
-  "errorSummary": "The following fields have errors:"
+  "errorSummary": "The following fields have errors:",
+  "menuLabel": "Menu",
+  "closeLabel": "Close",
+  "overflowMenuLabel": "More"
 }

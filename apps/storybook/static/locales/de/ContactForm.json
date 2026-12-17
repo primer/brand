@@ -43,5 +43,8 @@
   "search": "Suchen",
   "fieldRequired": "Dieses Feld ist erforderlich.",
   "invalidEmail": "Bitte gib eine gültige geschäftliche E-Mail-Adresse ein.",
-  "errorSummary": "Die folgenden Felder enthalten Fehler:"
+  "errorSummary": "Die folgenden Felder enthalten Fehler:",
+  "menuLabel": "Menü",
+  "closeLabel": "Schließen",
+  "overflowMenuLabel": "Mehr"
 }
