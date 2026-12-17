@@ -1,3 +1,10 @@
+/* !important overrides dark-mode font smoothing set by child components. */
+.page,
+.page * {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
 .container {
   max-inline-size: var(--brand-Section-container-maxWidth);
   margin-inline: auto;
@@ -40,12 +47,10 @@
   padding: var(--base-size-40) var(--base-size-20);
 }
 
-/* Long localized words must wrap on narrow screens. */
 .heroHeading {
   overflow-wrap: anywhere;
 }
 
-/* Stacked art sits directly below the copy padding instead of Hero's 40px row gap. */
 .hero > div {
   --brand-Grid-spacing-row: 0;
 }
@@ -72,7 +77,6 @@
   align-self: stretch;
 }
 
-/* ButtonGroup is inline-flex, so it needs a width for the block button to fill. */
 .jumpToFormGroup {
   inline-size: 100%;
 }
@@ -121,59 +125,6 @@
   border-block: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
-.copiedIcon {
-  color: var(--brand-color-accent-primary);
-}
-
-.formPanel {
-  padding: var(--base-size-48) var(--base-size-20) var(--base-size-60);
-}
-
-.formHeading {
-  margin-block-end: var(--base-size-40);
-  text-align: start;
-  scroll-margin-block-start: var(--base-size-24);
-}
-
-.form {
-  display: grid;
-  gap: var(--base-size-32);
-}
-
-.fieldLabel {
-  min-block-size: var(--base-size-20);
-}
-
-/* The design's 48px controls use the large text size with medium control height. */
-.input {
-  font-size: var(--brand-text-size-200);
-}
-
-.consent {
-  line-height: 1.625; /* TODO: No shared token matches Figma's 26px body line-height. */
-}
-
-.consentControl {
-  column-gap: var(--base-size-12);
-  margin-block-end: calc(-1 * var(--base-size-8));
-}
-
-.captcha {
-  min-block-size: calc(var(--base-size-128) + var(--base-size-80));
-  border-radius: var(--brand-borderRadius-large);
-  background-color: var(--brand-color-border-muted);
-  color: var(--brand-color-accent-primary);
-  margin-block-end: var(--base-size-4);
-}
-
-/* This is a copy of banner from github.com/enterprise/contact. Demo only */
-.errorSummary {
-  color: var(--brand-color-danger-fg);
-  background-color: var(--brand-color-danger-subtle);
-  border: var(--brand-borderWidth-thin) solid var(--brand-color-danger-fg);
-  border-radius: var(--brand-borderRadius-medium);
-}
-
 .related {
   inline-size: calc(100% - var(--base-size-40));
 }
@@ -197,7 +148,6 @@
   margin-block-end: var(--base-size-20);
 }
 
-/* Inset columns get gridline borders; narrow screens stay flush and unbordered. */
 @media screen and (min-width: 48rem) {
   .container,
   .hero > div {
@@ -263,15 +213,6 @@
     border-block-end: 0;
   }
 
-  .formPanel {
-    padding: var(--base-size-64) var(--base-size-40) var(--base-size-80);
-  }
-
-  .stickyFormPanel {
-    position: sticky;
-    inset-block-start: 0;
-  }
-
   .resourcesIntro {
     padding-block: var(--base-size-88);
   }
@@ -286,7 +227,6 @@
     padding-inline-end: var(--base-size-80);
   }
 
-  .formPanel,
   .card {
     padding-inline: var(--base-size-60);
   }
