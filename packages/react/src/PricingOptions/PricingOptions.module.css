@@ -108,6 +108,10 @@
     border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
   }
 
+  .PricingOptions--layout-default.PricingOptions--has-gridlines .PricingOptions__label-cell--empty {
+    border-block-end-color: var(--brand-color-border-muted);
+  }
+
   .PricingOptions--layout-default .PricingOptions__item:first-child .PricingOptions__label-cell {
     margin-inline-start: calc(var(--brand-pricing-options-container-padding-inline) * -1);
     padding-inline-start: var(--brand-pricing-options-container-padding-inline);
@@ -348,7 +352,7 @@
     inset-inline: 0;
     inset-block: 0;
     width: var(--brand-borderWidth-thin);
-    background-color: var(--brand-color-border-subtle);
+    background-color: var(--brand-pricing-options-divider-color);
     margin-inline-start: calc(var(--brand-PricingOptions-item-gap) / 2 * -1);
   }
 
@@ -362,6 +366,7 @@
   .PricingOptions--layout-default.PricingOptions--has-labels
     .PricingOptions__item--has-label
     + .PricingOptions__item::before {
+    background-color: var(--brand-color-border-subtle);
     grid-row-start: auto;
     inset-block-start: 0;
   }
@@ -425,8 +430,15 @@
 /* ---------------------------------------------------------- */
 
 .PricingOptions__item {
+  --brand-pricing-options-divider-color: var(--brand-color-border-muted);
+
   display: grid;
   grid-template-areas: var(--brand-pricing-options-template-areas);
+}
+
+.PricingOptions__item--has-label,
+.PricingOptions--layout-cards .PricingOptions__item {
+  --brand-pricing-options-divider-color: var(--brand-color-border-subtle);
 }
 
 @media (min-width: 63.25rem) {
@@ -717,7 +729,7 @@
   inset-inline-start: calc(var(--brand-pricing-options-item-padding-inline, 0px) * -1);
   inset-inline-end: calc(var(--brand-pricing-options-item-padding-inline, 0px) * -1);
   height: var(--brand-borderWidth-thin);
-  background-color: var(--brand-color-border-subtle);
+  background-color: var(--brand-pricing-options-divider-color);
 }
 
 /* Default layout: extend dividers into column gap */

@@ -177,8 +177,8 @@ export const WithGridLines: Story = {
     const {t} = useTranslation('PricingOptions')
 
     return (
-      <Box borderBlockStartWidth="thin" borderColor="subtle" borderStyle="solid" marginBlockStart="spacious">
-        <Box backgroundColor="default" borderBlockEndWidth="thin" borderColor="subtle" borderStyle="solid">
+      <Box borderBlockStartWidth="thin" borderColor="muted" borderStyle="solid" marginBlockStart="spacious">
+        <Box backgroundColor="default" borderBlockEndWidth="thin" borderColor="muted" borderStyle="solid">
           <Grid>
             <Grid.Column span={12}>
               <PricingOptions hasGridLines style={{marginBlock: 'calc(var(--brand-borderWidth-thin) * -1)'}}>

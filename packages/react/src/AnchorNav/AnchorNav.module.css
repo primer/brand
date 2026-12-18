@@ -19,7 +19,7 @@
   inset-inline: 0;
   z-index: 91; /* must be higher than subdomain nav bar */
   background-color: var(--brand-color-canvas-default);
-  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
 .AnchorNav--no-bg-scroll {
@@ -137,7 +137,7 @@
   gap: var(--base-size-16);
   margin-inline: calc(var(--base-size-16) * -1);
   padding: var(--base-size-24) var(--base-size-16) var(--base-size-16);
-  border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
 .AnchorNav-link {
