@@ -6,7 +6,8 @@
   color: var(--brand-control-color-fg-default);
   background-color: var(--brand-color-canvas-default);
   border: none;
-  border-radius: var(--brand-borderRadius-medium);
+  /* Sits inside the wrapper border, so its corners must be smaller to meet that border without a gap. */
+  border-radius: calc(var(--brand-borderRadius-medium) - var(--brand-borderWidth-thin));
   line-height: var(--brand-text-lineHeight-100);
   transition: var(--brand-control-animation-duration) var(--brand-control-animation-easing);
   transition-property: color, background-color, box-shadow;
@@ -74,10 +75,6 @@
  * TextInput wrapper
  */
 
-.TextInput-wrapper--disabled {
-  border-color: var(--brand-control-color-border-disabled);
-}
-
 .TextInput-wrapper {
   font-family: var(--brand-body-fontFamily);
   display: inline-flex;
@@ -86,10 +83,6 @@
   border-radius: var(--brand-borderRadius-medium);
   transition: var(--brand-control-animation-duration) var(--brand-control-animation-easing);
   transition-property: border;
-}
-
-.TextInput-wrapper--invisible {
-  border-color: transparent;
 }
 
 .TextInput-wrapper--fullWidth {
@@ -103,6 +96,18 @@
 
 .TextInput-wrapper--monospace {
   font-family: var(--brand-fontStack-monospace);
+}
+
+.TextInput-wrapper:where(:hover) {
+  border-color: var(--brand-control-color-border-hover);
+}
+
+.TextInput-wrapper--disabled {
+  border-color: var(--brand-control-color-border-disabled);
+}
+
+.TextInput-wrapper--invisible {
+  border-color: transparent;
 }
 
 .TextInput-wrapper:focus-within {
@@ -130,6 +135,10 @@
 .TextInput-wrapper--error,
 .TextInput-wrapper--error.TextInput-wrapper--disabled {
   border-color: var(--brand-color-danger-fg);
+}
+
+.TextInput-wrapper--error .TextInput:not([disabled]) {
+  background-color: var(--brand-control-color-canvas-error);
 }
 
 /*

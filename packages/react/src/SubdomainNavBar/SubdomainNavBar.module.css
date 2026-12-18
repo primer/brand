@@ -1117,6 +1117,10 @@
     padding: 0;
   }
 
+  .SubdomainNavBar .SubdomainNavBar-inner-container.SubdomainNavBar-inner-container--centered {
+    max-width: 1280px;
+  }
+
   .SubdomainNavBar .SubdomainNavBar-title-area {
     height: 100%;
     max-width: none;

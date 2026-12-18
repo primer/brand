@@ -7,7 +7,8 @@
   cursor: pointer;
   background-color: var(--brand-color-canvas-default);
   border: none;
-  border-radius: var(--brand-borderRadius-medium);
+  /* Sits inside the wrapper border, so its corners must be smaller to meet that border without a gap. */
+  border-radius: calc(var(--brand-borderRadius-medium) - var(--brand-borderWidth-thin));
   line-height: var(--brand-text-lineHeight-200);
   transition: var(--brand-control-animation-duration) var(--brand-control-animation-easing);
   transition-property: color, background-color, box-shadow, border-color;
@@ -122,12 +123,16 @@
   place-self: center flex-end;
 }
 
-.Select-wrapper--disabled {
-  border-color: var(--brand-control-color-border-disabled);
-}
-
 .Select-wrapper--fullWidth {
   width: 100%;
+}
+
+.Select-wrapper:where(:hover) {
+  border-color: var(--brand-control-color-border-hover);
+}
+
+.Select-wrapper--disabled {
+  border-color: var(--brand-control-color-border-disabled);
 }
 
 /*
@@ -140,6 +145,10 @@
 
 .Select--error {
   border-color: var(--brand-color-danger-fg);
+}
+
+.Select--error .Select:not([disabled]) {
+  background-color: var(--brand-control-color-canvas-error);
 }
 
 /* Remove all animations, transitions and smooth scroll for people that prefer not to see them */

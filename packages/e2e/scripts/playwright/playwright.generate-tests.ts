@@ -138,6 +138,9 @@ const waitForTimeoutLookup = {
   'recipes-flexsuite-overview--ai': 4000, // for the animation to complete
   'recipes-flexsuite-category--security': 4000, // for the animation to complete,
   'recipes-flexsuite-details--ai': 7000, // for the youtube video posters to load
+  'recipes-contact-form--default': 3200,
+  'recipes-contact-form--narrow': 3200,
+  'recipes-contact-form--tablet': 3200,
   'components-textcursoranimation-features--animated-with-long-delay': 4000, // for the animation
   'components-textcursoranimation-features--with-initial-text': 4000, // for the animation
 }

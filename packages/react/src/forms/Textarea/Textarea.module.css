@@ -6,7 +6,8 @@
   color: var(--brand-control-color-fg-default);
   background-color: var(--brand-color-canvas-default);
   border: none;
-  border-radius: var(--brand-borderRadius-medium);
+  /* Sits inside the wrapper border, so its corners must be smaller to meet that border without a gap. */
+  border-radius: calc(var(--brand-borderRadius-medium) - var(--brand-borderWidth-thin));
   line-height: var(--brand-text-lineHeight-100);
   transition: var(--brand-control-animation-duration) var(--brand-control-animation-easing);
   transition-property: color, background-color, box-shadow;
@@ -72,10 +73,6 @@
  * Textarea wrapper
  */
 
-.Textarea-wrapper--disabled {
-  border-color: var(--brand-control-color-border-disabled);
-}
-
 .Textarea-wrapper {
   font-family: var(--brand-body-fontFamily);
   display: inline-flex;
@@ -84,10 +81,6 @@
   border-radius: var(--brand-borderRadius-medium);
   transition: var(--brand-control-animation-duration) var(--brand-control-animation-easing);
   transition-property: border;
-}
-
-.Textarea-wrapper--invisible {
-  border-color: transparent;
 }
 
 .Textarea-wrapper--fullWidth {
@@ -100,6 +93,18 @@
 
 .Textarea-wrapper--monospace {
   font-family: var(--brand-fontStack-monospace);
+}
+
+.Textarea-wrapper:where(:hover) {
+  border-color: var(--brand-control-color-border-hover);
+}
+
+.Textarea-wrapper--disabled {
+  border-color: var(--brand-control-color-border-disabled);
+}
+
+.Textarea-wrapper--invisible {
+  border-color: transparent;
 }
 
 .Textarea-wrapper:focus-within {
@@ -127,6 +132,10 @@
 .Textarea-wrapper--error,
 .Textarea-wrapper--error.Textarea-wrapper--disabled {
   border-color: var(--brand-color-danger-fg);
+}
+
+.Textarea-wrapper--error .Textarea:not([disabled]) {
+  background-color: var(--brand-control-color-canvas-error);
 }
 
 /* Remove all animations, transitions and smooth scroll for people that prefer not to see them */
