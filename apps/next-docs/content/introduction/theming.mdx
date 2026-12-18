@@ -63,7 +63,7 @@ const Example = () => {
   }
 
   return (
-    <ThemeProvider colorMode={colorMode} style={{backgroundColor: 'var(--brand-color-canvas-default)'}}>
+    <ThemeProvider colorMode={colorMode} style={{backgroundColor: 'var(--brand-color-canvas-default)', width: '100%'}}>
       <River>
         <River.Visual>
           <img src="/images/placeholder.png" alt="placeholder, blank area with a gray background color" />
@@ -90,7 +90,7 @@ render(Example)
 
 Use `colorMode="auto"` to use the browser's system preference:
 
-```jsx
+```js
 <ThemeProvider colorMode="auto">
   <App />
 </ThemeProvider>
@@ -103,7 +103,7 @@ Use `colorMode="auto"` to use the browser's system preference:
 For tighter control over appearance - such as forcing areas of a layout to appear in dark mode - we recommend nesting `ThemeProvider` and explicitly applying a color mode.
 
 ```jsx live
-<Stack direction="vertical" padding="none">
+<Stack direction="vertical" padding="none" style={{width: '100%'}}>
   <ThemeProvider
     colorMode="dark"
     style={{
