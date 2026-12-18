@@ -1,5 +1,27 @@
 # @primer/react-brand
 
+## 0.83.1
+
+### Patch Changes
+
+- [#1550](https://github.com/primer/brand/pull/1550) [`18d81c8`](https://github.com/primer/brand/commit/18d81c83875b50eff67fbe864f6345a76b01a6c6) Thanks [@rezrah](https://github.com/rezrah)! - `Avatar` no longer shrinks inside flex layouts. It maintains its height and width.
+
+- [#1550](https://github.com/primer/brand/pull/1550) [`18d81c8`](https://github.com/primer/brand/commit/18d81c83875b50eff67fbe864f6345a76b01a6c6) Thanks [@rezrah](https://github.com/rezrah)! - Added `--brand-Card-focus-borderRadius` and `--brand-Card-minimal-focus-offset` tokens to customize the `Card` focus outline. Cards inside `GridlineGroup` now show square focus outlines that align with the gridlines.
+
+- [#1556](https://github.com/primer/brand/pull/1556) [`d00ead5`](https://github.com/primer/brand/commit/d00ead5b08f6c54c9f47df8a4b1059f8bbfa9ff4) Thanks [@rezrah](https://github.com/rezrah)! - Fixed `SubdomainNavBar` so its content is centered at a maximum width of 1280px when `fullWidth` is `false`.
+
+- [#1550](https://github.com/primer/brand/pull/1550) [`18d81c8`](https://github.com/primer/brand/commit/18d81c83875b50eff67fbe864f6345a76b01a6c6) Thanks [@rezrah](https://github.com/rezrah)! - Updated `CTABanner` default block padding. It now applies `56px` vertically on narrow viewports, `72px` on medium (tablet), and `88px` on wide (desktop).
+  Default inline padding on wide viewports changes from `64px` to `60px`.
+
+- [#1556](https://github.com/primer/brand/pull/1556) [`d00ead5`](https://github.com/primer/brand/commit/d00ead5b08f6c54c9f47df8a4b1059f8bbfa9ff4) Thanks [@rezrah](https://github.com/rezrah)! - Updated form control states in `TextInput`, `Select` and `Textarea` to match the latest designs.
+
+  - Default borders now use `--brand-color-border-default` in light mode. Dark mode uses `gray-3`, which meets 3:1 contrast against the control and surrounding canvas.
+  - Added a hover border colour, using the new `--brand-control-color-border-hover` token.
+  - Added a subtle error background, using the new `--brand-control-color-canvas-error` token.
+  - Updated the disabled border, background and text colours. The text colour changes in dark mode only.
+  - Fixed `TextInput` and `Textarea` ignoring `--brand-control-color-border-disabled`.
+  - Fixed a gap between the border and the background at the corners of `TextInput`, `Textarea` and `Select`, visible when the control has a tinted background.
+
 ## 0.83.0
 
 ### Minor Changes
