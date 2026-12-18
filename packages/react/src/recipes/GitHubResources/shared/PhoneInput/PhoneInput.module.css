@@ -28,10 +28,15 @@
   position: relative;
   inline-size: var(--base-size-112);
   block-size: 100%;
+  /* Removes the standalone trigger's minimum height, which overflows the field border. */
+  min-block-size: 0;
   background-color: transparent;
   border: 0;
+  /* Sits inside the field border, so its corners must be smaller to stay within that border. */
+  border-start-start-radius: calc(var(--brand-borderRadius-medium) - var(--brand-borderWidth-thin));
   border-start-end-radius: 0;
   border-end-end-radius: 0;
+  border-end-start-radius: calc(var(--brand-borderRadius-medium) - var(--brand-borderWidth-thin));
   font-variant-numeric: tabular-nums;
 }
 

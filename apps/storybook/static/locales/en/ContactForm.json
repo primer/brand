@@ -46,5 +46,12 @@
   "errorSummary": "The following fields have errors:",
   "menuLabel": "Menu",
   "closeLabel": "Close",
-  "overflowMenuLabel": "More"
+  "overflowMenuLabel": "More",
+  "searchResultsGroupLabel": "Results",
+  "searchResultsLabel": "Search results",
+  "searchWithTitle": "Search {{title}}",
+  "searchResultsHeading": "Results for “{{searchTerm}}”",
+  "searchResultsFor": "Results for {{searchTerm}}",
+  "searchSuggestions_one": "{{count}} suggestion.",
+  "searchSuggestions_other": "{{count}} suggestions."
 }

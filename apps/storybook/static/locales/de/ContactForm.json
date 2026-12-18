@@ -46,5 +46,12 @@
   "errorSummary": "Die folgenden Felder enthalten Fehler:",
   "menuLabel": "Menü",
   "closeLabel": "Schließen",
-  "overflowMenuLabel": "Mehr"
+  "overflowMenuLabel": "Mehr",
+  "searchResultsGroupLabel": "Ergebnisse",
+  "searchResultsLabel": "Suchergebnisse",
+  "searchWithTitle": "{{title}} durchsuchen",
+  "searchResultsHeading": "Ergebnisse für „{{searchTerm}}“",
+  "searchResultsFor": "Ergebnisse für {{searchTerm}}",
+  "searchSuggestions_one": "{{count}} Vorschlag.",
+  "searchSuggestions_other": "{{count}} Vorschläge."
 }

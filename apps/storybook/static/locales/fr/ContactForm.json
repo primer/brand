@@ -46,5 +46,12 @@
   "errorSummary": "Les champs suivants contiennent des erreurs :",
   "menuLabel": "Menu",
   "closeLabel": "Fermer",
-  "overflowMenuLabel": "Plus"
+  "overflowMenuLabel": "Plus",
+  "searchResultsGroupLabel": "Résultats",
+  "searchResultsLabel": "Résultats de recherche",
+  "searchWithTitle": "Rechercher dans {{title}}",
+  "searchResultsHeading": "Résultats pour « {{searchTerm}} »",
+  "searchResultsFor": "Résultats pour {{searchTerm}}",
+  "searchSuggestions_one": "{{count}} suggestion.",
+  "searchSuggestions_other": "{{count}} suggestions."
 }

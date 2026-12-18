@@ -114,6 +114,17 @@ export const Default: StoryObj = {
           <SubdomainNavBar.Link href="https://github.com/pricing">{t('pricing')}</SubdomainNavBar.Link>
           <SubdomainNavBar.Search
             placeholder={t('search')}
+            labels={{
+              searchLabel: t('search'),
+              closeLabel: t('closeLabel'),
+              resultsLabel: t('searchResultsGroupLabel'),
+              searchResultsLabel: t('searchResultsLabel'),
+              formatSearchWithTitle: title => t('searchWithTitle', {title}),
+              formatSearchTrigger: placeholder => placeholder,
+              formatResultsHeading: searchTerm => t('searchResultsHeading', {searchTerm}),
+              formatResultsLabel: searchTerm => t('searchResultsFor', {searchTerm}),
+              formatSuggestions: count => t('searchSuggestions', {count}),
+            }}
             keyboardShortcut="Command+k"
             shortcutLabel="⌘K"
             searchTerm=""

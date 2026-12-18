@@ -46,5 +46,12 @@
   "errorSummary": "次の項目にエラーがあります：",
   "menuLabel": "メニュー",
   "closeLabel": "閉じる",
-  "overflowMenuLabel": "その他"
+  "overflowMenuLabel": "その他",
+  "searchResultsGroupLabel": "結果",
+  "searchResultsLabel": "検索結果",
+  "searchWithTitle": "{{title}} を検索",
+  "searchResultsHeading": "「{{searchTerm}}」の結果",
+  "searchResultsFor": "{{searchTerm}} の結果",
+  "searchSuggestions_one": "{{count}} 件の候補。",
+  "searchSuggestions_other": "{{count}} 件の候補。"
 }

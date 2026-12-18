@@ -21,6 +21,10 @@
   padding: 0;
 }
 
+.intro {
+  border-block-end: var(--contact-form-rule);
+}
+
 .jump {
   align-self: flex-start;
 }
@@ -47,7 +51,7 @@
 }
 
 .form {
-  border-block-start: var(--contact-form-rule);
+  border-block-end: var(--contact-form-rule);
   display: grid;
   gap: var(--base-size-20);
   min-inline-size: 0;
@@ -132,10 +136,6 @@
     border-block-end: var(--contact-form-rule);
   }
 
-  .intro {
-    border-block-end: var(--contact-form-rule);
-  }
-
   .benefits {
     border-block-start: 0;
   }
@@ -191,6 +191,8 @@
 
   .intro {
     grid-area: 1 / 2;
+    /* Lets the support rule overlap the LogoSuite's top rule when the sticky panel reaches the bottom. */
+    margin-block-end: calc(var(--brand-borderWidth-thin) * -1);
     border-inline: var(--contact-form-rule);
     border-block-end: 0;
   }
@@ -233,7 +235,8 @@
 
   .form {
     grid-area: 1 / 3;
-    border-block-start: 0;
+    border-inline-end: var(--contact-form-rule);
+    border-block-end: 0;
     padding-inline: var(--contact-form-inset);
   }
 

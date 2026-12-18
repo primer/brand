@@ -46,5 +46,12 @@
   "errorSummary": "Los siguientes campos contienen errores:",
   "menuLabel": "Menú",
   "closeLabel": "Cerrar",
-  "overflowMenuLabel": "Más"
+  "overflowMenuLabel": "Más",
+  "searchResultsGroupLabel": "Resultados",
+  "searchResultsLabel": "Resultados de búsqueda",
+  "searchWithTitle": "Buscar en {{title}}",
+  "searchResultsHeading": "Resultados para “{{searchTerm}}”",
+  "searchResultsFor": "Resultados para {{searchTerm}}",
+  "searchSuggestions_one": "{{count}} sugerencia.",
+  "searchSuggestions_other": "{{count}} sugerencias."
 }
