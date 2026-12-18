@@ -111,14 +111,7 @@ function CarouselPaginationBase(
     keepActiveIndicatorVisible()
     const observer = new ResizeObserver(keepActiveIndicatorVisible)
     observer.observe(indicators)
-    const finishIndicatorTransition = (event: TransitionEvent) => {
-      if (event.target === activeIndicator && event.propertyName === 'width') keepActiveIndicatorVisible()
-    }
-    activeIndicator.addEventListener('transitionend', finishIndicatorTransition)
-    return () => {
-      observer.disconnect()
-      activeIndicator.removeEventListener('transitionend', finishIndicatorTransition)
-    }
+    return () => observer.disconnect()
   }, [currentIndex, itemCount])
 
   // Short circuit if the carousel has less than 2 items
@@ -151,11 +144,7 @@ function CarouselPaginationBase(
           if (!previousUnavailable) onChange(currentIndex === 0 ? itemCount - 1 : currentIndex - 1)
         }}
       />
-      <div
-        ref={indicatorsRef}
-        className={styles.CarouselPagination__indicators}
-        style={{'--carousel-pagination-item-count': itemCount} as React.CSSProperties}
-      >
+      <div ref={indicatorsRef} className={styles.CarouselPagination__indicators}>
         {Array.from({length: itemCount}, (_, index) => {
           const attributes = itemAttributesBuilder?.(index)
           const {className: itemClassName, onClick, ...itemAttributes} = attributes ?? {}

@@ -42,20 +42,6 @@ describe('CarouselPagination', () => {
     expect(getByRole('button', {name: 'Go to item 1'})).toHaveAttribute('aria-current', 'true')
   })
 
-  it('reserves strip width from the item count rather than the active transition', () => {
-    const {getByRole, rerender} = render(
-      <CarouselPagination aria-label="Choose item" itemCount={5} activeIndex={0} onChange={jest.fn()} />,
-    )
-    const indicators = getByRole('button', {name: 'Go to item 1'}).parentElement as HTMLDivElement
-    expect(indicators.style.getPropertyValue('--carousel-pagination-item-count')).toBe('5')
-
-    rerender(<CarouselPagination aria-label="Choose item" itemCount={5} activeIndex={3} onChange={jest.fn()} />)
-    expect(indicators.style.getPropertyValue('--carousel-pagination-item-count')).toBe('5')
-
-    rerender(<CarouselPagination aria-label="Choose item" itemCount={30} activeIndex={3} onChange={jest.fn()} />)
-    expect(indicators.style.getPropertyValue('--carousel-pagination-item-count')).toBe('30')
-  })
-
   it('loops only when requested', async () => {
     const user = userEvent.setup()
     const onChange = jest.fn()
@@ -98,38 +84,35 @@ describe('CarouselPagination', () => {
     const containerBounds = jest.spyOn(indicators, 'getBoundingClientRect').mockReturnValue({left: 100} as DOMRect)
     const indicatorBounds = Array.from(indicators.children, (indicator, index) =>
       jest.spyOn(indicator, 'getBoundingClientRect').mockImplementation(() => {
-        const selectedIndex = Array.from(indicators.children).findIndex(
-          item => item.getAttribute('aria-current') === 'true',
-        )
-        const left = 100 + index * 12 + (index > selectedIndex ? 9 : 0) - indicators.scrollLeft
-        return {left, right: left + (index === selectedIndex ? 15 : 6)} as DOMRect
+        const left = 100 + index * 24 - indicators.scrollLeft
+        return {left, right: left + 24} as DOMRect
       }),
     )
 
     try {
       rerender(<CarouselPagination aria-label="Choose item" itemCount={30} activeIndex={10} onChange={jest.fn()} />)
-      expect(indicators.scrollLeft).toBe(47)
+      expect(indicators.scrollLeft).toBe(188)
       rerender(<CarouselPagination aria-label="Choose item" itemCount={30} activeIndex={2} onChange={jest.fn()} />)
-      expect(indicators.scrollLeft).toBe(12)
+      expect(indicators.scrollLeft).toBe(24)
       rerender(<CarouselPagination aria-label="Choose item" itemCount={30} activeIndex={29} onChange={jest.fn()} />)
-      expect(indicators.scrollLeft).toBe(263)
+      expect(indicators.scrollLeft).toBe(620)
       rerender(<CarouselPagination aria-label="Choose item" itemCount={30} activeIndex={0} onChange={jest.fn()} />)
       expect(indicators.scrollLeft).toBe(0)
 
-      Object.defineProperty(indicators, 'clientWidth', {configurable: true, value: 36})
+      Object.defineProperty(indicators, 'clientWidth', {configurable: true, value: 50})
       rerender(<CarouselPagination aria-label="Choose item" itemCount={30} activeIndex={10} onChange={jest.fn()} />)
-      expect(indicators.scrollLeft).toBe(111)
+      expect(indicators.scrollLeft).toBe(238)
 
-      Object.defineProperty(indicators, 'clientWidth', {configurable: true, value: 20})
+      Object.defineProperty(indicators, 'clientWidth', {configurable: true, value: 30})
       rerender(<CarouselPagination aria-label="Choose item" itemCount={30} activeIndex={11} onChange={jest.fn()} />)
-      expect(indicators.scrollLeft).toBe(127)
+      expect(indicators.scrollLeft).toBe(258)
     } finally {
       containerBounds.mockRestore()
       for (const bounds of indicatorBounds) bounds.mockRestore()
     }
   })
 
-  it('realigns after the width transition or container resize without observing each animation frame', () => {
+  it('keeps the active and adjacent targets visible when the strip resizes', () => {
     const originalResizeObserver = global.ResizeObserver
     const resizeCallbacks = new Map<Element, ResizeObserverCallback>()
     const disconnect = jest.fn()
@@ -146,34 +129,21 @@ describe('CarouselPagination', () => {
       const indicator = getByRole('button', {name: 'Go to item 11'})
       const indicators = indicator.parentElement as HTMLDivElement
       let containerWidth = 100
-      let indicatorSpacing = 12
       Object.defineProperty(indicators, 'clientWidth', {configurable: true, get: () => containerWidth})
       jest.spyOn(indicators, 'getBoundingClientRect').mockReturnValue({left: 100} as DOMRect)
       for (const [index, item] of Array.from(indicators.children).entries()) {
         jest.spyOn(item, 'getBoundingClientRect').mockImplementation(() => {
-          const left = 100 + index * indicatorSpacing + (index > 10 ? 9 : 0) - indicators.scrollLeft
-          return {left, right: left + (index === 10 ? 15 : 6)} as DOMRect
+          const left = 100 + index * 24 - indicators.scrollLeft
+          return {left, right: left + 24} as DOMRect
         })
       }
 
-      const finishTransition = (propertyName = 'width') => {
-        const event = new Event('transitionend', {bubbles: true})
-        Object.defineProperty(event, 'propertyName', {value: propertyName})
-        act(() => indicator.dispatchEvent(event))
-      }
-
-      expect(resizeCallbacks.has(indicator)).toBe(false)
-      finishTransition('background-color')
-      expect(indicators.scrollLeft).toBe(0)
-      finishTransition()
-      expect(indicators.scrollLeft).toBe(47)
-      indicatorSpacing = 16
-      finishTransition()
-      expect(indicators.scrollLeft).toBe(91)
+      act(() => resizeCallbacks.get(indicators)?.([], {} as ResizeObserver))
+      expect(indicators.scrollLeft).toBe(188)
 
       containerWidth = 80
       act(() => resizeCallbacks.get(indicators)?.([], {} as ResizeObserver))
-      expect(indicators.scrollLeft).toBe(111)
+      expect(indicators.scrollLeft).toBe(208)
       unmount()
       expect(disconnect).toHaveBeenCalled()
     } finally {
