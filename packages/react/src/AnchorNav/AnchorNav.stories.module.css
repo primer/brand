@@ -8,7 +8,7 @@
 .section {
   min-block-size: 75vh;
   padding: var(--base-size-128) var(--base-size-24);
-  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+  border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-muted);
 }
 
 .playgroundSection {

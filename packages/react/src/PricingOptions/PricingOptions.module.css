@@ -108,6 +108,10 @@
     border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
   }
 
+  .PricingOptions--layout-default.PricingOptions--has-gridlines .PricingOptions__label-cell--empty {
+    border-block-end-color: var(--brand-color-border-muted);
+  }
+
   .PricingOptions--layout-default .PricingOptions__item:first-child .PricingOptions__label-cell {
     margin-inline-start: calc(var(--brand-pricing-options-container-padding-inline) * -1);
     padding-inline-start: var(--brand-pricing-options-container-padding-inline);
@@ -123,14 +127,14 @@
   .PricingOptions--layout-default.PricingOptions--has-gridlines
     .PricingOptions__item:first-child
     .PricingOptions__label-cell {
-    border-inline-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-inline-start: var(--brand-borderWidth-thin) solid var(--brand-pricing-options-frame-color);
   }
 
   .PricingOptions--layout-default .PricingOptions__item--has-label:last-child .PricingOptions__label-cell,
   .PricingOptions--layout-default.PricingOptions--has-gridlines
     .PricingOptions__item:last-child
     .PricingOptions__label-cell {
-    border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-inline-end: var(--brand-borderWidth-thin) solid var(--brand-pricing-options-frame-color);
   }
 
   /* Keep empty cells in the label row without highlighting their item */
@@ -178,7 +182,17 @@
 /* ---------------------------------------------------------- */
 
 .PricingOptions--layout-default {
+  --brand-pricing-options-frame-color: var(--brand-color-border-subtle);
+
   position: relative;
+}
+
+.PricingOptions--layout-default.PricingOptions--has-gridlines {
+  --brand-pricing-options-frame-color: var(--brand-color-border-muted);
+}
+
+.PricingOptions--layout-default.PricingOptions--has-gridlines .PricingOptions__item--has-label {
+  --brand-pricing-options-frame-color: var(--brand-color-border-subtle);
 }
 
 .PricingOptions--layout-default.PricingOptions--appearance-solid {
@@ -235,15 +249,27 @@
     inset-inline: calc(var(--brand-pricing-options-container-padding-inline) * -1);
     pointer-events: none;
     border: 0;
-    border-inline: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
-    border-block-end: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-inline: var(--brand-borderWidth-thin) solid var(--brand-pricing-options-frame-color);
+    border-block-end: var(--brand-borderWidth-thin) solid var(--brand-pricing-options-frame-color);
     z-index: 2;
   }
 
   .PricingOptions--layout-default:not(.PricingOptions--has-labels)::before {
     grid-row-start: 1;
     inset-block-start: 0;
-    border-block-start: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border-block-start: var(--brand-borderWidth-thin) solid var(--brand-pricing-options-frame-color);
+  }
+
+  .PricingOptions--layout-default.PricingOptions--has-gridlines:has(
+      > .PricingOptions__item--has-label:first-child
+    )::before {
+    border-inline-start-color: var(--brand-color-border-subtle);
+  }
+
+  .PricingOptions--layout-default.PricingOptions--has-gridlines:has(
+      > .PricingOptions__item--has-label:last-child
+    )::before {
+    border-inline-end-color: var(--brand-color-border-subtle);
   }
 }
 
@@ -269,7 +295,7 @@
 
   .PricingOptions--layout-default.PricingOptions--appearance-solid .PricingOptions__item {
     background-color: transparent;
-    border: solid var(--brand-borderWidth-thin) var(--brand-color-border-subtle);
+    border: solid var(--brand-borderWidth-thin) var(--brand-pricing-options-frame-color);
   }
 
   .PricingOptions--layout-default.PricingOptions--appearance-solid .PricingOptions__item--has-label {
@@ -293,7 +319,13 @@
     content: '';
     inset: 0;
     pointer-events: none;
-    border: var(--brand-borderWidth-thin) solid var(--brand-color-border-subtle);
+    border: var(--brand-borderWidth-thin) solid var(--brand-pricing-options-frame-color);
+  }
+
+  .PricingOptions--layout-default.PricingOptions--has-gridlines.PricingOptions--appearance-solid .PricingOptions__item,
+  .PricingOptions--layout-default.PricingOptions--has-gridlines.PricingOptions--appearance-gradient
+    .PricingOptions__item::after {
+    border-block-end-color: var(--brand-color-border-muted);
   }
 }
 
@@ -348,7 +380,7 @@
     inset-inline: 0;
     inset-block: 0;
     width: var(--brand-borderWidth-thin);
-    background-color: var(--brand-color-border-subtle);
+    background-color: var(--brand-pricing-options-divider-color);
     margin-inline-start: calc(var(--brand-PricingOptions-item-gap) / 2 * -1);
   }
 
@@ -362,6 +394,7 @@
   .PricingOptions--layout-default.PricingOptions--has-labels
     .PricingOptions__item--has-label
     + .PricingOptions__item::before {
+    background-color: var(--brand-color-border-subtle);
     grid-row-start: auto;
     inset-block-start: 0;
   }
@@ -425,8 +458,15 @@
 /* ---------------------------------------------------------- */
 
 .PricingOptions__item {
+  --brand-pricing-options-divider-color: var(--brand-color-border-muted);
+
   display: grid;
   grid-template-areas: var(--brand-pricing-options-template-areas);
+}
+
+.PricingOptions__item--has-label,
+.PricingOptions--layout-cards .PricingOptions__item {
+  --brand-pricing-options-divider-color: var(--brand-color-border-subtle);
 }
 
 @media (min-width: 63.25rem) {
@@ -717,7 +757,7 @@
   inset-inline-start: calc(var(--brand-pricing-options-item-padding-inline, 0px) * -1);
   inset-inline-end: calc(var(--brand-pricing-options-item-padding-inline, 0px) * -1);
   height: var(--brand-borderWidth-thin);
-  background-color: var(--brand-color-border-subtle);
+  background-color: var(--brand-pricing-options-divider-color);
 }
 
 /* Default layout: extend dividers into column gap */
