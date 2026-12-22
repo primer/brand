@@ -52,7 +52,21 @@ const sidebarLinks: ThemeProps['sidebarLinks'] = [
 ]
 
 const RootLayout: FC<{children: ReactNode}> = async ({children}) => {
-  const pageMap = await getPageMap()
+  const pageMap = (await getPageMap()).map(item => {
+    if (!('children' in item) || item.route !== '/layout') return item
+
+    return {
+      ...item,
+      children: item.children.map(child => {
+        if (!('children' in child)) return child
+
+        // Doctocat orders nested navigation using the folder's frontmatter, not its index page.
+        const index = child.children.find(entry => 'name' in entry && entry.name === 'index')
+        const position = index && 'frontMatter' in index ? index.frontMatter?.['menu-position'] : undefined
+        return {...child, frontMatter: {'menu-position': position ?? 0}}
+      }),
+    }
+  })
 
   return (
     <html
