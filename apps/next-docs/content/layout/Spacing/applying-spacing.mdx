@@ -1,0 +1,129 @@
+---
+title: Spacing
+description: Spacing establishes visual rhythm, reinforces relationships between elements, and creates a consistent structure across pages.
+keywords: ['layout', 'spacing', 'page building']
+show-tabs: true
+tab-label: Applying spacing
+toc-subheadings: true
+---
+
+import SpacingExamples from './spacing-examples'
+import spacingRoles from './images/spacing-roles.jpeg'
+import spacingRolesWebp from './images/spacing-roles.webp'
+import spacingRolesWebp2x from './images/spacing-roles-2x.webp'
+
+<style>{`#spacing-by-size + #small { margin-block-end: var(--base-size-16); }`}</style>
+
+## Page spacing
+
+Page spacing uses three sizes: Small, Medium, and Large. These sizes are applied in two ways:
+
+- **Inner padding:** Space within a module or section, including the distance between a section intro and its associated content.
+- **Separator:** Space between distinct modules or sections, establishing visual separation and hierarchy.
+
+<picture>
+  <source
+    type="image/webp"
+    srcSet={`${spacingRolesWebp.src} ${spacingRolesWebp.width}w, ${spacingRolesWebp2x.src} ${spacingRolesWebp2x.width}w`}
+    sizes="auto, 100vw"
+  />
+  <img
+    src={spacingRoles.src}
+    alt="An annotated page shows 60px of inner padding below the hero content and a 60px separator between two stacked rivers."
+    width={spacingRoles.width}
+    height={spacingRoles.height}
+    style={{width: '100%'}}
+    loading="lazy"
+  />
+</picture>
+
+### Responsive values
+
+Spacing adapts across breakpoints to maintain visual balance and hierarchy. Inner padding and separators scale independently to accommodate the available space.
+
+| Size   | Application   | Desktop | Tablet | Mobile |
+| ------ | ------------- | ------- | ------ | ------ |
+| Small  | Separator     | `60px`  | `48px` | `40px` |
+| Small  | Inner padding | `60px`  | `40px` | `32px` |
+| Medium | Separator     | `88px`  | `64px` | `60px` |
+| Medium | Inner padding | `80px`  | `60px` | `48px` |
+| Large  | Separator     | `112px` | `96px` | `80px` |
+
+Responsive values follow Primer Brand's Box and Stack breakpoints: Mobile (`narrow`), Tablet (`regular`), and Desktop (`wide`).
+
+### Applying spacing
+
+- Measure inner padding from the module boundary to its content, or from the last visible element of a section intro to its associated content.
+- Measure separators from the end of one content block to the beginning of the next.
+- Account for existing section padding when applying separators to avoid unintentionally doubling the space.
+- Use the established spacing values unless an exception is documented in these guidelines.
+
+<section aria-labelledby="spacing-by-size" style={{paddingBlockStart: 'var(--base-size-24)'}}>
+
+## Spacing by size
+
+### Small
+
+Use Small inner padding inside a module in relationship with our visible grid. For example, the hero, river, and testimonial each use Small for this padding.
+
+Use the Small separator to give the last component breathing room before the footer. Keep the Medium separator after a standalone closing CTA.
+
+<SpacingExamples example="splitHero" />
+
+<SpacingExamples example="centeredHero" />
+
+When stacking full-bleed rivers, use the Small separator between them so they don't blend together.
+
+<SpacingExamples example="rivers" />
+
+<SpacingExamples example="testimonial" />
+
+### Medium
+
+Medium is the default spacing size for separating standalone modules and connecting section intros to their associated content.
+
+<p>
+  <strong style={{fontWeight: 'var(--brand-text-weight-medium)'}}>Between modules</strong>
+</p>
+
+Use the Medium separator between standalone modules, regardless of whether they share a narrative or belong to separate sections. Apply spacing once per boundary, accounting for any existing section padding.
+
+When transitioning between background colors, both sections may require their own spacing to maintain sufficient padding within their respective backgrounds.
+
+<p>
+  <strong style={{fontWeight: 'var(--brand-text-weight-medium)'}}>Between section intros and content</strong>
+</p>
+
+Use Medium inner padding by default between a section intro and the content it introduces. Measure from the last visible element of the intro, whether a heading, description, or CTA, to the beginning of the associated content.
+
+Use Small inner padding instead when the storytelling benefits from closer proximity between the headline and the content it introduces, such as a group of cards or a pricing table.
+
+Heading size can help inform this decision. Heading 3 may pair well with Small, while Heading 4 generally retains Medium. However, the relationship between the headline and its associated content should take precedence over heading size.
+
+<SpacingExamples example="riverIntro" />
+
+<p>
+  <strong style={{fontWeight: 'var(--brand-text-weight-medium)'}}>Brand Divider</strong>
+</p>
+
+When a Brand Divider immediately follows a CTA Banner, treat it as part of the same module. Apply the Medium separator after the Brand Divider rather than between it and the CTA Banner.
+
+For standalone closing CTA Banners without a Brand Divider, apply the Medium separator directly after the CTA Banner.
+
+<SpacingExamples example="sections" />
+
+<SpacingExamples example="closingCta" />
+
+### Large
+
+Use Large exclusively as a separator when greater visual distinction between modules is needed. Reserve it for significant transitions in content or narrative where Medium does not provide sufficient separation.
+
+For example, the homepage uses Large to separate the activity cards from the Copilot desktop section.
+
+<SpacingExamples example="homepage" />
+
+<SpacingExamples example="riverAlignment" />
+
+Beyond module separation, the `112px` spacing value can also support horizontal grid alignment, as illustrated by the gutter between the river's media and text columns.
+
+</section>
