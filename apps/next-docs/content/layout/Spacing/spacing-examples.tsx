@@ -215,7 +215,7 @@ const examples = {
         jpeg: sectionsDesktopJpeg,
         webp: sectionsDesktopWebp,
         webp2x: sectionsDesktopWebp2x,
-        alt: 'A CTA with 88px padding above and below its content, then 88px before the next section intro and 80px between that intro and its cards.',
+        alt: 'A CTA Banner with 80px of inner padding above and below its content, an 88px separator after the Brand Divider, and 80px between the next intro and its cards.',
       },
       Tablet: {
         jpeg: sectionsTabletJpeg,
