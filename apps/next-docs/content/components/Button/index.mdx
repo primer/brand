@@ -8,9 +8,12 @@ thumbnail: '/images/thumbnails/button-thumbnail.png'
 thumbnail_darkMode: '/images/thumbnails/button-thumbnail-dark.png'
 ---
 
-import header from './images/button_header.png'
+import ButtonIllustration from './button-illustrations'
 
-<img src={header.src} alt="The different button types" />
+<ButtonIllustration
+  example="variants"
+  alt="Three button treatments: green Primary, gray Secondary, and outlined Tertiary."
+/>
 
 ## Usage
 
@@ -18,40 +21,40 @@ Buttons allow users to initiate an action or command when clicked. The button's 
 
 <DoDontContainer>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/83f703f5-d02c-45f1-82d2-e819613a6638" alt="" />
+    <ButtonIllustration example="singleLine" alt="The Enroll your repository label fits on one line." />
     <Caption>Keep button labels succinct with no line breaks.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/e0b67dea-712b-4483-9222-0b499e539415" alt="" />
+    <ButtonIllustration example="wrappedLabel" alt="The Enroll your repository label wraps onto two lines." />
     <Caption>Buttons should never contain line breaks and lose their button shape.</Caption>
   </Dont>
 </DoDontContainer>
 
 <DoDontContainer>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/96da1bd5-d537-40c1-9103-96254813648f" alt="" />
+    <ButtonIllustration example="keyboardFocus" alt="A blue focus ring outlines the button." />
     <Caption>Show focus styles on keyboard :focus</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/edc931cf-06ed-4814-8ad0-24a8344902c0" alt="" />
+    <ButtonIllustration example="customFocus" alt="A dashed outline replaces the default blue focus ring." />
     <Caption>Don't remove default button :focus styles.</Caption>
   </Dont>
 </DoDontContainer>
 
 <DoDontContainer>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/56824212-3622-4546-b437-53dbced734a6" alt="" />
+    <ButtonIllustration example="sentenceCase" alt="A button reads Join for free in sentence case." />
     <Caption>Use sentence case for labels.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/515e833e-fad2-44fd-aae8-fae6301974c1" alt="" />
+    <ButtonIllustration example="allCaps" alt="A button reads JOIN FOR FREE in all caps." />
     <Caption>Don't use all-caps or other text formats.</Caption>
   </Dont>
 </DoDontContainer>
 
 ## Anatomy
 
-![An image showing the different parts of a button with annotations.](https://github.com/primer/brand/assets/6951037/ef74e834-2650-424e-b382-bdcd4a09c113)
+<ButtonIllustration example="anatomy" alt="A button with callouts for its leading visual, text, and trailing visual." />
 
 ## Options
 
@@ -59,55 +62,67 @@ Buttons allow users to initiate an action or command when clicked. The button's 
 
 #### Primary
 
-Primary buttons have top priority in visual hierarchy, and using too many of them on a single view dilutes their effectiveness. We recommend to limit the primary button to one button per view, and place it in the visible section, whenever possible, to indicate its emphasis relative to other actions. Use multiple primary buttons only when the action is repeated in multiple places of the same page. E,g a "Log in" button in the header and in the footer area.
+Primary buttons are green by default. Black primary buttons are deprecated; use them only in the global navigation.
 
-![An image showing all primary states.](https://github.com/primer/brand/assets/6951037/dfad0124-4cdc-4230-b442-4ee9c747d0f0)
+Limit each viewport to one green primary button. When the global navigation and hero are both visible, using black for the navigation's primary button keeps it from competing with the green hero action.
+
+<ButtonIllustration
+  example="primaryStates"
+  alt="Primary button states: default, hover, pressed, focus, and disabled."
+/>
 
 #### Secondary
 
 Secondary buttons are the default button type. Use them for the main actions on a page or form. Secondary buttons are the most common button type and should be used in most cases. They can be paired with a primary button to perform a secondary action, or used on their own.
 
-![An image showing all secondary states.](https://github.com/primer/brand/assets/6951037/71f5a85d-4e63-4a3b-b7fc-2492ceae2b30)
+<ButtonIllustration
+  example="secondaryStates"
+  alt="Secondary button states: default, hover, pressed, focus, and disabled."
+/>
 
 #### Subtle
 
 Subtle buttons have a transparent background with translucent hover and active states, making them useful for compound components like [Button Group](/components/ButtonGroup) when paired with secondary or primary variants.
 
-![An image showing all subtle states.](https://github.com/primer/brand/assets/912236/7420969a-e561-4fd6-9bef-7340e2b0a7e8)
+<ButtonIllustration example="subtleStates" alt="Subtle button states: default, hover, pressed, focus, and disabled." />
 
 #### Block
 
 Turning on the block option for button allows the button to span the full width of its container. This feature can be particularly useful when you want the button to occupy more space. Block button can continue to pair with secondary or primary variants.
 
-![An image showing block button with all subtle states.](https://github.com/primer/brand/assets/6951037/2fe48284-7c3d-4262-9992-3fc029237fe6)
+<ButtonIllustration
+  example="blockStates"
+  alt="Full-width primary buttons showing default, hover, pressed, focus, and disabled states."
+/>
 
 ### Trailing and leading icons
 
-You can place an icon inside the button in either the leading or the trailing position to enhance the visual context. It is recommended to use an use an [Octicon](https://primer.style/octicons) here.
+Icons can appear before or after the button label. Prefer [Octicons](https://primer.style/octicons).
 
-Use a trailing visual if the button action involves selecting items (dropdown, select, filter, etc), and a leading visual to provide visual context to the adjacent label. E.g. Use a search icon for a search field submit action.
+Use a trailing caret for select, dropdown, or filter actions. Use a leading icon to clarify the label, such as a search icon on a search button.
 
 <DoDontContainer>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/558dd2c0-22b9-4e0b-aa0d-6394eae29e6c" alt="" />
+    <ButtonIllustration example="leadingIcon" alt="A video icon comes before Watch the video." />
     <Caption>Use a leading icon that provides context and reinforces the label.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/2b4b06e5-5e54-4d8d-885a-b0d3faaa1298" alt="" />
-    <Caption>
-      Don't use a trailing icons to add a visual cue to the label. Use the leading icon for better scanability.
-    </Caption>
+    <ButtonIllustration example="decorativeTrailingIcon" alt="A heart icon comes after Sponsor." />
+    <Caption>Don't put an icon that reinforces the label in the trailing position.</Caption>
   </Dont>
 </DoDontContainer>
 
 <DoDontContainer>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/5e534c85-0dcd-44b2-8c21-f80f2f14a4d0" alt="" />
-    <Caption>Use a trailing icon for select, dropdown, or filter actions to reinforce its direction.</Caption>
+    <ButtonIllustration example="trailingCaret" alt="A Filter button has a leading filter icon and a trailing caret." />
+    <Caption>Use a trailing caret for select, dropdown, or filter actions.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/2b3ad072-d3dd-4b34-b7fa-a915fd84d03d" alt="" />
-    <Caption>Don't use a leading icon or the arrow for select, dropdown, or filter actions.</Caption>
+    <ButtonIllustration
+      example="misplacedCaret"
+      alt="Filter buttons show a leading caret, sometimes with a second icon after the label."
+    />
+    <Caption>Don't put the caret before the label or show it twice.</Caption>
   </Dont>
 </DoDontContainer>
 
