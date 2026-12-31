@@ -1,6 +1,6 @@
 ---
 title: Card
-description: Use the card component to display information in a compact way and link to other internal pages.
+description: Use cards to group related content into scannable previews of resources, customer stories, and product features.
 keywords: ['card', 'link', 'summary', 'content', 'information']
 show-tabs: true
 tab-label: Guidelines
@@ -8,133 +8,173 @@ thumbnail: '/images/thumbnails/card-thumbnail.png'
 thumbnail_darkMode: '/images/thumbnails/card-thumbnail-dark.png'
 ---
 
-import centerAlignDo from './images/cardstackedmaxdo.png'
-import centerAlignDont from './images/cardstackedmaxdont.png'
+import CardIllustration from './card-illustrations'
 
-![An image showing a card with a Copilot Octicon.](https://github.com/primer/brand/assets/6951037/5bb4e3dd-8f53-44c5-a5ed-987c732eaf8f)
+## Card small
 
-## Usage
+### Anatomy and variants
 
-Use cards to summarize the central idea behind some content and provide a link to its corresponding detailed resource. It is important to present the information in a concise manner, avoiding lengthy and complex descriptions.
+Small cards give readers a short preview and one clear next step. Use a concise heading, a brief description, and an action that tells readers where the card leads. Use up to 3 Tags when metadata such as topic, date, or reading time helps readers choose a card.
 
-Cards should always be used in groups of two or more related concepts.
+**Default:** Use this variant for compact links to product areas, guides, resources, or integrations. Add an optional Octicon to help identify the content.
 
-<DoDontContainer>
+<CardIllustration
+  example="anatomy"
+  alt="Annotated Default card showing an optional Octicon, Tags, heading, description, and action."
+/>
+
+**Customer story:** Use this variant to highlight a customer story. Identify the customer with their logo and include an author credit when it adds context.
+
+<CardIllustration
+  example="customerStory"
+  alt="Annotated Customer story card showing a logo, heading, optional author credit, and action."
+/>
+
+**Image:** Use this variant when an image helps readers recognize or understand the content. Use the image in place of an Octicon.
+
+<CardIllustration
+  example="imageCard"
+  alt="Annotated Image card showing an image above Tags, a heading, a description, and an action."
+/>
+
+### Usage guidelines
+
+**Use cards in groups.** Group 2 or more cards with related content rather than placing one card on its own. Use a [Grid](/layout/Grid) for a row of 2 or 3 cards on wider screens and a [Stack](/layout/Stack) to arrange them vertically on narrow screens. To highlight a single action, use a [CTA banner](/components/CTABanner) instead.
+
+If the group needs a heading, keep it to 100 characters or fewer and use `h2` or `h3` according to the page hierarchy.
+
+<DoDontContainer stacked>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/139deb0e-0143-4051-a8c8-49b854b58727" alt="" />
-    <Caption>Use cards in groups to display related information.</Caption>
+    <CardIllustration example="iconGroup" alt="Three related cards grouped under a section heading." />
+    <Caption>Group cards that offer related information or next steps.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/1f009b98-01b8-4cb3-af30-83ccac31c8c9" alt="" />
-    <Caption>Don't use isolated cards. Consider using a CTABanner instead.</Caption>
+    <CardIllustration example="isolatedCard" alt="One card sits on its own beneath a section heading." />
+    <Caption>Don't display a single card on its own.</Caption>
   </Dont>
 </DoDontContainer>
 
-### Stacked
+**Keep copy lengths consistent.** Keep headings and descriptions approximately the same length across a group. Check how the text wraps, and avoid headings that leave a single word on the last line or descriptions that are noticeably longer than the others.
 
-Cards should be stacked to display a list of items that are related to each other. When displaying a visual asset, ensure it is consistent across all cards to create a visually balanced layout. The visual asset should be the same type for each card, either an icon or an image.
-
-For a better visual experience, we recommend using similar length size for the heading and description in all stacked cards.
-
-<DoDontContainer>
+<DoDontContainer stacked>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/28b8dbfa-9ed5-40ba-b1a3-d501ac3be4b8" alt="" />
-    <Caption>Use the same type of visual asset for all cards and a similar length size for the content.</Caption>
+    <CardIllustration example="iconGroup" alt="Three cards with headings and descriptions of similar lengths." />
+    <Caption>Keep the amount of copy similar across cards in a group.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/6d494165-312e-4e84-94df-199d1d82fd50" alt="" />
-    <Caption>Don't use different length sizes for the title or the description.</Caption>
+    <CardIllustration
+      example="unevenCopy"
+      alt="The first card has a noticeably longer description than the other two."
+    />
+    <Caption>Don't let one card carry a long explanation while the others remain brief.</Caption>
   </Dont>
 </DoDontContainer>
 
-When using an image as the visual asset, we recommend using the same aspect ratio for all images. This will create a more balanced visual experience.
+**Use consistent image proportions.** Use the same image aspect ratio across the group so the headings and actions line up. For editorial images, prefer 16:9 or 4:3.
 
-<DoDontContainer>
+<DoDontContainer stacked>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/1a6decfc-a840-440b-8ec7-bf25b7716711" alt="" />
-    <Caption>Use the same image ratio and a similar length sizes for the content.</Caption>
+    <CardIllustration example="imageGroup" alt="Three cards with images of the same aspect ratio." />
+    <Caption>Use a consistent aspect ratio for all images in the group.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/cffafadf-2e9d-47f0-a6db-6f89fb48fabe" alt="" />
-    <Caption>Don't use different image ratios and a different length size for the content.</Caption>
+    <CardIllustration example="mismatchedImages" alt="A taller image pushes the middle card's content down." />
+    <Caption>Don't mix image aspect ratios within the same group.</Caption>
   </Dont>
 </DoDontContainer>
 
-Cards typically appear in groups of three or four in desktop viewports. For smaller viewports, or when more than four cards are needed, we recommend stacking the cards vertically. You can use the [Grid](/layout/Grid) or the [Stack](/layout/Stack) component to achieve this.
+**Left-align card content.** Align headings, descriptions, and actions to the start of each card (left in left-to-right layouts). Don't center the content inside a card, even when the group itself is centered.
 
-Use center alignment when stacking multiple cards up to a maximum of three. For four (or more) use start alignment.
-
-<DoDontContainer>
+<DoDontContainer stacked>
   <Do>
-    <img src={centerAlignDo.src} alt="" />    
-    <Caption>
-      Use center alignment when presenting up to three cards in single row.
-    </Caption>
-
-  </Do>
-  <Dont>    
-    <img src={centerAlignDont.src} alt="" />
-    <Caption>
-      Don't use center alignment when presenting more than three cards.
-    </Caption>
-
-  </Dont>
-</DoDontContainer>
-
-<div>
-  {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-  <video width="100%" src="https://github.com/primer/brand/assets/6951037/a9ceec00-59c9-4471-a274-f516790f43c9" />
-  <Caption>Stack cards vertically so that the content has enough line length.</Caption>
-</div>
-
-## Anatomy
-
-![An image showing the card anatomy with an icon as a visual asset, a heading, a description and a CTA text in a vertical order.](https://github.com/primer/brand/assets/6951037/2ae395d0-227d-4794-8e0b-f709a431e636)
-
-### Visual asset
-
-The visual asset is optional and can be an image or an icon. It can be used to provide a visual cue to the user about the content of the card. To avoid visual noise, we recommend using only one icon or image, but not both in the same card.
-
-![An image showing two cards, one with an Icon and another with an Image as the visual assets options.](https://github.com/primer/brand/assets/6951037/21623e82-2ea5-499a-a78f-82b09915af16)
-
-<DoDontContainer>
-  <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/e5494fd3-76b1-45fd-8aa7-4acfe834b159" alt="" />
-    <Caption>Use only one visual asset per card.</Caption>
+    <CardIllustration example="imageGroup" alt="Three cards with left-aligned headings, descriptions, and links." />
+    <Caption>Start-align the content inside each card.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/bc29b10b-ee0b-421d-8bc4-0a95fad3791b" alt="" />
-    <Caption>Don't use both icon and image as the visual asset.</Caption>
+    <CardIllustration
+      example="centerAligned"
+      alt="The headings, descriptions, and links are centered within the cards."
+    />
+    <Caption>Don't center-align the content inside cards.</Caption>
   </Dont>
 </DoDontContainer>
 
-### Label
+**Use either imagery or an Octicon.** Choose one visual treatment for a Small card and use it consistently across the group. Don't combine an image and an Octicon in the same Small card.
 
-Use `Card.Label` for displaying one short label above the heading. It renders a [Token](/components/Token) by default.
+<DoDontContainer stacked>
+  <Do>
+    <CardIllustration example="iconGroup" alt="A group of Small cards with Octicons and no images." />
+    <Caption>Use an image or an Octicon, not both.</Caption>
+  </Do>
+  <Dont>
+    <CardIllustration example="twoVisuals" alt="Small cards that each contain both an image and an Octicon." />
+    <Caption>Don't combine an image and an Octicon in a Small card.</Caption>
+  </Dont>
+</DoDontContainer>
 
-Prefer `Card.Tokens` for showing groups of metadata. Both are optional. Never place the standalone [Label](/components/Label) component inside or alongside a Card.
+## Card large
 
-### Heading
+Use Large cards when feature previews, customer stories, or event and editorial highlights need more room for text and imagery.
 
-The heading is the main title of the card. It should be short and concise.
+### Anatomy
 
-### Description
+<CardIllustration
+  example="largeAnatomy"
+  alt="Annotated Large cards showing an optional Octicon or logo, heading, description, action, and image."
+/>
 
-The description is an optional short text that extends the information provided by the heading.
+- **Octicon or logo (optional):** Adds context above the heading. Choose one as the leading visual; it serves a different purpose from the main image.
+- **Heading:** Introduces the feature, story, or resource.
+- **Description:** Gives readers enough context to decide whether to explore further.
+- **Action:** Opens the destination or reveals more detail in the modal pattern.
+- **Image:** Supports the story with a visual.
 
-### Call to action
+### Overflow and expanded content
 
-The call to action label indicates the action or resource the card links to. It defaults to "Learn more".
+**Carousel:** Place related Large cards in a horizontal carousel when you need more space than fits in one row. Use [Carousel pagination](/components/CarouselPagination) to help readers reach cards beyond the visible area without adding rows.
+
+<CardIllustration
+  example="largeCarousel"
+  alt="A row of Large cards extends beyond the visible area, with carousel controls below."
+/>
+
+**Modal:** When readers need more detail but don't need to leave the page, use a card action to open a modal dialog. Use [Prose](/components/Prose) inside the dialog for formatted content such as a customer story.
+
+<CardIllustration
+  example="largeModal"
+  alt="A modal with formatted text and a quote opens over a group of Large cards."
+/>
+
+Small and Large are design patterns, not React `variant` values. The React Card supports `default` and `minimal` and renders a link using `href`. Compose the carousel or modal interaction separately.
+
+## Octicon color treatment
+
+Use the predefined green foreground and background colors when a Card uses an Octicon. Don't override them.
+
+| Property           | Light mode | Dark mode |
+| ------------------ | ---------- | --------- |
+| Octicon foreground | Green 05   | Green 02  |
+| Octicon background | Green 00   | Green 08  |
+
+## Tags and metadata
+
+Use Tags for card metadata, not the standalone [Label](/components/Label) component. Tags can appear with a visual asset.
+
+In React, `Card.Label` renders a [Token](/components/Token) by default for one item. Prefer `Card.Tokens` for a group of metadata. Don't place a standalone Label inside or alongside a Card.
 
 ## Options
 
 ### Border
 
-Card offers a variation with a border. Border is disabled by default.
+Match the outline of the selected card pattern. Use the built-in border when the pattern shows an outline, and leave borderless patterns unchanged. Don't override the border styling.
+
+### Action label
+
+The default label is "Learn more." Use a more specific label when it helps readers understand the destination. Keep the label short and check that it fits on one line without overflowing at narrow card widths.
 
 ## Related components
 
 - [Pillar](/components/Pillar): To display related content with less visual emphasis.
 - [River](/components/River): To display a list of content items with a visual asset.
-- [CTABanner](/components/CTABanner): To display a single block of content to draw attention or create urgency around a user action.
-- [UnorderedList](/components/UnorderedList) or the [OrderedList](/components/OrderedList): to display a list of plain content items.
+- [CTA banner](/components/CTABanner): To give a single action more emphasis.
+- [Unordered List](/components/UnorderedList) or [Ordered List](/components/OrderedList): To display a list of plain content items.
