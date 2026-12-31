@@ -1,6 +1,6 @@
 ---
 title: FAQ
-description: Use the FAQ component to display content in a Q&A format.
+description: Use an FAQ to answer common questions in a scannable list.
 keywords: ['content', 'questions', 'answers']
 show-tabs: true
 tab-label: Guidelines
@@ -8,65 +8,108 @@ thumbnail: '/images/thumbnails/faq-thumbnail.png'
 thumbnail_darkMode: '/images/thumbnails/faq-thumbnail-dark.png'
 ---
 
+import FAQIllustration from './faq-illustrations'
+
 ## Anatomy
 
-![The FAQ component has a heading, optional subheading, and a list of questions that are interactive to expand and display answers](https://github.com/primer/brand/assets/912236/cfc22774-7348-4e2b-9887-2157e1a17e16)
+- **Heading (required):** Introduces the FAQ. Use `h3`.
+- **Question:** The expandable label that tells readers what the item answers.
+- **Answer:** The content revealed when a question is expanded. Use short text with optional inline links.
 
-- Heading: The main title of the FAQ.
-- Subheading: An optional short description that extends the information provided by the heading and helps group the items in the list.
-- Question: The question being answered.
-- Answer: The answer to the question.
+## Variants
+
+### Single column
+
+A single column is a vertical list of expandable questions without category navigation.
+
+Consider the single-column variant when:
+
+- There are 8 questions or fewer.
+- The questions fit within one clear topic, such as privacy or pricing.
+- You want to keep the layout narrow and easy to scan on mobile.
+
+<FAQIllustration
+  example="singleColumn"
+  alt="A single-column FAQ with callouts for the heading and expandable questions."
+/>
+
+### Two columns
+
+A two-column FAQ shows a navigable list of up to 6 categories on the left and the selected category's label and questions on the right.
+
+Consider the two-column variant when:
+
+- The FAQ spans multiple topics, such as pricing and privacy.
+- Readers need a more structured way to browse.
+- The page has a lot of information and readers are likely to navigate between topics.
+
+Use `FAQGroup` to organize related questions by topic.
+
+<FAQIllustration
+  example="twoColumns"
+  alt="A two-column FAQ with category navigation on the left and labeled questions on the right."
+/>
 
 ## Usage
 
-Use the FAQ to provide answers to common questions about a product or a feature presented on a page. The FAQ is a good way to provide additional information that may be beyond the scope of the main content of the page. We recommend placing the FAQ at the bottom of the page, after the main content. Avoid using the FAQ to provide information that is already available in the page.
+Use an FAQ to answer common questions about the product or feature on the page. Place it near the end, after the main content, so readers can find additional information without leaving the page. Don't repeat information the main content already covers.
 
-Answers should be clear and no longer than 2-3 paragraphs. If the answer is longer than the suggested, needs visual assets, or a specific layout treatment, consider using a different component. For instance, if the answer needs an image, we recommend using a list of [cards](/components/Card) or a [river](/components/River) component instead.
+## Keep questions and answers concise
 
-For answers that need to provide a list of tasks, we recommend using an [ordered list](/components/OrderedList). To split the content into different items, we recommend using an [unordered list](/components/UnorderedList).
+Write questions people can scan quickly. Put the direct answer first and keep it to two or three short paragraphs at most. Link to a dedicated resource when the full answer needs more detail.
 
 <DoDontContainer stacked>
   <Do>
-    <img src="https://github.com/primer/brand/assets/912236/5566161b-439b-4e13-b41c-188723b0bae6" alt="" />
-    <Caption>
-      Use the FAQ to provide clear answers to common questions. Link to other resources and use ordered/unordered lists
-      if necessary.
-    </Caption>
+    <FAQIllustration example="conciseQuestions" alt="A categorized FAQ with short, scannable question labels." />
+    <Caption>Write clear, concise questions and answer them directly.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/912236/a42230be-ee4b-4905-885b-dab98f4889c9" alt="" />
-    <Caption>Don't use visual assets or other content-related components within the answers.</Caption>
+    <FAQIllustration
+      example="longQuestions"
+      alt="A categorized FAQ with question labels that wrap across several lines."
+    />
+    <Caption>
+      Don't put a long explanation in the question. Save that context for the answer or a linked resource.
+    </Caption>
   </Dont>
 </DoDontContainer>
 
-## FAQ group
+## Limit question lists
 
-When using long lists of questions and answers, consider using the FAQ group to organize items into content-related categories to make it easier for the user to scan the list.
+Keep each list to 8 questions or fewer. If you have more questions, group them by topic rather than extending a single list.
 
 <DoDontContainer stacked>
   <Do>
-    <img src="https://github.com/primer/brand/assets/912236/a659524d-4574-4880-8f00-c6846438492e" alt="" />
-    <Caption>Use the FAQ group for related questions and answers.</Caption>
+    <FAQIllustration example="shortList" alt="A short, single-column list of collapsed FAQ questions." />
+    <Caption>Keep a single-column FAQ to 8 questions or fewer.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/912236/315a9a4e-95de-4dc5-9129-ff31108d5dfd" alt="" />
-    <Caption>
-      Don't use long lists of questions and answers. We recommend using FAQ groups to group them and to help the user
-      scan the list.
-    </Caption>
+    <FAQIllustration example="longList" alt="A long, uncategorized column of FAQ questions." />
+    <Caption>Don't put all the questions in one long list. Group related questions under clear categories.</Caption>
+  </Dont>
+</DoDontContainer>
+
+## Use text, links, and lists
+
+Keep answers text-only. Use an [ordered list](/components/OrderedList) for steps, an [unordered list](/components/UnorderedList) for related points, and inline links for more detail. If an answer needs images or a richer layout, link to it or present it separately with a [card](/components/Card) or [river](/components/River).
+
+<DoDontContainer stacked>
+  <Do>
+    <FAQIllustration example="textAnswer" alt="An expanded FAQ answer made up of text and lists." />
+    <Caption>Use text, lists, and inline links to explain the answer.</Caption>
+  </Do>
+  <Dont>
+    <FAQIllustration example="embeddedContent" alt="An expanded FAQ item containing two cards." />
+    <Caption>Don't embed cards, images, or other components inside an answer.</Caption>
   </Dont>
 </DoDontContainer>
 
 ## Accessibility
 
-### Heading levels
-
-The `FAQ.Heading`, `FAQ.Subheading`, `FAQ.Question`, and `FAQGroup.Heading` components all support the `as` prop, allowing the underlying HTML element to be changed.
-
-When using these components, ensure that the heading levels are semantically correct and follow a logical hierarchy within the document, as the default heading levels for each component may not fit all use cases.
+Choose heading levels that follow the page's hierarchy. The `FAQ.Heading`, `FAQ.Subheading`, `FAQ.Question`, and `FAQGroup.Heading` components support `as` so you can set the appropriate HTML element.
 
 ## Related components
 
-- [Card](/components/Card): to display navigational related content with higher visual weight.
+- [Card](/components/Card): To display navigational related content with higher visual weight.
 - [River](/components/River): To display a list of content items with a visual asset.
 - [Pillar](/components/Pillar): To display related content with less visual emphasis.
