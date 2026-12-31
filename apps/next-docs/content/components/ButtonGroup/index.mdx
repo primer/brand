@@ -8,7 +8,9 @@ thumbnail: '/images/thumbnails/button-group-thumbnail.png'
 thumbnail_darkMode: '/images/thumbnails/button-group-thumbnail-dark.png'
 ---
 
-![An image showing a button group with a primary and a secondary button.](https://github.com/primer/brand/assets/6951037/3b8d5346-31d5-4820-baaf-056d9063f203)
+import ButtonGroupIllustration from './button-group-illustrations'
+
+<ButtonGroupIllustration example="overview" alt="A green primary button and a gray secondary button side by side." />
 
 ## Usage
 
@@ -20,34 +22,43 @@ Join controls when they represent closely related peer actions with equal hierar
 
 <DoDontContainer>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/c69ae38e-819b-4e03-9b92-665a479f188a" alt="" />
+    <ButtonGroupIllustration
+      example="primarySecondary"
+      alt="One green primary button next to a gray secondary button."
+    />
     <Caption>Use a primary button with a secondary button.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/c4c5c0de-2a46-4dbb-802a-0a6739d31d3a" alt="" />
+    <ButtonGroupIllustration example="multiplePrimary" alt="Two green primary buttons side by side." />
     <Caption>Don’t place multiple primary buttons together.</Caption>
   </Dont>
 </DoDontContainer>
 
 <DoDontContainer>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/9918ba9b-57ea-4a32-b51b-2460554900a9" alt="" />
+    <ButtonGroupIllustration example="primaryFirst" alt="The primary Try it now button comes before Watch video." />
     <Caption>Place the primary button at the beginning of a button group.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/cb151d26-2597-45e7-b271-62d64c3c292d" alt="" />
+    <ButtonGroupIllustration example="primaryLast" alt="The primary Try it now button comes after Watch video." />
     <Caption>Don't place the primary button at the end of a button group.</Caption>
   </Dont>
 </DoDontContainer>
 
 <DoDontContainer>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/97f95652-8802-418a-bf4b-7d9800c038fc" alt="" />
+    <ButtonGroupIllustration
+      example="stacked"
+      alt="Enroll your repository sits above Watch the video, with both labels on one line."
+    />
     <Caption>Stack the buttons vertically when there's not enough horizontal space.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/ef165552-94e1-4377-a9db-d8e9355af4eb" alt="" />
-    <Caption>Don't stack the buttons horizontally when there's not enough space to avoid text wrapping.</Caption>
+    <ButtonGroupIllustration
+      example="wrappedLabels"
+      alt="The labels of two side-by-side buttons wrap onto two lines."
+    />
+    <Caption>Don't keep buttons side by side if their labels wrap.</Caption>
   </Dont>
 </DoDontContainer>
 
