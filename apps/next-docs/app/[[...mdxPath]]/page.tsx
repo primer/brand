@@ -22,28 +22,8 @@ export default async function Page(props: Props) {
   const result = await importPage(params.mdxPath)
   const {default: MDXContent, toc, metadata} = result
 
-  // Doctocat renders only depth-2 TOC entries. Include subheadings on opt-in
-  // pages without changing the heading levels in the article itself.
-  const articleToc =
-    metadata['toc-subheadings'] === true
-      ? toc.map(heading =>
-          heading.depth === 3
-            ? {
-                ...heading,
-                depth: 2,
-                value: (
-                  <>
-                    <span aria-hidden="true">{'\u21B3'} </span>
-                    {heading.value}
-                  </>
-                ),
-              }
-            : heading,
-        )
-      : toc
-
   return (
-    <Wrapper toc={articleToc} metadata={metadata}>
+    <Wrapper toc={toc} metadata={metadata}>
       <MDXContent {...props} params={params} />
     </Wrapper>
   )
