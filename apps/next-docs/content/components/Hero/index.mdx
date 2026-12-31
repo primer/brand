@@ -1,6 +1,6 @@
 ---
 title: Hero
-description: Use the hero component to render a full-width banner at the top of a page.
+description: Use a full-width hero at the top of a page to introduce the main content and give readers a clear next step.
 keywords: ['heading', 'intro', 'cta', 'banner']
 show-tabs: true
 tab-label: Guidelines
@@ -8,60 +8,132 @@ thumbnail: '/images/thumbnails/hero-thumbnail.png'
 thumbnail_darkMode: '/images/thumbnails/hero-thumbnail-dark.png'
 ---
 
+import HeroIllustration from './hero-illustrations'
+
 ## Anatomy
 
-![An image displaying a hero with a heading, description, primary and secondary actions.](https://github.com/primer/brand/assets/6951037/14759331-3908-4eaf-9d67-db594b2407f0)
+<HeroIllustration
+  example="default"
+  alt="Annotated default hero showing the eyebrow, heading, description, actions, tertiary description, and product media."
+/>
 
-- Label: an optional label to provide leading context to the hero.
-- Heading: the main title of the hero.
-- Description: a short description of the hero.
-- Actions: the main and secondary actions the user should take on the page.
-- Image: an optional foreground image that appears adjacent to the text
+- **Eyebrow (optional):** Adds short context above the heading. Use an eyebrow, not a label.
+- **Heading (required):** The title that introduces the page.
+- **Description (optional):** Brief context that expands on the heading.
+- **Actions (required):** Buttons or an email signup form that give readers a clear next step.
+- **Tertiary description (optional):** A short line of supporting text below the actions that can include inline links.
+- **Media:** A product demo, image, or video that supports the main message.
 
 ## Usage
 
-Use the hero component to provide a title, description and action that introduces the main content of a page. The hero component is designed to be positioned at the top of a page and spans the full width of the viewport. Consider using the [CTA banner](/components/CTABanner) to replicate the content and actions in other parts of the page.
+Place the hero at the top of the page and let it span the full width of the viewport. Use a title, an optional description, and a clear action to introduce the main content. To repeat the message and actions further down the page, use a [CTA banner](/components/CTABanner).
 
-Both the heading and description of the hero should be concise and descriptive. The heading should not exceed two lines, and the description should be limited to 3–4 lines.
+## Hero variants
 
-The description must maintain a minimum contrast ratio of 4.5:1 at all times. Since it may appear in either the `default` or `muted` text colors, ensure the `muted` variant is used only when contrast is sufficient and no background imagery is present.
+Choose a hero based on the purpose of the page and how much visual storytelling it needs.
 
-The hero component is not designed to provide a lot of information to the user. Consider using other components, such as the [section intro](/components/SectionIntro) or the [river](/components/River) component instead.
+### Feature-forward (Expressive)
 
-The hero heading is rendered as an `h1` element by default. You can modify the heading level but be aware that this will affect the page's heading structure and may impact accessibility. [See heading accessibility](/typography/Heading#accessibility) for more information.
+Use the feature-forward hero for feature or product pages that call for immersive storytelling. Give a product demo or other key visual a prominent place when it helps readers understand the feature.
 
-The hero can optionally include primary and secondary actions. These actions are rendered as a [button group](/components/ButtonGroup) and follow the same guidelines as the button group component.
+**Heading styles:** Display, Heading 1 or Heading 2.
 
-<DoDontContainer>
-  <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/7ea1041a-6b3e-4a7c-a7da-a889ee642023" alt="" />
-    <Caption>Use the hero component to introduce the page with short, descriptive text.</Caption>
-  </Do>
-  <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/ed440ce6-a708-4196-b40b-30a2b6f03c13" alt="" />
-    <Caption>Don't use long, complex text in the hero. Consider splitting the content using other components.</Caption>
-  </Dont>
-</DoDontContainer>
+<HeroIllustration
+  example="featureForward"
+  alt="Annotated feature-forward hero with a split headline and action area above a contained product demo."
+/>
 
-## Options
+### Default
 
-### Alignment
+Use the default hero when the message, actions, and supporting visual should share attention. The [anatomy example](#anatomy) shows this configuration.
 
-Hero elements can be aligned to the start or center of the page. By default, the hero is aligned to the start of the page to allow for an image or a visual asset to be positioned on the right of the hero. Use the center alignment if the asset is centered or not present, or the scenario calls for it.
+### Content-forward (Aspirational)
+
+Use the content-forward hero on category and subcategory pages that introduce a topic and help readers find their next destination. Use 2 or 3 cards to guide them to related content deeper in the site.
+
+**Heading styles:** Display, Heading 1 or Heading 2.
+
+<HeroIllustration
+  example="contentForward"
+  alt="Annotated content-forward hero with three cards leading to related topics."
+/>
+
+### Detail
+
+Use the detail hero on resource or informational pages that don't need a product demo. It's the least brand-expressive variant and keeps the focus on the information and next action.
+
+**Heading style:** Fixed at Heading 2.
+
+<HeroIllustration example="detail" alt="Annotated detail hero with a heading, description, and actions and no demo." />
+
+#### Split layout
+
+The split layout is a Detail variant. Place the heading and optional eyebrow in one column and the description and actions in the other.
+
+<HeroIllustration
+  example="split"
+  alt="A split detail hero with the heading on the left and the description and buttons on the right."
+/>
+
+## Content guidelines
+
+- **Heading:** Aim for about 30 characters and no more than 2 lines. Choose a visual heading style that fits the [variant](#hero-variants). The hero still renders an `h1`, so use it as the page title and follow the [heading accessibility guidelines](/typography/Heading#accessibility) for the headings that come after it.
+- **Description:** Add context only when the heading doesn't say enough. Keep it to 3–4 lines at most.
+- **Actions:** Use 1 primary call to action and, if needed, 1 secondary action. Follow the [Button Group guidelines](/components/ButtonGroup) when using buttons. If email signup is the main action, use a signup form instead of the buttons.
+
+Description text must maintain at least 4.5:1 contrast, whether you use `default` or `muted` text. Use `muted` only when there is no background imagery and the text meets that contrast requirement.
+
+<HeroIllustration
+  example="withoutDescription"
+  alt="A hero without a main description, with two buttons and an inline link in the tertiary description."
+/>
+
+## Best practices
+
+### Keep copy concise
+
+Keep the heading and description concise and descriptive. If readers need more than a brief introduction, use a [section intro](/components/SectionIntro) or [river](/components/River) below the hero for the details.
 
 <DoDontContainer stacked>
   <Do>
-    <img src="https://github.com/primer/brand/assets/6951037/d3ce9fb3-e455-4535-8613-72d52d8961dc" alt="" />
-    <Caption>Use left alignment if the hero includes an image or visual asset on the right.</Caption>
+    <HeroIllustration
+      example="conciseCopy"
+      alt="A short headline and brief description leave the actions easy to find."
+    />
+    <Caption>Use a short, descriptive heading and only the supporting copy readers need.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/6951037/4e3db6e1-cdb8-4a1e-a81c-b22f431b0738" alt="" />
-    <Caption>Don't use center alignment if the background interfere with the legibility of the content.</Caption>
+    <HeroIllustration example="longCopy" alt="A long heading and several paragraphs crowd the actions." />
+    <Caption>Don't put a long explanation in the hero. Move the details below it.</Caption>
+  </Dont>
+</DoDontContainer>
+
+### Contain product demos
+
+Use a product screenshot or video when it helps explain the feature.
+
+<HeroIllustration example="videoDemo" alt="A hero with a contained product video and visible playback controls." />
+
+<DoDontContainer stacked>
+  <Do>
+    <HeroIllustration example="containedDemo" alt="A product UI screenshot inset within the hero's media area." />
+    <Caption>Keep the demo inside the media area and aligned with the page grid.</Caption>
+  </Do>
+  <Dont>
+    <HeroIllustration example="fullBleedDemo" alt="The product screenshot stretches to the full width of the hero." />
+    <Caption>Don't stretch a product screenshot edge to edge.</Caption>
+  </Dont>
+  <Dont>
+    <HeroIllustration example="modifiedSpacing" alt="An extra blank strip separates the hero copy from the demo." />
+    <Caption>
+      Don't add a spacer between the hero copy and demo. Keep the component's built-in spacing and inner borders as
+      shipped. Don't show some inner borders and hide others.
+    </Caption>
   </Dont>
 </DoDontContainer>
 
 ## Related components
 
-- [Section intro](/components/SectionIntro): To provide a title, description and a link to a new section in the page.
+- [Section intro](/components/SectionIntro): To provide a title, description, and link to a new section in the page.
 - [River](/components/River): To display a list of content items with a visual asset.
-- [CTABanner](/components/CTABanner): To draw attention to or create urgency around a user action.
+- [CTA banner](/components/CTABanner): To reinforce the hero's main actions further down the page.
