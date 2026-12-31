@@ -851,11 +851,11 @@ describe('SubNav', () => {
 
   it('updates narrow-menu height and cleans up on close and unmount', async () => {
     const viewportHeight = jest.replaceProperty(window, 'innerHeight', 800)
-    const addListener = jest.spyOn(window, 'addEventListener')
-    const removeListener = jest.spyOn(window, 'removeEventListener')
     const {getByRole, unmount} = render(<MockSubNavFixture />)
     const navigation = getByRole('navigation')
-    jest.spyOn(navigation, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 120, 360, 60))
+    const getNavigationRect = jest
+      .spyOn(navigation, 'getBoundingClientRect')
+      .mockReturnValue(new DOMRect(0, 120, 360, 60))
     const button = getByRole('button', {name: /navigation menu/i})
     await userEvent.click(button)
     expect(navigation.style.getPropertyValue('--subnav-available-height')).toBe('680px')
@@ -867,15 +867,19 @@ describe('SubNav', () => {
     await userEvent.click(button)
     expect(navigation.style.getPropertyValue('--subnav-available-height')).toBe('')
     expect(document.body.style.overflow).toBe(originalBodyOverflow)
+    getNavigationRect.mockClear()
+    act(() => window.dispatchEvent(new Event('resize')))
+    expect(getNavigationRect).not.toHaveBeenCalled()
 
     await userEvent.click(button)
-    const resizeHandler = addListener.mock.calls.filter(([eventName]) => eventName === 'resize').at(-1)?.[1]
-    expect(resizeHandler).toBeDefined()
+    expect(navigation.style.getPropertyValue('--subnav-available-height')).toBe('780px')
     unmount()
 
     expect(navigation.style.getPropertyValue('--subnav-available-height')).toBe('')
     expect(document.body.style.overflow).toBe(originalBodyOverflow)
-    expect(removeListener).toHaveBeenCalledWith('resize', resizeHandler)
+    getNavigationRect.mockClear()
+    act(() => window.dispatchEvent(new Event('resize')))
+    expect(getNavigationRect).not.toHaveBeenCalled()
   })
 
   it('merges custom mobile menu labels with the default desktop label', async () => {
