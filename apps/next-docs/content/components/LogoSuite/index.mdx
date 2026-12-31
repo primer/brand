@@ -1,6 +1,6 @@
 ---
 title: Logo suite
-description: Use a logo suite to present a list logos, such as sponsors or vendors.
+description: Use a logo suite to establish trust and credibility, showcase customers and partners, or communicate compatibility with other products and platforms.
 keywords: ['logos', 'sponsors', 'vendors', 'clients', 'enterprise', 'social proof']
 show-tabs: true
 tab-label: Guidelines
@@ -8,101 +8,124 @@ thumbnail: '/images/thumbnails/logo-suite-thumbnail.png'
 thumbnail_darkMode: '/images/thumbnails/logo-suite-thumbnail-dark.png'
 ---
 
+import LogoSuiteIllustration from './logo-suite-illustrations'
+
 ## Anatomy
 
-![A complete logo suite component, featuring a heading, description and two rows of 6 vendor logos in their default muted colors](https://github.com/primer/brand/assets/13340707/1a5e494f-7bd3-497c-933c-6c809a78422c)
+<LogoSuiteIllustration
+  example="anatomy"
+  alt="Logo suite with callouts for the heading, logo bar, and marquee play and pause control."
+/>
 
-- **Heading:** an optional main title of the logo suite.
-- **Description:** optional information that describes the logos shown.
-- **Logobar:** a space for a list of logos, with three appearance options.
-- **Divider:** an optional divider to separate the logo suite from following content.
+- **Heading (optional):** Provides context about the relationship between the logos.
+- **Logo bar:** Displays logos with consistent spacing, sizing, and color.
+- **Play/pause control:** Lets readers pause or resume the marquee.
 
-## Usage
+## Variants
 
-Use the logo suite component to showcase a list of logos, such as for clients, sponsors, or related enterprises.
+### Default (marquee)
 
-A logo suite is intended to build credibility, trust, and provide social proof by displaying consistent logos.
+For most new designs, use a centered, monospaced heading and a continuously scrolling row of logos. In React, set `marquee` to enable scrolling.
 
-Logo suite should be used for groups of logos more than 4 and less than 12. To create the best visual consistency and balance, rearrange and resize the logos when necessary to create similar area distribution and attention to each of the logos.
+The marquee provides a play/pause control and respects reduced-motion preferences.
 
-### Arrangement
+<LogoSuiteIllustration
+  example="anatomy"
+  alt="A centered heading above a marquee row, with the play/pause control on the right."
+/>
+
+### Static
+
+A static suite displays all logos at once in a single row without motion. Use it when the whole collection needs to remain visible or when motion doesn't suit the page.
+
+<LogoSuiteIllustration example="monochrome" alt="A static logo suite with five grayscale logos in one row." />
+
+### Takeover link
+
+Use a takeover link only when a static logo suite shares one destination, such as a collection of customer stories.
+
+On hover or when keyboard focus is inside the logo bar, the logos recede to reveal the link. Give it a label that names the destination, such as "Read customer stories."
+
+The illustration shows the link reveal, not the single-row layout.
+
+<LogoSuiteIllustration
+  example="takeover"
+  alt="A customer stories link appears over a blurred logo bar in its hover state."
+/>
+
+When each logo has its own destination, link the logos individually instead of using a takeover link. For example, a logo can link to its own customer story, partner page, or product integration.
+
+### Expressive editorial
+
+Use the expressive gridline layout for editorial pages where the suite needs to align with the page grid. On wider screens, the heading sits beside the logo bar rather than above it.
+
+<LogoSuiteIllustration
+  example="expressive"
+  alt="A short heading in a left column beside a row of logos with a pause control."
+/>
+
+## Customization
+
+### Heading and alignment
+
+Prefer a centered, monospaced heading for new designs. Keep the heading concise and use it to explain the relationship between the logos.
+
+The component also supports start-aligned headings, non-monospaced headings, and supporting descriptions. Use these options to fit existing page designs or when the surrounding layout calls for a different treatment.
+
+<LogoSuiteIllustration example="heading" alt="A sentence-case heading centered above five monochrome logos." />
+
+### Logo sizing
+
+Use the default logo size for customer, partner, and organization logos. Reserve the small size for compact marks such as IDEs, developer tools, and product integrations.
+
+Aim for consistent visual weight without stretching or changing the proportions of individual logos.
+
+## Color
+
+Use consistent grayscale artwork across color modes, including for linked logos:
+
+- **Light mode:** `gray/07`
+- **Dark mode:** `gray/03`
+
+A neutral treatment keeps individual brands from receiving more emphasis than others and keeps the suite secondary to the main page content.
 
 <DoDontContainer stacked>
   <Do>
-    <img src="https://github.com/primer/brand/assets/131988618/da2bd3f3-c7d8-4880-b30d-c05dd4897ba6" alt="" />
-    <Caption>
-      Arrange the logos so that the sizes, heights, colors, and areas of the separate logos create consistency and
-      balance.
-    </Caption>
+    <LogoSuiteIllustration example="monochrome" alt="Five logos in the same muted grayscale treatment." />
+    <Caption>Use a consistent monochromatic treatment across all logos.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/13340707/d7ac28ec-e341-4d77-8220-fd4197d5613b" alt="" />
-    <Caption>
-      Don’t place logos without considering the spatial balance of the logo suite. Rearrange the logos to prevent using
-      more than two rows or imbalance.
-    </Caption>
+    <LogoSuiteIllustration example="mixedColors" alt="A row mixing full-color and grayscale logos." />
+    <Caption>Don't customize individual logo colors or use full-color brand artwork within the suite.</Caption>
   </Dont>
 </DoDontContainer>
 
-### Color uniformity
+## Balance and arrangement
+
+Distribute logos evenly across the available space. Consider their visual weight, proportions, and spacing when assembling a collection.
+
+### Number of logos
+
+| Variant             | Minimum | Maximum |
+| ------------------- | ------- | ------- |
+| Interactive marquee | 6       | 20      |
+| Static              | 4       | 8       |
+
+Keep logos in a single row in both variants. Don't shrink the logos or compress the spacing to fit more into the suite.
 
 <DoDontContainer stacked>
   <Do>
-    <img src="https://github.com/primer/brand/assets/13340707/b7126430-0d81-4fb6-bd7d-8f35cff923dd" alt="" />
-    <Caption>
-      Ensure that the colors are consistent across the logos to match the logo bar option. Ensure spacing between logos
-      are consistent.
-    </Caption>
+    <LogoSuiteIllustration example="heading" alt="Five evenly spaced logos in one row beneath a centered heading." />
+    <Caption>Distribute the logos evenly and keep the spacing consistent.</Caption>
   </Do>
   <Dont>
-    <img src="https://github.com/primer/brand/assets/13340707/85f477d5-9c3d-4db3-847c-1bcf3539ab67" alt="" />
-    <Caption>
-      Don’t use logos with inconsistent colors or don’t match the logo bar option. Don’t use inconsistent spacing.
-    </Caption>
+    <LogoSuiteIllustration example="crowded" alt="Three logos clustered in the center of a wide row." />
+    <Caption>Don't use fewer than four logos in a static suite or cluster a small group in a wide container.</Caption>
   </Dont>
 </DoDontContainer>
-
-## Options
-
-### Logo bar appearance
-
-The logo suite offers three appearance options:
-
-- `muted`: The muted option is suitable for displaying 6+ logos and displays logos in a `secondary` color. It allows for two rows of logos, maintaining a clean and organized appearance.
-- `emphasis`: The emphasis option is designed for spotlighting 5 or fewer logos in the `primary` color. It displays logos larger, drawing more attention to the logos.
-- `marquee`: The marquee option provides a flowing logo animation and can accommodate up to 12 logos. It is ideal for scenarios with limited page real estate.
-
-The `muted` and `emphasis` variants will automatically be applied if they are not specified. The `muted` variant will be applied if there are 6 or more logos, and the `emphasis` variant will be applied if there are 5 or fewer logos.
-
-All three options on the logo bar contains an optional divider. This divider can serve as a visual separator. These three options can be used adjacently.
-
-<div>
-  <img src="https://github.com/primer/brand/assets/131988618/d525e6b1-bf67-4684-9300-401ef7686b47" alt="" />
-  <Caption>Use the muted option when displaying 6-12 logos across two rows. 2 rows (when using 6-12 logos).</Caption>
-</div>
-
-<div>
-  <img src="https://github.com/primer/brand/assets/131988618/ce3e22f1-9852-4869-830b-5d54b6a1a039" alt="" />
-  <Caption>
-    The emphasis option can be used to spotlight logos. It is best used with 5 or fewer logos to create 1 row.
-  </Caption>
-</div>
-
-<div>
-  <img src="https://github.com/primer/brand/assets/131988618/409d7a90-d086-438b-80ab-31350f6c42fa" alt="" />
-  <Caption>The marquee options allows for different speed options.</Caption>
-</div>
-
-### Alignment
-
-The logo suite comes with start and center align options. Only the heading and description will have visible changes to their alignment as logos will be consistently center aligned to create balance. By default, the logo suite is aligned to the start of the page.
-
-## Accessibility
-
-Always ensure that a heading is provided to the logo suite. Headings provide leading context to the logos shown, and serve as a navigation hook for assistive technologies. It can be visually hidden if needed.
 
 ## Related components
 
-- [Image](/components/Image): to display a graphical representation.
-- [Ordered List](/components/OrderedList): to display a list of numbered items.
-- [Unordered List](/components/UnorderedList): to present a collection of items without specific ordering.
+- [Image](/components/Image): To display a single visual.
+- [Ordered List](/components/OrderedList): To display items in a specific order.
+- [Unordered List](/components/UnorderedList): To display a collection without a specific order.
